@@ -1,14 +1,66 @@
 // BeOS desktop window manager: dragging, stacking, minimize/zoom,
 // the Deskbar window list, SPA navigation and localStorage persistence.
 document.addEventListener("DOMContentLoaded", function() {
-  // Deskbar clock
+  // Deskbar tray: the date on the left, the time on the right
   var clock = document.getElementById('deskbar-clock');
+  var date = document.getElementById('deskbar-date');
   function tick() {
-    if (!clock) return;
-    clock.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    var now = new Date();
+    if (clock) clock.textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    if (date) date.textContent = now.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
   }
   tick();
   setInterval(tick, 10000);
+
+  var root = document.documentElement;
+  function remember(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  // The looks: Light, Dark and Night. App.astro's head script applies the
+  // saved one before first paint; these buttons switch and save it.
+  var lookButtons = document.querySelectorAll('[data-set-look]');
+  function showLook(look) {
+    root.dataset.theme = look;
+    lookButtons.forEach(function(b) {
+      b.setAttribute('aria-pressed', String(b.dataset.setLook === look));
+    });
+  }
+  showLook(root.dataset.theme || 'light');
+  lookButtons.forEach(function(b) {
+    b.addEventListener('click', function() {
+      showLook(b.dataset.setLook);
+      remember('beos-look', b.dataset.setLook);
+    });
+  });
+
+  // Folding the Deskbar down to its corner, so it covers nothing. The
+  // desktop icons sit just under it, wherever its foot is.
+  var deskbar = document.querySelector('nav.deskbar');
+  var foldButton = document.getElementById('deskbar-fold');
+  var desktopIcons = document.querySelector('.desktop-icons');
+  function placeDesktopIcons() {
+    if (!deskbar || !desktopIcons) return;
+    desktopIcons.style.top = Math.round(deskbar.getBoundingClientRect().bottom + 16) + 'px';
+  }
+  function showFold(folded) {
+    root.dataset.deskbar = folded ? 'folded' : 'open';
+    if (foldButton) {
+      foldButton.setAttribute('aria-expanded', String(!folded));
+      foldButton.setAttribute('aria-label', folded ? 'Unfold Deskbar' : 'Fold Deskbar');
+      foldButton.title = folded ? 'Unfold Deskbar' : 'Fold Deskbar';
+    }
+    placeDesktopIcons();
+  }
+  showFold(root.dataset.deskbar === 'folded');
+  if (foldButton) {
+    foldButton.addEventListener('click', function() {
+      var folded = root.dataset.deskbar !== 'folded';
+      showFold(folded);
+      remember('beos-deskbar', folded ? 'folded' : 'open');
+    });
+  }
+  window.addEventListener('resize', placeDesktopIcons);
 
   // Checked live so narrowing or widening the browser follows the same
   // 768px breakpoint the CSS uses, instead of whatever it was on load.
@@ -130,7 +182,13 @@ document.addEventListener("DOMContentLoaded", function() {
     return windowList.dataset.iconDocument;
   }
 
+  var frontLabel = document.getElementById('deskbar-front');
+
   function renderDeskbarWindows() {
+    if (frontLabel) {
+      var front = document.querySelector('.window.focused:not(.minimized)');
+      frontLabel.textContent = front ? windowLabel(front) : '';
+    }
     if (!windowList) return;
     windowList.innerHTML = '';
     document.querySelectorAll('.window').forEach(function(win) {
@@ -164,6 +222,7 @@ document.addEventListener("DOMContentLoaded", function() {
       li.appendChild(btn);
       windowList.appendChild(li);
     });
+    placeDesktopIcons();
   }
 
   function desktopChanged() {
@@ -436,7 +495,8 @@ document.addEventListener("DOMContentLoaded", function() {
         win.style.top = (40 + i * 400) + 'px';
         win.style.zIndex = highestZIndex - i;
       } else {
-        var x = Math.random() * Math.max(0, win.parentElement.clientWidth - 720);
+        // Measured, so the double-width About and Library windows stay on screen
+        var x = Math.random() * Math.max(0, win.parentElement.clientWidth - (win.offsetWidth || 720));
         win.style.left = Math.max(0, x) + 'px';
         win.style.top = (40 + i * 50) + 'px';
         win.style.zIndex = highestZIndex - i;

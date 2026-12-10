@@ -13,7 +13,9 @@ export default defineConfig({
     // Code blocks are highlighted at build time, so no highlighter ships to
     // the browser. syte left quotes and dashes alone, so smartypants stays off.
     syntaxHighlight: 'shiki',
-    shikiConfig: { theme: 'github-light', wrap: true },
+    // Both themes' colors are written out; app.css swaps to the dark ones
+    // under the Dark and Night looks.
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, wrap: true },
     smartypants: false,
   },
 });
