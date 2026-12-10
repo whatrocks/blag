@@ -1,4 +1,9 @@
 ---
+// Self-hosted fonts: a geometric display face for titles (Outfit) over a
+// plain, readable text face for everything else (Figtree).
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/figtree';
+
 // Ported from the syte EJS template. The page-type rules used to be title
 // string matches; they key off the slug now, with the same results.
 export interface Props {
@@ -30,17 +35,47 @@ const barTitle = isHome ? 'Posts' : title;
     <title>{title}</title>
     <link rel="icon" href="/favicon.ico" />
     <link href="/app.css" rel="stylesheet">
+    <script is:inline>
+      // Before first paint: the look chosen last time (else the system's), and
+      // whether the Deskbar is folded (else folded on narrower screens).
+      (function () {
+        var root = document.documentElement, look = null, fold = null;
+        try {
+          look = localStorage.getItem('beos-look');
+          fold = localStorage.getItem('beos-deskbar');
+        } catch (e) {}
+        if (look !== 'light' && look !== 'dark') {
+          look = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        root.dataset.theme = look;
+        if (fold !== 'folded' && fold !== 'open') {
+          fold = matchMedia('(max-width: 1239px)').matches ? 'folded' : 'open';
+        }
+        root.dataset.deskbar = fold;
+      })();
+    </script>
   </head>
   <body>
     <div class="everything">
       <!-- BeOS-style Deskbar -->
       <nav class="deskbar" aria-label="Deskbar">
-        <a class="deskbar-logo" href="/" title="Home">
-          <span class="deskbar-logo-mark">¶</span><span class="deskbar-logo-text">Charlie</span>
-        </a>
+        <div class="deskbar-head">
+          <a class="deskbar-logo" href="/" title="Home">
+            <span class="deskbar-logo-mark">¶</span><span class="deskbar-logo-text">Charlie</span>
+          </a>
+          <span class="deskbar-front" id="deskbar-front" aria-hidden="true"></span>
+          <button class="deskbar-fold" id="deskbar-fold" type="button" aria-controls="deskbar-body" aria-expanded="true" aria-label="Fold Deskbar" title="Fold Deskbar">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5 6 6 2.5 9.5M6.5 2.5 10 6 6.5 9.5"/></svg>
+          </button>
+        </div>
+        <div class="deskbar-body" id="deskbar-body">
         <div class="deskbar-tray">
-          <span class="tray-led" aria-hidden="true"></span>
+          <span class="deskbar-date" id="deskbar-date"></span>
           <span class="deskbar-clock" id="deskbar-clock"></span>
+        </div>
+        <div class="deskbar-looks" role="group" aria-label="Look">
+          <button type="button" data-set-look="light" aria-pressed="false">Daytime</button>
+          <button type="button" data-set-look="dark" aria-pressed="false">Nighttime</button>
         </div>
         <ul class="deskbar-teams">
           <li><a href="/"><img class="team-icon" src="/icons/posts.svg" alt="" width="22" height="22">Posts</a></li>
@@ -55,6 +90,7 @@ const barTitle = isHome ? 'Posts' : title;
           data-icon-document="/icons/document.svg"
           data-icon-folder="/icons/folder.svg"
           data-icon-band="/icons/wake-up-call.svg"></ul>
+        </div>
       </nav>
 
       <!-- Desktop icons -->

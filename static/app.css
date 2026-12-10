@@ -1,8 +1,13 @@
 /*
  * BeOS-inspired theme: blue desktop, yellow window tabs,
  * gray beveled window frames and a Deskbar in the corner.
+ *
+ * Two looks: Daytime (light) and Nighttime (dark).
+ * The look is a data-theme attribute on <html>, set before first paint by
+ * the inline script in App.astro and switched from the Deskbar.
  */
 :root {
+  color-scheme: light;
   --desktop: #336698;
   --chrome: #d8d8d8;
   --chrome-light: #ffffff;
@@ -12,15 +17,62 @@
   --tab-light: #ffe46b;
   --tab-highlight: #fff3b0;
   --tab-shadow: #c79c00;
+  --tab-box: #7a5e00;
   --tab-inactive: #e8e8e8;
+  --tab-inactive-light: #f8f8f8;
+  --tab-inactive-ink: #555;
+  --text: rgb(17, 17, 17);
+  --text-2: #5b6372;
+  --surface: #fff;
+  --well: #f0f0f0;
+  --rule: #e6e6e6;
+  --hover: rgba(0, 0, 0, 0.08);
+  --sel: #c5d3ea;
+  --scroll-track: #b8b8b8;
+  --button-top: #fafafa;
+  --button-bottom: #dcdcdc;
+  --deskbar-bg: rgba(216, 216, 216, 0.94);
+  --shadow-win: 0 30px 60px -32px rgba(16, 36, 80, 0.55), 0 2px 6px rgba(16, 36, 80, 0.12);
   --link: rgb(33, 93, 211);
   --code-bg: #f3f3f3;
-  --ui-font: "Swis721 BT", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ui-font: "Figtree Variable", "Swis721 BT", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display-font: "Outfit Variable", var(--ui-font);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --desktop: #16304f;
+  --chrome: #3a3f48;
+  --chrome-light: #5a606b;
+  --chrome-shadow: #23272e;
+  --chrome-dark: #0e1014;
+  --tab: #e8b400;
+  --tab-light: #fad046;
+  --tab-highlight: #ffe58a;
+  --tab-shadow: #8c6800;
+  --tab-box: #5c4500;
+  --tab-inactive: #464a52;
+  --tab-inactive-light: #5e636c;
+  --tab-inactive-ink: #c4c8cf;
+  --text: #e8ebf0;
+  --text-2: #9aa2b1;
+  --surface: #121725;
+  --well: #1a2030;
+  --rule: #252c3b;
+  --hover: rgba(255, 255, 255, 0.08);
+  --sel: #2d4466;
+  --scroll-track: #23272e;
+  --button-top: #3a404d;
+  --button-bottom: #2b303b;
+  --deskbar-bg: rgba(38, 42, 50, 0.94);
+  --shadow-win: 0 34px 64px -30px rgba(0, 0, 0, 0.85), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --link: #78aeff;
+  --code-bg: #0c111c;
 }
 
 * {
   box-sizing: border-box;
-  color: rgb(17, 17, 17);
+  color: var(--text);
 }
 
 body {
@@ -45,42 +97,132 @@ body {
   position: absolute;
   top: 0;
   right: 0;
-  width: 168px;
+  width: 176px;
   z-index: 2147483000;
-  background: var(--chrome);
+  background: var(--deskbar-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
   border-left: 1px solid var(--chrome-dark);
   border-bottom: 1px solid var(--chrome-dark);
+  box-shadow: inset 1px 1px 0 var(--chrome-light), 0 12px 30px -18px rgba(11, 13, 20, 0.6);
   font-family: var(--ui-font);
   font-size: 12px;
   line-height: 1;
   user-select: none;
 }
 
+/* The head stays on screen when the Deskbar folds */
+.deskbar-head {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  border-bottom: 1px solid var(--chrome-shadow);
+}
+
 .deskbar-logo {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 36px;
+  height: 100%;
   padding: 0 10px;
   text-decoration: none;
-  border-bottom: 1px solid var(--chrome-shadow);
-  box-shadow: inset 1px 1px 0 var(--chrome-light);
+}
+
+/* The window in front, named only while folded */
+.deskbar-front {
+  display: none;
+  min-width: 0;
+  max-width: 150px;
+  font-size: 12.5px;
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.deskbar-fold {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 5px;
+  padding: 0;
+  color: var(--text-2);
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.deskbar-fold:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.deskbar-fold svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Folded to its corner (desktop only; on a phone it's a bar across the top) */
+@media (min-width: 769px) {
+  :root[data-deskbar="folded"] .deskbar {
+    width: auto;
+    border-radius: 0 0 0 4px;
+  }
+
+  :root[data-deskbar="folded"] .deskbar-body {
+    display: none;
+  }
+
+  :root[data-deskbar="folded"] .deskbar-head {
+    border-bottom: 0;
+  }
+
+  :root[data-deskbar="folded"] .deskbar-logo {
+    flex: none;
+    padding-right: 6px;
+  }
+
+  :root[data-deskbar="folded"] .deskbar-front {
+    display: block;
+    padding-right: 6px;
+  }
+
+  :root[data-deskbar="folded"] .deskbar-head:has(.deskbar-front:not(:empty)) .deskbar-logo-text {
+    display: none;
+  }
+
+  :root[data-deskbar="folded"] .deskbar-fold svg {
+    transform: rotate(180deg);
+  }
 }
 
 .deskbar a,
 .deskbar a:hover {
-  color: #000;
+  color: var(--text);
   text-decoration: none;
 }
 
 .deskbar-logo:hover {
-  background: #c8c8c8;
+  background: var(--hover);
 }
 
 .deskbar-logo-mark {
   color: #1a3fb8;
   font-size: 24px;
   font-weight: 700;
+}
+
+:root[data-theme="dark"] .deskbar-logo-mark {
+  color: #6f94ff;
 }
 
 .deskbar-logo-text {
@@ -91,33 +233,69 @@ body {
   letter-spacing: -0.5px;
 }
 
+/* Date on the left, time on the right */
 .deskbar-tray {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 4px;
-  padding: 3px 6px;
-  height: 20px;
+  height: 28px;
+  padding: 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.deskbar-date,
+.deskbar-clock {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* The looks: three buttons in a sunken well; the chosen one sits pressed in */
+.deskbar-looks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  margin: 0 6px 6px;
+  padding: 2px;
+  background: var(--well);
   border: 1px solid var(--chrome-shadow);
   border-right-color: var(--chrome-light);
   border-bottom-color: var(--chrome-light);
+  border-radius: 3px;
 }
 
-.tray-led {
-  width: 8px;
-  height: 8px;
-  background: #3fcf3f;
-  border: 1px solid #1f6f1f;
+.deskbar-looks button {
+  height: 20px;
+  padding: 0;
+  font-family: var(--ui-font);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-2);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
 }
 
-.deskbar-clock {
-  font-size: 12px;
+.deskbar-looks button:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.deskbar-looks button[aria-pressed="true"] {
+  color: var(--text);
+  background: var(--sel);
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.25), inset -1px -1px 0 rgba(255, 255, 255, 0.35);
+}
+
+:root[data-theme="dark"] .deskbar-looks button[aria-pressed="true"] {
+  box-shadow: inset 1px 1px 0 #000, inset -1px -1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .deskbar-teams {
   list-style: none;
   margin: 0;
   padding: 0;
+  border-top: 1px solid var(--chrome-shadow);
 }
 
 .deskbar-teams li {
@@ -129,14 +307,14 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 10px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12.5px;
   text-decoration: none;
-  border-top: 1px solid var(--chrome-light);
-  border-bottom: 1px solid var(--chrome-shadow);
 }
 
 .deskbar-teams a:hover {
-  background: #c8c8c8;
+  background: var(--hover);
 }
 
 .team-icon {
@@ -153,7 +331,8 @@ body {
   padding: 0;
   max-height: calc(100vh - 200px);
   overflow-y: auto;
-  border-top: 2px solid var(--chrome-dark);
+  border-top: 1px solid var(--chrome-shadow);
+  padding: 2px 0;
 }
 
 .deskbar-windows:empty {
@@ -169,11 +348,11 @@ body {
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 5px 10px;
-  background: var(--chrome);
+  height: 26px;
+  padding: 0 10px;
+  color: var(--text);
+  background: none;
   border: none;
-  border-top: 1px solid var(--chrome-light);
-  border-bottom: 1px solid var(--chrome-shadow);
   font-family: var(--ui-font);
   font-size: 12px;
   line-height: 1;
@@ -182,19 +361,17 @@ body {
 }
 
 .deskbar-window:hover {
-  background: #c8c8c8;
+  background: var(--hover);
 }
 
-/* Focused window looks pressed in */
+/* The window in front gets the menus' selection blue */
 .deskbar-window.focused {
-  background: #c0c0c0;
-  border-top-color: var(--chrome-shadow);
-  border-bottom-color: var(--chrome-light);
+  background: var(--sel);
   font-weight: 700;
 }
 
 .deskbar-window.minimized .deskbar-window-label {
-  color: var(--chrome-dark);
+  color: var(--text-2);
   font-style: italic;
 }
 
@@ -241,7 +418,7 @@ body {
   padding: 0 6px;
   margin-bottom: -1px;
   background: linear-gradient(var(--tab-light), var(--tab));
-  border: 1px solid var(--chrome-dark);
+  border: 1px solid var(--tab-shadow);
   border-bottom: none;
   box-shadow: inset 1px 1px 0 var(--tab-highlight), inset -1px 0 0 var(--tab-shadow);
   cursor: move;
@@ -255,6 +432,7 @@ body {
   font-size: 13px;
   font-weight: 700;
   line-height: 24px;
+  color: #111;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -268,9 +446,9 @@ body {
   height: 13px;
   padding: 0;
   cursor: pointer;
-  border: 1px solid var(--chrome-dark);
-  background: linear-gradient(135deg, #fffbe6, var(--tab) 60%, #e0ae00);
-  box-shadow: inset 1px 1px 0 #fff;
+  border: 1px solid var(--tab-box);
+  background: linear-gradient(135deg, var(--tab-highlight), var(--tab) 60%, var(--tab-shadow));
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .title-bar button:active {
@@ -289,8 +467,8 @@ body {
 .title-bar button.resize::after {
   content: '';
   position: absolute;
-  border: 1px solid var(--chrome-dark);
-  background: linear-gradient(135deg, #fffbe6, var(--tab) 60%, #e0ae00);
+  border: 1px solid var(--tab-box);
+  background: linear-gradient(135deg, var(--tab-highlight), var(--tab) 60%, var(--tab-shadow));
 }
 
 .title-bar button.resize::before {
@@ -346,32 +524,35 @@ body {
 /* Unfocused windows get a gray tab (desktop only; mobile has no focus) */
 @media (min-width: 769px) {
   .window:not(.focused) .title-bar {
-    background: linear-gradient(#f4f4f4, var(--tab-inactive));
-    box-shadow: inset 1px 1px 0 #fff, inset -1px 0 0 var(--chrome-shadow);
+    background: linear-gradient(var(--tab-inactive-light), var(--tab-inactive));
+    border-color: var(--chrome-shadow);
+    box-shadow: inset 1px 1px 0 var(--tab-inactive-light), inset -1px 0 0 var(--chrome-shadow);
   }
 
   .window:not(.focused) .title-bar .title {
-    color: #555;
+    color: var(--tab-inactive-ink);
   }
 
   .window:not(.focused) .title-bar button,
   .window:not(.focused) .title-bar button.resize::before,
   .window:not(.focused) .title-bar button.resize::after {
-    background: linear-gradient(135deg, #fff, #e0e0e0 60%, #b8b8b8);
+    border-color: var(--chrome-shadow);
+    background: linear-gradient(135deg, var(--tab-inactive-light) 15%, var(--tab-inactive));
   }
 }
 
 /* Gray beveled frame around window contents */
 .window-frame {
   position: relative;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--chrome-dark);
   padding: 5px;
   box-shadow:
     inset 1px 1px 0 var(--chrome-light),
     inset -1px -1px 0 var(--chrome-shadow),
     inset 0 0 0 4px var(--chrome),
-    inset 0 0 0 5px var(--chrome-shadow);
+    inset 0 0 0 5px var(--chrome-shadow),
+    var(--shadow-win);
   overflow: hidden;
 }
 
@@ -381,7 +562,7 @@ body {
   gap: 12px;
   padding: 6px 10px;
   font-size: 13px;
-  background: #f0f0f0;
+  background: var(--well);
   border-bottom: 1px solid var(--chrome-shadow);
 }
 
@@ -414,21 +595,29 @@ body {
   margin-top: 0;
   padding: 1px 4px;
   line-height: 1.3;
+  border-radius: 2px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+.desktop-icon:hover .icon-label {
+  background: rgba(11, 30, 70, 0.55);
 }
 
 .icon-shape {
   display: block;
   width: 64px;
   height: 64px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
 }
 
 .desktop-icon.selected .icon-shape {
-  filter: brightness(0.7);
+  filter: brightness(0.7) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
 }
 
 .desktop-icon.selected .icon-label {
   background: #000;
   color: #fff;
+  text-shadow: none;
 }
 
 /* Folder windows (Extras): Tracker-style icon view */
@@ -466,8 +655,8 @@ body {
 
 .folder-icon:hover .folder-icon-label,
 .folder-icon:focus-visible .folder-icon-label {
-  background: #000;
-  color: #fff;
+  background: var(--text);
+  color: var(--surface);
 }
 
 /* Window contents */
@@ -486,7 +675,7 @@ body {
   overflow-y: auto;
   overflow-x: hidden;
   max-height: calc(100vh - 200px);
-  scrollbar-color: var(--chrome) #b8b8b8;
+  scrollbar-color: var(--chrome) var(--scroll-track);
 }
 
 .window-contents.wide-contents {
@@ -513,7 +702,7 @@ body {
 /* BeOS-ish scrollbars */
 .window-frame,
 .window-contents {
-  scrollbar-color: var(--chrome) #b8b8b8;
+  scrollbar-color: var(--chrome) var(--scroll-track);
 }
 
 .window-frame::-webkit-scrollbar,
@@ -523,7 +712,7 @@ body {
 
 .window-frame::-webkit-scrollbar-track,
 .window-contents::-webkit-scrollbar-track {
-  background: #b8b8b8;
+  background: var(--scroll-track);
   border-left: 1px solid var(--chrome-shadow);
 }
 
@@ -531,7 +720,7 @@ body {
 .window-contents::-webkit-scrollbar-thumb {
   background: var(--chrome);
   border: 1px solid var(--chrome-dark);
-  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 var(--chrome-shadow);
+  box-shadow: inset 1px 1px 0 var(--chrome-light), inset -1px -1px 0 var(--chrome-shadow);
 }
 
 @media (max-width: 768px) {
@@ -555,20 +744,42 @@ body {
   .deskbar {
     position: relative;
     display: flex;
+    flex-wrap: wrap;
     align-items: stretch;
     align-self: stretch;
     width: auto;
     border-left: none;
   }
 
+  /* One bar: the head and body's parts sit side by side */
+  .deskbar-head,
+  .deskbar-body {
+    display: contents;
+  }
+
+  .deskbar-fold,
+  .deskbar-front,
+  .deskbar-date {
+    display: none;
+  }
+
   .deskbar-logo {
-    border-bottom: none;
+    flex: none;
+    height: 36px;
     border-right: 1px solid var(--chrome-shadow);
   }
 
   .deskbar-teams {
     display: flex;
     flex: 1;
+    border-top: none;
+  }
+
+  /* Second row: the clock, then the looks */
+  .deskbar-looks {
+    order: 4;
+    flex: 1;
+    margin: 6px 6px 6px 0;
   }
 
   .deskbar-windows {
@@ -576,10 +787,7 @@ body {
   }
 
   .deskbar-teams a {
-    height: 100%;
-    border-top: none;
-    border-bottom: none;
-    border-left: 1px solid var(--chrome-light);
+    height: 36px;
     border-right: 1px solid var(--chrome-shadow);
   }
 
@@ -589,11 +797,7 @@ body {
 
   .deskbar-tray {
     order: 3;
-    height: auto;
-  }
-
-  .tray-led {
-    display: none;
+    height: 36px;
   }
 
   .window {
@@ -667,10 +871,16 @@ pre.astro-code {
   padding: 1em;
 }
 
+/* Shiki writes both themes' colors; the dark ones are CSS variables */
+:root[data-theme="dark"] .astro-code,
+:root[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark) !important;
+}
+
 header {
   text-align: center;
   padding: 10px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--rule);
 }
 
 footer {
@@ -705,14 +915,26 @@ img {
   width: 100%;
   margin: 0;
   text-align: center;
-  font-size: 28px;
+  font-family: var(--display-font);
+  font-size: 32px;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Headings in a window's contents take the display face */
+.window-contents h1,
+.window-contents h2,
+.window-contents h3,
+.section-title {
+  font-family: var(--display-font);
+  letter-spacing: -0.01em;
 }
 
 .subtitle {
   text-align: center;
-  color: rgb(182,182,182);
+  color: var(--text-2);
   margin: 0;
   margin-top: 10px;
   margin-bottom: 10px;
@@ -726,7 +948,7 @@ img {
   margin-right: auto;
   margin-bottom: 10px;
   background: none;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--rule);
   height: 0;
   width: 100%;
 }
@@ -786,7 +1008,8 @@ img {
   width: 100%;
   font-size: 18px;
   font-family: Menlo, Monaco, "DejaVu Sans Mono", monospace;
-  background: #fff;
+  color: var(--text);
+  background: var(--surface);
   border: 1px solid var(--chrome-shadow);
   border-right-color: var(--chrome-light);
   border-bottom-color: var(--chrome-light);
@@ -821,7 +1044,7 @@ img {
 
 .card {
   text-align: center;
-  background-color: white;
+  background-color: var(--surface);
   border: 1px solid var(--chrome-dark);
   box-shadow: inset 0 0 0 4px var(--chrome), inset 0 0 0 5px var(--chrome-shadow);
   display: flex;
@@ -845,7 +1068,7 @@ img {
 
 /* Default button gets the BeOS dark ring */
 #library-button {
-  box-shadow: 0 0 0 2px var(--chrome-dark), inset 1px 1px 0 #fff, inset -1px -1px 0 var(--chrome-shadow);
+  box-shadow: 0 0 0 2px var(--chrome-dark), inset 1px 1px 0 var(--chrome-light), inset -1px -1px 0 var(--chrome-shadow);
 }
 
 #library-instructions {
@@ -870,7 +1093,7 @@ img {
   width: 49%;
   font-weight: 400;
   line-height: 1.5;
-  color: #212529;
+  color: var(--text);
   text-align: center;
   text-decoration: none;
   vertical-align: middle;
@@ -879,15 +1102,15 @@ img {
   -moz-user-select: none;
   user-select: none;
   font-family: var(--ui-font);
-  background: linear-gradient(#fafafa, #dcdcdc);
+  background: linear-gradient(var(--button-top), var(--button-bottom));
   border: 1px solid var(--chrome-dark);
-  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 var(--chrome-shadow);
+  box-shadow: inset 1px 1px 0 var(--chrome-light), inset -1px -1px 0 var(--chrome-shadow);
   padding: 0.3rem 0.75rem;
   font-size: 1rem;
   border-radius: 3px;
 }
 
 .btn:active {
-  background: linear-gradient(#c8c8c8, #e4e4e4);
+  background: linear-gradient(var(--button-bottom), var(--button-top));
   box-shadow: inset 1px 1px 0 var(--chrome-shadow);
 }

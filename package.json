@@ -8,6 +8,8 @@
     },
     "dependencies": {
         "@astrojs/rss": "^4.0.14",
+        "@fontsource-variable/figtree": "^5.3.1",
+        "@fontsource-variable/outfit": "^5.3.1",
         "astro": "^7.4.7"
     },
     "devDependencies": {
