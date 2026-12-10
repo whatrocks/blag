@@ -291,6 +291,13 @@ body {
   box-shadow: inset 1px 1px 0 #000, inset -1px -1px 0 rgba(255, 255, 255, 0.12);
 }
 
+/* Neko needs a mouse to chase, and stays home when motion is reduced */
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce), (max-width: 768px) {
+  .deskbar-neko {
+    display: none;
+  }
+}
+
 .deskbar-teams {
   list-style: none;
   margin: 0;

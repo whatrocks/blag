@@ -34,6 +34,44 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   });
 
+  // Neko, the cat who chases the pointer (oneko.js, vendored in /static).
+  // On unless switched off, which is saved like the look. Only where there's
+  // a mouse to chase and motion isn't reduced (oneko.js checks that too).
+  var nekoButtons = document.querySelectorAll('[data-set-neko]');
+  var nekoCanRun = matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nekoLoading = false;
+  function showNeko(on) {
+    nekoButtons.forEach(function(b) {
+      b.setAttribute('aria-pressed', String((b.dataset.setNeko === 'on') === on));
+    });
+    var cat = document.getElementById('oneko');
+    if (!on) {
+      // oneko.js stops itself once its element leaves the page
+      if (cat) cat.remove();
+    } else if (!cat && !nekoLoading && nekoCanRun) {
+      // Each run of the script makes a fresh cat
+      nekoLoading = true;
+      var script = document.createElement('script');
+      script.src = '/oneko.js';
+      script.dataset.cat = '/oneko.gif';
+      script.onload = script.onerror = function() {
+        nekoLoading = false;
+        script.remove();
+      };
+      document.body.appendChild(script);
+    }
+  }
+  var nekoSaved = null;
+  try { nekoSaved = localStorage.getItem('beos-neko'); } catch (e) {}
+  showNeko(nekoSaved !== 'off');
+  nekoButtons.forEach(function(b) {
+    b.addEventListener('click', function() {
+      showNeko(b.dataset.setNeko === 'on');
+      remember('beos-neko', b.dataset.setNeko);
+    });
+  });
+
   // Folding the Deskbar down to its corner, so it covers nothing. The
   // desktop icons sit just under it, wherever its foot is.
   var deskbar = document.querySelector('nav.deskbar');
