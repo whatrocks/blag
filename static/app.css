@@ -2,7 +2,7 @@
  * BeOS-inspired theme: blue desktop, yellow window tabs,
  * gray beveled window frames and a Deskbar in the corner.
  *
- * Two looks, after Olo Desktop's: Daytime (light) and Nighttime (dark).
+ * Two looks: Daytime (light) and Nighttime (dark).
  * The look is a data-theme attribute on <html>, set before first paint by
  * the inline script in App.astro and switched from the Deskbar.
  */
@@ -233,7 +233,7 @@ body {
   letter-spacing: -0.5px;
 }
 
-/* Date on the left, time on the right, as Olo's tray has them */
+/* Date on the left, time on the right */
 .deskbar-tray {
   display: flex;
   align-items: center;
