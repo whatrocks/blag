@@ -1,174 +1,415 @@
 ---
-// The Radio: a player bar across the bottom of the desktop with three
-// channels. Picking one tunes in its station in a little window that pops up
-// over the bar. Players load only when tuned in, and one plays at a time.
-// The bar lives in the layout, outside every window, so SPA navigation
-// leaves it (and whatever it's playing) alone.
-// Money Back Guarantee*'s YouTube playlist: the `list=` ID from the
-// playlist's URL. Until it's set, the channel offers the clay band's
-// Wake-Up Call instead.
-const MBG_PLAYLIST = 'PLL8_iGVHCQc8';
-
+// The Radio: one WinAmp-style player bar across the bottom of the desktop,
+// with three channels. Fahrenheit 52 plays its episode MP3s in an <audio>
+// element; CS Primer Show and Money Back Guarantee* play YouTube playlists
+// through the IFrame Player API, the video showing small in the display.
+// The bar sits outside every window, so SPA navigation keeps it playing.
 const channels = [
   { id: 'f52', name: 'Fahrenheit 52', short: 'F52' },
-  { id: 'csprimer', name: 'CS Primer Show', short: 'CS Primer' },
+  { id: 'csprimer', name: 'CS Primer Show', short: 'CS' },
   { id: 'mbg', name: 'Money Back Guarantee*', short: 'MBG*' },
 ];
 ---
 
-<div class="radio" id="radio">
-  <section class="radio-tuner" id="radio-tuner" aria-labelledby="radio-tuner-title" hidden>
-    <div class="title-bar">
-      <button class="close" type="button" aria-label="Hide station" data-radio-hide></button>
-      <h2 class="title" id="radio-tuner-title"></h2>
-    </div>
-    <div class="window-frame">
-      <div class="radio-station" data-station="f52" hidden>
-        <div class="details-bar">
-          <span>A short story every week for a year</span>
-          <a href="https://f52.charlieharrington.com">Read the stories</a>
-        </div>
-        <iframe
-          data-src="https://embed.podcasts.apple.com/us/podcast/fahrenheit-52/id1600947555"
-          title="Fahrenheit 52 on Apple Podcasts"
-          height="450"
-          allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
-          sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>
-      </div>
-      <div class="radio-station" data-station="csprimer" hidden>
-        <div class="details-bar">
-          <span>Computer science and CS education, with Oz Nova</span>
-          <a href="https://show.csprimer.com">show.csprimer.com</a>
-        </div>
-        <iframe
-          data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PL4E4jY21e9ntlbxBV1rUU3b8HWldkUTz2"
-          title="The CS Primer Show on YouTube"
-          height="236"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen></iframe>
-      </div>
-      <div class="radio-station" data-station="mbg" hidden>
-        <div class="details-bar">
-          <span>Dads from Marin and the East Bay, after bedtime</span>
-          <a href="https://mbgstar.com">mbgstar.com</a>
-        </div>
-        {MBG_PLAYLIST && (
-          <iframe
-            data-src={`https://www.youtube-nocookie.com/embed/videoseries?list=${MBG_PLAYLIST}`}
-            title="Money Back Guarantee* on YouTube"
-            height="236"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen></iframe>
-        )}
-        <a class="radio-mbg" href="/wake-up-call">
-          <img src="/icons/wake-up-call.svg" alt="" width="64" height="64">
-          <span>
-            <strong>Wake-Up Call</strong>
-            <span>Hand the clay band their instruments and hear them jam through it</span>
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
+<div class="radio" id="radio" role="region" aria-label="Radio" data-status="stopped">
+  <span class="radio-brand" aria-hidden="true">Radio</span>
 
-  <div class="radio-bar">
-    <span class="radio-label" aria-hidden="true">
-      <svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z"/><path class="radio-waves" d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6 6 0 0 1 0 9"/></svg>
-      Radio
-    </span>
-    <div class="radio-channels" role="group" aria-label="Channels">
-      {channels.map((c) => (
-        <button type="button" data-channel={c.id} data-name={c.name} aria-pressed="false" title={c.name}>
-          <span class="radio-led" aria-hidden="true"></span>
-          <span class="radio-name">{c.name}</span>
-          <span class="radio-short">{c.short}</span>
-        </button>
-      ))}
+  <div class="radio-transport">
+    <button type="button" data-radio="prev" aria-label="Previous track" title="Previous">
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2h1.6v8H2zM10 2v8L4 6z"/></svg>
+    </button>
+    <button type="button" data-radio="play" aria-label="Play" title="Play">
+      <svg class="radio-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9L10.5 6z"/></svg>
+      <svg class="radio-playing" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2h2.6v8H2.5zM6.9 2h2.6v8H6.9z"/></svg>
+    </button>
+    <button type="button" data-radio="pause" aria-label="Pause" title="Pause">
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2h2.6v8H2.5zM6.9 2h2.6v8H6.9z"/></svg>
+    </button>
+    <button type="button" data-radio="stop" aria-label="Stop" title="Stop">
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5h7v7h-7z"/></svg>
+    </button>
+    <button type="button" data-radio="next" aria-label="Next track" title="Next">
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.4 2H10v8H8.4zM2 2v8l6-4z"/></svg>
+    </button>
+  </div>
+
+  <div class="radio-lcd">
+    <div class="radio-screen">
+      <canvas class="radio-vis" id="radio-vis" width="64" height="30" aria-hidden="true"></canvas>
+      <div class="radio-yt"><div id="radio-yt"></div></div>
     </div>
-    <span class="radio-now" id="radio-now" aria-live="polite">Pick a channel</span>
-    <button class="radio-off" id="radio-off" type="button" hidden>Off</button>
+    <span class="radio-state" id="radio-state" aria-hidden="true"></span>
+    <button type="button" class="radio-time" id="radio-time" title="Elapsed / remaining">00:00</button>
+    <div class="radio-marquee">
+      <span class="radio-title" id="radio-title"></span>
+    </div>
+    <span class="radio-len" id="radio-len" title="Track length">--:--</span>
+  </div>
+
+  <input class="radio-seek" id="radio-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Track position">
+  <input class="radio-vol" id="radio-vol" type="range" min="0" max="100" value="80" aria-label="Volume" title="Volume">
+
+  <div class="radio-channels" role="group" aria-label="Channels">
+    {channels.map((c) => (
+      <button type="button" data-channel={c.id} data-name={c.name} aria-pressed="false" title={c.name}>
+        <span class="radio-led" aria-hidden="true"></span>
+        <span class="radio-name">{c.name}</span>
+        <span class="radio-short" aria-hidden="true">{c.short}</span>
+      </button>
+    ))}
   </div>
 </div>
 
-<script is:inline>
-  (function () {
-    var radio = document.getElementById('radio');
-    if (!radio) return;
-    var tuner = document.getElementById('radio-tuner');
-    var tunerTitle = document.getElementById('radio-tuner-title');
-    var now = document.getElementById('radio-now');
-    var off = document.getElementById('radio-off');
-    var buttons = radio.querySelectorAll('[data-channel]');
-    var current = null;
+<script>
+  import { f52Episodes, f52Audio, csPrimerPlaylist, mbgPlaylist, mbgVideos } from '../data/radio';
 
-    function station(id) {
-      return radio.querySelector('.radio-station[data-station="' + id + '"]');
+  // Just the parts of the YouTube IFrame Player API used here
+  type PlaylistArg = string | string[] | { listType: string; list: string; index?: number };
+  interface YTPlayer {
+    loadPlaylist(list: PlaylistArg, index?: number): void;
+    playVideo(): void;
+    pauseVideo(): void;
+    nextVideo(): void;
+    previousVideo(): void;
+    seekTo(seconds: number, allowSeekAhead: boolean): void;
+    setVolume(volume: number): void;
+    getCurrentTime(): number;
+    getDuration(): number;
+    getPlaylist(): string[] | null;
+    getPlaylistIndex(): number;
+    getVideoData(): { title?: string };
+    getPlayerState(): number;
+  }
+  interface YTNamespace {
+    Player: new (el: HTMLElement, opts: object) => YTPlayer;
+    PlayerState: { ENDED: number; PLAYING: number; PAUSED: number };
+  }
+  type Win = Window & { YT?: YTNamespace; onYouTubeIframeAPIReady?: () => void };
+
+  type ChannelId = 'f52' | 'csprimer' | 'mbg';
+  type Status = 'stopped' | 'playing' | 'paused';
+
+  /** A channel's player, as the bar drives it. */
+  interface Source {
+    play(): void;
+    pause(): void;
+    stop(): void;
+    step(by: 1 | -1): void;
+    seek(seconds: number): void;
+    volume(v: number): void;
+    time(): number;
+    duration(): number;
+    title(): string;
+  }
+
+  const STORE = 'beos-radio';
+  const CHANNELS: ChannelId[] = ['f52', 'csprimer', 'mbg'];
+
+  function clock(s: number) {
+    if (!isFinite(s) || s < 0) return '--:--';
+    s = Math.floor(s);
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    const mm = String(m).padStart(2, '0'), ss = String(sec).padStart(2, '0');
+    return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+  }
+
+  function mount(radio: HTMLElement) {
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const titleEl = $('radio-title');
+    const timeEl = $<HTMLButtonElement>('radio-time');
+    const lenEl = $('radio-len');
+    const stateEl = $('radio-state');
+    const seek = $<HTMLInputElement>('radio-seek');
+    const vol = $<HTMLInputElement>('radio-vol');
+    const vis = $<HTMLCanvasElement>('radio-vis');
+    const channelButtons = radio.querySelectorAll<HTMLButtonElement>('[data-channel]');
+
+    let saved: { channel?: ChannelId; f52?: number; volume?: number } = {};
+    try { saved = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch {}
+
+    let channel: ChannelId = saved.channel && CHANNELS.includes(saved.channel) ? saved.channel : 'f52';
+    let f52Index = Math.min(Math.max(Number(saved.f52) || 0, 0), f52Episodes.length - 1);
+    let source: Source | null = null;
+    let status: Status = 'stopped';
+    let dragging = false;
+    let remaining = false;
+    let message = '';
+    if (typeof saved.volume === 'number') vol.value = String(saved.volume);
+
+    const remember = () => {
+      try { localStorage.setItem(STORE, JSON.stringify({ channel, f52: f52Index, volume: Number(vol.value) })); } catch {}
+    };
+    const episode = () => f52Episodes[f52Index];
+    const f52Title = () => `${episode().week}. Fahrenheit 52 - ${episode().title}`;
+
+    // ---- Fahrenheit 52: plain audio ----
+    let audio: HTMLAudioElement | null = null;
+    function loadF52(play: boolean) {
+      if (!audio) return;
+      audio.src = f52Audio(episode().week);
+      remember();
+      if (play) audio.play().catch(() => {});
+      render();
+    }
+    function f52(): Source {
+      if (!audio) {
+        audio = new Audio();
+        audio.preload = 'none';
+        audio.addEventListener('ended', () => {
+          if (f52Index < f52Episodes.length - 1) { f52Index++; loadF52(true); } else setStatus('stopped');
+        });
+        audio.addEventListener('error', () => {
+          if (channel === 'f52' && audio?.getAttribute('src')) { message = 'Couldn’t load this episode'; setStatus('stopped'); }
+        });
+        audio.addEventListener('playing', () => { message = ''; setStatus('playing'); });
+        audio.addEventListener('pause', () => { if (status === 'playing' && channel === 'f52') setStatus('paused'); });
+      }
+      const a = audio;
+      const ensure = () => { if (!a.getAttribute('src')) loadF52(false); };
+      return {
+        play: () => { ensure(); a.play().catch(() => {}); },
+        pause: () => a.pause(),
+        stop: () => { a.pause(); if (a.readyState) a.currentTime = 0; },
+        step: (by) => {
+          f52Index = (f52Index + by + f52Episodes.length) % f52Episodes.length;
+          loadF52(status === 'playing');
+        },
+        seek: (s) => { ensure(); a.currentTime = s; },
+        volume: (v) => { a.volume = v / 100; },
+        time: () => a.currentTime || 0,
+        duration: () => (isFinite(a.duration) && a.duration) || episode().duration,
+        title: f52Title,
+      };
     }
 
-    // Stop a station by unloading its player
-    function silence(id) {
-      var el = station(id);
-      if (!el) return;
-      el.hidden = true;
-      var frame = el.querySelector('iframe');
-      if (frame) frame.removeAttribute('src');
+    // ---- YouTube channels, sharing one small player in the display ----
+    let yt: YTPlayer | null = null;
+    let ytReady: Promise<YTPlayer> | null = null;
+    let ytChannel: ChannelId | null = null;
+    let mbgFellBack = false;
+
+    function youTube(): Promise<YTPlayer> {
+      if (ytReady) return ytReady;
+      ytReady = new Promise((resolve) => {
+        const w = window as Win;
+        const make = () => {
+          const player = new w.YT!.Player($('radio-yt'), {
+            width: 64,
+            height: 36,
+            host: 'https://www.youtube-nocookie.com',
+            playerVars: { controls: 0, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, fs: 0 },
+            events: {
+              onReady: () => { yt = player; player.setVolume(Number(vol.value)); resolve(player); },
+              onStateChange: (e: { data: number }) => {
+                if (channel !== ytChannel) return;
+                const S = w.YT!.PlayerState;
+                if (e.data === S.PLAYING) { message = ''; setStatus('playing'); }
+                else if (e.data === S.PAUSED) setStatus('paused');
+                else if (e.data === S.ENDED) setStatus('stopped');
+                else render();
+              },
+              onError: () => {
+                // A playlist YouTube can't load: fall back to the band's videos
+                if (ytChannel === 'mbg' && !mbgFellBack) {
+                  mbgFellBack = true;
+                  player.loadPlaylist(mbgVideos);
+                } else {
+                  message = 'Couldn’t play this video';
+                  setStatus('stopped');
+                }
+              },
+            },
+          });
+        };
+        if (w.YT && w.YT.Player) return make();
+        const prev = w.onYouTubeIframeAPIReady;
+        w.onYouTubeIframeAPIReady = () => { prev?.(); make(); };
+        const s = document.createElement('script');
+        s.src = 'https://www.youtube.com/iframe_api';
+        s.onerror = () => { message = 'Couldn’t reach YouTube'; ytReady = null; s.remove(); setStatus('stopped'); };
+        document.head.appendChild(s);
+      });
+      return ytReady;
+    }
+
+    function ytSource(id: ChannelId): Source {
+      const name = id === 'mbg' ? 'Money Back Guarantee*' : 'CS Primer Show';
+      const live = () => (yt && ytChannel === id ? yt : null);
+      // Calls made before this channel's playlist is loaded wait for it
+      const withPlayer = (fn: (p: YTPlayer) => void) => {
+        const p = live();
+        if (p) return fn(p);
+        message = 'Tuning in…';
+        render();
+        youTube().then((player) => {
+          if (channel !== id) return;
+          if (ytChannel !== id) {
+            ytChannel = id;
+            if (id === 'mbg' && mbgFellBack) player.loadPlaylist(mbgVideos);
+            else player.loadPlaylist({ listType: 'playlist', list: id === 'mbg' ? mbgPlaylist : csPrimerPlaylist });
+            return; // loadPlaylist starts playing on its own
+          }
+          fn(player);
+        });
+      };
+      return {
+        play: () => withPlayer((p) => p.playVideo()),
+        pause: () => live()?.pauseVideo(),
+        stop: () => { const p = live(); if (p) { p.pauseVideo(); p.seekTo(0, true); } },
+        step: (by) => withPlayer((p) => {
+          const list = p.getPlaylist();
+          if (!list || list.length < 2) p.seekTo(0, true);
+          else if (by > 0) p.nextVideo();
+          else p.previousVideo();
+        }),
+        seek: (s) => live()?.seekTo(s, true),
+        volume: (v) => yt?.setVolume(v),
+        time: () => live()?.getCurrentTime() || 0,
+        duration: () => live()?.getDuration() || NaN,
+        title: () => {
+          const p = live();
+          const t = p?.getVideoData()?.title;
+          if (!p || !t) return name;
+          return `${(p.getPlaylistIndex() ?? 0) + 1}. ${name} - ${t}`;
+        },
+      };
+    }
+
+    const sourceFor = (id: ChannelId): Source => (id === 'f52' ? f52() : ytSource(id));
+
+    // ---- The bar ----
+    function setStatus(s: Status) {
+      status = s;
+      render();
     }
 
     function render() {
-      buttons.forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b.dataset.channel === current));
+      const name = radio.querySelector<HTMLElement>(`[data-channel="${channel}"]`)!.dataset.name!;
+      const base = source ? source.title() : channel === 'f52' ? f52Title() : name;
+      const len = source ? source.duration() : channel === 'f52' ? episode().duration : NaN;
+      const t = source ? source.time() : 0;
+      const line = message ? `${name} - ${message}` : base;
+
+      if (titleEl.dataset.line !== line) {
+        titleEl.dataset.line = line;
+        // Twice over, so the scroll loops without a seam
+        titleEl.textContent = `${line}  ***  ${line}  ***  `;
+        radio.setAttribute('aria-label', `Radio: ${line}`);
+      }
+      if (!dragging) {
+        timeEl.textContent = remaining && isFinite(len) ? `-${clock(len - t)}` : clock(t);
+        seek.value = isFinite(len) && len > 0 ? String(Math.round((t / len) * 1000)) : '0';
+      }
+      seek.style.setProperty('--fill', `${Number(seek.value) / 10}%`);
+      lenEl.textContent = clock(len);
+      stateEl.dataset.state = status;
+      radio.dataset.status = status;
+      radio.dataset.channel = channel;
+      channelButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.channel === channel)));
+    }
+
+    function current() {
+      if (!source) {
+        source = sourceFor(channel);
+        source.volume(Number(vol.value));
+      }
+      return source;
+    }
+
+    function tune(id: ChannelId) {
+      source?.stop();
+      source = null;
+      status = 'stopped';
+      message = '';
+      channel = id;
+      remember();
+      current().play();
+      render();
+    }
+
+    const actions: Record<string, () => void> = {
+      // On phones Pause is hidden, and Play toggles instead
+      play: () => {
+        if (status === 'playing' && matchMedia('(max-width: 768px)').matches) source?.pause();
+        else current().play();
+      },
+      pause: () => {
+        if (status === 'paused') current().play();
+        else source?.pause();
+      },
+      stop: () => { source?.stop(); setStatus('stopped'); },
+      next: () => { current().step(1); render(); },
+      prev: () => {
+        const src = current();
+        // Like WinAmp: a few seconds in, back goes to the top of the track
+        if (src.time() > 3) src.seek(0); else src.step(-1);
+        render();
+      },
+    };
+
+    radio.querySelectorAll<HTMLButtonElement>('[data-radio]').forEach((b) => {
+      b.addEventListener('click', () => actions[b.dataset.radio!]());
+    });
+
+    channelButtons.forEach((b) => {
+      b.addEventListener('click', () => {
+        const id = b.dataset.channel as ChannelId;
+        if (id !== channel) return tune(id);
+        // The tuned channel's button plays and pauses it
+        if (status === 'playing') source?.pause(); else current().play();
       });
-      radio.classList.toggle('on', current !== null);
-      off.hidden = current === null;
-      if (current === null) {
-        now.textContent = 'Pick a channel';
-        tuner.hidden = true;
-        return;
-      }
-      var name = radio.querySelector('[data-channel="' + current + '"]').dataset.name;
-      now.textContent = 'Tuned to ' + name;
-      tunerTitle.textContent = name;
-    }
-
-    function tune(id) {
-      if (id === current) {
-        // Same channel again: show or hide its window, keep it playing
-        tuner.hidden = !tuner.hidden;
-        return;
-      }
-      if (current) silence(current);
-      current = id;
-      var el = station(id);
-      var frame = el.querySelector('iframe');
-      if (frame && !frame.getAttribute('src')) frame.src = frame.dataset.src;
-      el.hidden = false;
-      tuner.hidden = false;
-      render();
-    }
-
-    buttons.forEach(function (b) {
-      b.addEventListener('click', function () { tune(b.dataset.channel); });
     });
 
-    off.addEventListener('click', function () {
-      if (current) silence(current);
-      current = null;
+    timeEl.addEventListener('click', () => { remaining = !remaining; render(); });
+
+    const seekLength = () => (source ? source.duration() : channel === 'f52' ? episode().duration : NaN);
+    seek.addEventListener('input', () => {
+      dragging = true;
+      const len = seekLength();
+      if (isFinite(len)) timeEl.textContent = clock((Number(seek.value) / 1000) * len);
+      seek.style.setProperty('--fill', `${Number(seek.value) / 10}%`);
+    });
+    seek.addEventListener('change', () => {
+      dragging = false;
+      const len = seekLength();
+      if (isFinite(len)) current().seek((Number(seek.value) / 1000) * len);
       render();
     });
 
-    radio.querySelector('[data-radio-hide]').addEventListener('click', function () {
-      tuner.hidden = true;
+    vol.addEventListener('input', () => {
+      source?.volume(Number(vol.value));
+      vol.style.setProperty('--fill', `${vol.value}%`);
+      remember();
     });
+    vol.style.setProperty('--fill', `${vol.value}%`);
 
-    // The Wake-Up Call link opens its window and tucks the tuner away
-    radio.querySelector('.radio-mbg').addEventListener('click', function () {
-      tuner.hidden = true;
-    });
+    // ---- The little spectrum analyzer: for show, since the MP3s come
+    // from another origin and YouTube's audio can't be tapped at all ----
+    const ctx = vis.getContext('2d')!;
+    const bars = new Array(14).fill(0);
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const grad = ctx.createLinearGradient(0, vis.height, 0, 0);
+    grad.addColorStop(0, '#18b418');
+    grad.addColorStop(0.6, '#d8d820');
+    grad.addColorStop(1, '#ee4018');
+    function draw() {
+      const w = vis.width, h = vis.height, bw = w / bars.length;
+      const on = status === 'playing' && !still.matches;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = grad;
+      for (let i = 0; i < bars.length; i++) {
+        const target = on ? (0.25 + Math.random() * 0.75) * (1 - i / (bars.length * 1.7)) : 0;
+        bars[i] += (target - bars[i]) * (on ? 0.5 : 0.18);
+        const bh = Math.max(1, Math.round(bars[i] * h));
+        ctx.fillRect(Math.round(i * bw), h - bh, Math.max(1, Math.round(bw) - 1), bh);
+      }
+    }
 
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !tuner.hidden) tuner.hidden = true;
-    });
-  })();
+    setInterval(() => { if (status === 'playing') render(); }, 250);
+    setInterval(draw, 80);
+    render();
+  }
+
+  const radio = document.getElementById('radio');
+  if (radio) mount(radio);
 </script>

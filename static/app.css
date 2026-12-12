@@ -37,7 +37,7 @@
   --code-bg: #f3f3f3;
   --ui-font: "Figtree Variable", "Swis721 BT", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --display-font: "Outfit Variable", var(--ui-font);
-  --radio-h: 38px;
+  --radio-h: 40px;
 }
 
 :root[data-theme="dark"] {
@@ -1123,262 +1123,362 @@ img {
   box-shadow: inset 1px 1px 0 var(--chrome-shadow);
 }
 
-/* Radio: the player bar across the bottom, with a channel per show */
+/*
+ * Radio: one WinAmp-style bar across the bottom. It's a skin, so it keeps
+ * its gunmetal and green LCD in both looks; the colors are its own
+ * variables, set once here.
+ */
+:root {
+  --amp-metal-top: #4a4c63;
+  --amp-metal: #2e2f42;
+  --amp-metal-bottom: #20212f;
+  --amp-bevel-light: #6c6e8c;
+  --amp-bevel-dark: #101018;
+  --amp-lcd: #000;
+  --amp-green: #00e000;
+  --amp-green-dim: #0a5c0a;
+  --amp-gold: #e6c34a;
+  --amp-button-top: #c6c8d4;
+  --amp-button-bottom: #8b8da0;
+}
+
 .radio {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 2147482000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--radio-h);
+  padding: 0 8px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    linear-gradient(var(--amp-metal-top), var(--amp-metal) 45%, var(--amp-metal-bottom));
+  border-top: 1px solid var(--amp-bevel-light);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 var(--amp-bevel-dark), 0 -8px 24px -14px rgba(0, 0, 0, 0.7);
   font-family: var(--ui-font);
   font-size: 12px;
   line-height: 1;
-}
-
-.radio-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: var(--radio-h);
-  padding: 0 10px;
-  background: var(--deskbar-bg);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  backdrop-filter: blur(14px) saturate(1.2);
-  border-top: 1px solid var(--chrome-dark);
-  box-shadow: inset 0 1px 0 var(--chrome-light), 0 -12px 30px -18px rgba(11, 13, 20, 0.6);
   user-select: none;
 }
 
-.radio-label {
+.radio * {
+  color: inherit;
+}
+
+/* The title stripe: gold lettering between grooved bars, like the main
+   window's title bar */
+.radio-brand {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex: none;
+  color: var(--amp-gold);
   font-family: var(--display-font);
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 #000;
 }
 
-.radio-label svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.radio-brand::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: repeating-linear-gradient(var(--amp-gold) 0 1px, transparent 1px 3px);
+  opacity: 0.7;
 }
 
-.radio-label svg path:first-child {
+/* Transport buttons: small, gray, beveled */
+.radio-transport {
+  display: flex;
+  flex: none;
+}
+
+.radio-transport button {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 18px;
+  padding: 0;
+  color: #1a1a24;
+  background: linear-gradient(var(--amp-button-top), var(--amp-button-bottom));
+  border: 1px solid var(--amp-bevel-dark);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.7), inset -1px -1px 0 rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.radio-transport button + button {
+  border-left: 0;
+}
+
+.radio-transport button:active {
+  background: linear-gradient(var(--amp-button-bottom), var(--amp-button-top));
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.radio-transport svg {
+  width: 10px;
+  height: 10px;
   fill: currentColor;
 }
 
-.radio-waves {
-  opacity: 0.35;
+.radio-transport .radio-playing {
+  display: none;
 }
 
-.radio.on .radio-waves {
-  opacity: 1;
-  animation: radio-pulse 1.6s ease-in-out infinite;
+.radio[data-status="playing"] [data-radio="play"] svg,
+.radio[data-status="paused"] [data-radio="pause"] svg {
+  fill: #0b5c0b;
 }
 
-@keyframes radio-pulse {
-  50% { opacity: 0.3; }
+/* The LCD: visualizer, play state, time, scrolling title, length */
+.radio-lcd {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 3 1 420px;
+  min-width: 0;
+  height: 30px;
+  padding: 0 7px 0 1px;
+  color: var(--amp-green);
+  background: var(--amp-lcd);
+  border: 1px solid var(--amp-bevel-dark);
+  border-right-color: var(--amp-bevel-light);
+  border-bottom-color: var(--amp-bevel-light);
+  font-family: "Lucida Console", "Consolas", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
-/* The channel buttons: a recessed well, like the Deskbar's switches */
+.radio-screen {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 28px;
+  overflow: hidden;
+}
+
+.radio-vis {
+  display: block;
+  width: 52px;
+  height: 28px;
+}
+
+/* YouTube's player shows small in the screen while a video channel is on */
+.radio-yt {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.radio-yt iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+.radio[data-channel="csprimer"] .radio-yt,
+.radio[data-channel="mbg"] .radio-yt {
+  display: block;
+}
+
+.radio[data-channel="csprimer"] .radio-vis,
+.radio[data-channel="mbg"] .radio-vis {
+  visibility: hidden;
+}
+
+/* Play state: ▶ playing, ❚❚ paused, ■ stopped */
+.radio-state {
+  flex: none;
+  width: 8px;
+  height: 8px;
+}
+
+.radio-state[data-state="playing"] {
+  background: var(--amp-green);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.radio-state[data-state="paused"] {
+  background: linear-gradient(90deg, var(--amp-gold) 0 35%, transparent 35% 65%, var(--amp-gold) 65%);
+}
+
+.radio-state[data-state="stopped"] {
+  background: var(--amp-green-dim);
+}
+
+.radio-time {
+  flex: none;
+  padding: 0;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--amp-green);
+  text-shadow: 0 0 6px rgba(0, 224, 0, 0.55);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.radio[data-status="paused"] .radio-time {
+  animation: radio-blink 1s steps(1) infinite;
+}
+
+@keyframes radio-blink {
+  50% { opacity: 0; }
+}
+
+.radio-marquee {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 10px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 10px), transparent);
+}
+
+.radio-title {
+  display: inline-block;
+  font-size: 12px;
+  white-space: pre;
+  animation: radio-scroll 22s linear infinite;
+}
+
+@keyframes radio-scroll {
+  to { transform: translateX(-50%); }
+}
+
+.radio-len {
+  flex: none;
+  font-size: 11px;
+  color: var(--amp-green);
+  opacity: 0.75;
+}
+
+.radio-len::before {
+  content: '/ ';
+}
+
+/* Sliders: a dark groove, a green fill up to the head, a beveled thumb */
+.radio input[type="range"] {
+  --fill: 0%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  margin: 0;
+  background:
+    linear-gradient(90deg, #1f8f1f, var(--amp-green)) 0 0 / var(--fill) 100% no-repeat,
+    #0b0c12;
+  border: 1px solid var(--amp-bevel-dark);
+  border-right-color: var(--amp-bevel-light);
+  border-bottom-color: var(--amp-bevel-light);
+  cursor: pointer;
+}
+
+.radio input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 12px;
+  background: linear-gradient(var(--amp-button-top), var(--amp-button-bottom));
+  border: 1px solid var(--amp-bevel-dark);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.radio input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 12px;
+  border-radius: 0;
+  background: linear-gradient(var(--amp-button-top), var(--amp-button-bottom));
+  border: 1px solid var(--amp-bevel-dark);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.radio-seek {
+  flex: 1 1 160px;
+  min-width: 80px;
+  max-width: 420px;
+}
+
+.radio-vol {
+  flex: none;
+  width: 64px;
+}
+
+.radio-vol::-webkit-slider-thumb {
+  width: 10px;
+}
+
+.radio-vol::-moz-range-thumb {
+  width: 10px;
+}
+
+/* Channel buttons, like WinAmp's EQ/PL toggles with a light in each */
 .radio-channels {
   display: flex;
-  gap: 2px;
-  padding: 2px;
-  background: var(--well);
-  border: 1px solid var(--chrome-shadow);
-  border-right-color: var(--chrome-light);
-  border-bottom-color: var(--chrome-light);
-  border-radius: 3px;
+  flex: none;
+  gap: 3px;
 }
 
 .radio-channels button {
   display: flex;
   align-items: center;
-  gap: 6px;
-  height: 24px;
-  padding: 0 10px;
+  gap: 5px;
+  height: 20px;
+  padding: 0 8px 0 6px;
   font-family: var(--ui-font);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text-2);
-  background: none;
-  border: 1px solid transparent;
-  border-radius: 2px;
-  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   white-space: nowrap;
+  color: #c8cad8;
+  background: linear-gradient(#3c3e52, #262736);
+  border: 1px solid var(--amp-bevel-dark);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.14);
+  cursor: pointer;
 }
 
 .radio-channels button:hover {
-  color: var(--text);
-  background: var(--hover);
+  color: #fff;
 }
 
 .radio-channels button[aria-pressed="true"] {
-  color: var(--text);
-  background: var(--sel);
-  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.25), inset -1px -1px 0 rgba(255, 255, 255, 0.35);
+  color: var(--amp-gold);
+  background: linear-gradient(#1e1f2b, #2c2d3e);
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.5);
 }
 
-:root[data-theme="dark"] .radio-channels button[aria-pressed="true"] {
-  box-shadow: inset 1px 1px 0 #000, inset -1px -1px 0 rgba(255, 255, 255, 0.12);
-}
-
-.radio-channels button * {
-  color: inherit;
-}
-
-/* A little LED that lights on the tuned channel */
 .radio-led {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--chrome-shadow);
-  box-shadow: inset 1px 1px 1px rgba(0, 0, 0, 0.35);
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: #2b3a2b;
+  border: 1px solid #000;
 }
 
 .radio-channels button[aria-pressed="true"] .radio-led {
-  background: #3fd44a;
-  box-shadow: 0 0 5px #3fd44a, inset -1px -1px 1px rgba(0, 0, 0, 0.25);
+  background: var(--amp-green);
+  box-shadow: 0 0 4px var(--amp-green);
 }
 
 .radio-short {
   display: none;
 }
 
-.radio-now {
-  flex: 1;
-  min-width: 0;
-  color: var(--text-2);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+.radio button:focus-visible,
+.radio input:focus-visible {
+  outline: 1px dotted var(--amp-gold);
+  outline-offset: 1px;
 }
 
-.radio-off {
-  height: 24px;
-  padding: 0 12px;
-  font-family: var(--ui-font);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text);
-  background: linear-gradient(var(--button-top), var(--button-bottom));
-  border: 1px solid var(--chrome-dark);
-  border-radius: 3px;
-  box-shadow: inset 1px 1px 0 var(--chrome-light);
-  cursor: pointer;
-}
-
-.radio-off:active {
-  box-shadow: inset 1px 1px 0 var(--chrome-shadow);
-}
-
-/* The tuned station, in a small window that pops up over the bar */
-.radio-tuner {
-  position: absolute;
-  left: 10px;
-  bottom: calc(var(--radio-h) + 8px);
-  width: min(440px, calc(100vw - 20px));
-  filter: drop-shadow(0 18px 24px rgba(16, 36, 80, 0.35));
-}
-
-.radio-tuner[hidden],
-.radio-station[hidden] {
-  display: none;
-}
-
-.radio-tuner .title-bar {
-  cursor: default;
-}
-
-.radio-tuner .window-frame {
-  max-height: calc(100vh - var(--radio-h) - 60px);
-  overflow-y: auto;
-}
-
-.radio-station iframe {
-  display: block;
-  width: 100%;
-  border: 0;
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.radio-station .details-bar {
-  margin-bottom: 6px;
-}
-
-.radio-station iframe + .radio-mbg {
-  margin-top: 8px;
-}
-
-.radio-mbg {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px;
-  text-decoration: none;
-  background: var(--well);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-}
-
-.radio-mbg:hover {
-  background: var(--sel);
-}
-
-.radio-mbg > span {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  line-height: 1.3;
-}
-
-.radio-mbg strong {
-  font-family: var(--display-font);
-  font-size: 15px;
-}
-
-.radio-mbg > span > span {
-  color: var(--text-2);
-}
-
-@media (max-width: 1000px) {
-  .radio-now {
+@media (max-width: 1180px) {
+  .radio-brand,
+  .radio-vol {
     display: none;
-  }
-
-  .radio-channels {
-    flex: 1;
-  }
-
-  .radio-channels button {
-    flex: 1;
-    justify-content: center;
-  }
-}
-
-@media (max-width: 768px) {
-  body {
-    padding-bottom: var(--radio-h);
-  }
-
-  .radio-label {
-    display: none;
-  }
-
-  .radio-bar {
-    padding: 0 6px;
-    gap: 6px;
-  }
-
-  .radio-channels button {
-    padding: 0 6px;
   }
 
   .radio-name {
@@ -1388,15 +1488,73 @@ img {
   .radio-short {
     display: inline;
   }
+}
 
-  .radio-tuner {
-    left: 6px;
-    width: calc(100vw - 12px);
+/* Phones: the seek bar becomes a thin strip along the top edge */
+@media (max-width: 768px) {
+  body {
+    padding-bottom: var(--radio-h);
+  }
+
+  .radio {
+    gap: 6px;
+    padding: 0 5px;
+  }
+
+  .radio-transport [data-radio="stop"],
+  .radio-transport [data-radio="pause"],
+  .radio-screen,
+  .radio-len {
+    display: none;
+  }
+
+  .radio-transport button {
+    width: 28px;
+    height: 24px;
+  }
+
+  .radio[data-status="playing"] .radio-play {
+    display: none;
+  }
+
+  .radio[data-status="playing"] .radio-playing {
+    display: block;
+  }
+
+  .radio-lcd {
+    flex: 1;
+    gap: 5px;
+    padding-left: 6px;
+  }
+
+  .radio-time {
+    font-size: 14px;
+  }
+
+  .radio-seek {
+    max-width: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -4px;
+    height: 5px;
+    min-width: 0;
+    border: 0;
+  }
+
+  .radio-seek::-webkit-slider-thumb {
+    width: 10px;
+    height: 10px;
+  }
+
+  .radio-channels button {
+    padding: 0 5px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .radio.on .radio-waves {
+  .radio-title,
+  .radio[data-status="paused"] .radio-time {
     animation: none;
   }
 }
