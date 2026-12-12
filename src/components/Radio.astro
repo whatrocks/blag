@@ -1,0 +1,174 @@
+---
+// The Radio: a player bar across the bottom of the desktop with three
+// channels. Picking one tunes in its station in a little window that pops up
+// over the bar. Players load only when tuned in, and one plays at a time.
+// The bar lives in the layout, outside every window, so SPA navigation
+// leaves it (and whatever it's playing) alone.
+// Money Back Guarantee*'s YouTube playlist: the `list=` ID from the
+// playlist's URL. Until it's set, the channel offers the clay band's
+// Wake-Up Call instead.
+const MBG_PLAYLIST = '';
+
+const channels = [
+  { id: 'f52', name: 'Fahrenheit 52', short: 'F52' },
+  { id: 'csprimer', name: 'CS Primer Show', short: 'CS Primer' },
+  { id: 'mbg', name: 'Money Back Guarantee*', short: 'MBG*' },
+];
+---
+
+<div class="radio" id="radio">
+  <section class="radio-tuner" id="radio-tuner" aria-labelledby="radio-tuner-title" hidden>
+    <div class="title-bar">
+      <button class="close" type="button" aria-label="Hide station" data-radio-hide></button>
+      <h2 class="title" id="radio-tuner-title"></h2>
+    </div>
+    <div class="window-frame">
+      <div class="radio-station" data-station="f52" hidden>
+        <div class="details-bar">
+          <span>A short story every week for a year</span>
+          <a href="https://f52.charlieharrington.com">Read the stories</a>
+        </div>
+        <iframe
+          data-src="https://embed.podcasts.apple.com/us/podcast/fahrenheit-52/id1600947555"
+          title="Fahrenheit 52 on Apple Podcasts"
+          height="450"
+          allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+          sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>
+      </div>
+      <div class="radio-station" data-station="csprimer" hidden>
+        <div class="details-bar">
+          <span>Computer science and CS education, with Oz Nova</span>
+          <a href="https://show.csprimer.com">show.csprimer.com</a>
+        </div>
+        <iframe
+          data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PL4E4jY21e9ntlbxBV1rUU3b8HWldkUTz2"
+          title="The CS Primer Show on YouTube"
+          height="236"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+      <div class="radio-station" data-station="mbg" hidden>
+        <div class="details-bar">
+          <span>Dads from Marin and the East Bay, after bedtime</span>
+          <a href="https://mbgstar.com">mbgstar.com</a>
+        </div>
+        {MBG_PLAYLIST && (
+          <iframe
+            data-src={`https://www.youtube-nocookie.com/embed/videoseries?list=${MBG_PLAYLIST}`}
+            title="Money Back Guarantee* on YouTube"
+            height="236"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        )}
+        <a class="radio-mbg" href="/wake-up-call">
+          <img src="/icons/wake-up-call.svg" alt="" width="64" height="64">
+          <span>
+            <strong>Wake-Up Call</strong>
+            <span>Hand the clay band their instruments and hear them jam through it</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="radio-bar">
+    <span class="radio-label" aria-hidden="true">
+      <svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z"/><path class="radio-waves" d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6 6 0 0 1 0 9"/></svg>
+      Radio
+    </span>
+    <div class="radio-channels" role="group" aria-label="Channels">
+      {channels.map((c) => (
+        <button type="button" data-channel={c.id} data-name={c.name} aria-pressed="false" title={c.name}>
+          <span class="radio-led" aria-hidden="true"></span>
+          <span class="radio-name">{c.name}</span>
+          <span class="radio-short">{c.short}</span>
+        </button>
+      ))}
+    </div>
+    <span class="radio-now" id="radio-now" aria-live="polite">Pick a channel</span>
+    <button class="radio-off" id="radio-off" type="button" hidden>Off</button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var radio = document.getElementById('radio');
+    if (!radio) return;
+    var tuner = document.getElementById('radio-tuner');
+    var tunerTitle = document.getElementById('radio-tuner-title');
+    var now = document.getElementById('radio-now');
+    var off = document.getElementById('radio-off');
+    var buttons = radio.querySelectorAll('[data-channel]');
+    var current = null;
+
+    function station(id) {
+      return radio.querySelector('.radio-station[data-station="' + id + '"]');
+    }
+
+    // Stop a station by unloading its player
+    function silence(id) {
+      var el = station(id);
+      if (!el) return;
+      el.hidden = true;
+      var frame = el.querySelector('iframe');
+      if (frame) frame.removeAttribute('src');
+    }
+
+    function render() {
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.channel === current));
+      });
+      radio.classList.toggle('on', current !== null);
+      off.hidden = current === null;
+      if (current === null) {
+        now.textContent = 'Pick a channel';
+        tuner.hidden = true;
+        return;
+      }
+      var name = radio.querySelector('[data-channel="' + current + '"]').dataset.name;
+      now.textContent = 'Tuned to ' + name;
+      tunerTitle.textContent = name;
+    }
+
+    function tune(id) {
+      if (id === current) {
+        // Same channel again: show or hide its window, keep it playing
+        tuner.hidden = !tuner.hidden;
+        return;
+      }
+      if (current) silence(current);
+      current = id;
+      var el = station(id);
+      var frame = el.querySelector('iframe');
+      if (frame && !frame.getAttribute('src')) frame.src = frame.dataset.src;
+      el.hidden = false;
+      tuner.hidden = false;
+      render();
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { tune(b.dataset.channel); });
+    });
+
+    off.addEventListener('click', function () {
+      if (current) silence(current);
+      current = null;
+      render();
+    });
+
+    radio.querySelector('[data-radio-hide]').addEventListener('click', function () {
+      tuner.hidden = true;
+    });
+
+    // The Wake-Up Call link opens its window and tucks the tuner away
+    radio.querySelector('.radio-mbg').addEventListener('click', function () {
+      tuner.hidden = true;
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !tuner.hidden) tuner.hidden = true;
+    });
+  })();
+</script>

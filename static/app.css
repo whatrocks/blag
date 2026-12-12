@@ -37,6 +37,7 @@
   --code-bg: #f3f3f3;
   --ui-font: "Figtree Variable", "Swis721 BT", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --display-font: "Outfit Variable", var(--ui-font);
+  --radio-h: 38px;
 }
 
 :root[data-theme="dark"] {
@@ -86,7 +87,7 @@ body {
 .everything {
   position: relative;
   width: 100%;
-  height: 100vh;
+  height: calc(100vh - var(--radio-h));
   margin: 0 auto;
   overflow: hidden;
   background: var(--desktop);
@@ -504,7 +505,7 @@ body {
     top: 0 !important;
     width: 100%;
     max-width: 100%;
-    height: 100vh;
+    height: calc(100vh - var(--radio-h));
     display: flex;
     flex-direction: column;
   }
@@ -1120,4 +1121,282 @@ img {
 .btn:active {
   background: linear-gradient(var(--button-bottom), var(--button-top));
   box-shadow: inset 1px 1px 0 var(--chrome-shadow);
+}
+
+/* Radio: the player bar across the bottom, with a channel per show */
+.radio {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2147482000;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.radio-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--radio-h);
+  padding: 0 10px;
+  background: var(--deskbar-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-top: 1px solid var(--chrome-dark);
+  box-shadow: inset 0 1px 0 var(--chrome-light), 0 -12px 30px -18px rgba(11, 13, 20, 0.6);
+  user-select: none;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--display-font);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.radio-label svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.radio-label svg path:first-child {
+  fill: currentColor;
+}
+
+.radio-waves {
+  opacity: 0.35;
+}
+
+.radio.on .radio-waves {
+  opacity: 1;
+  animation: radio-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes radio-pulse {
+  50% { opacity: 0.3; }
+}
+
+/* The channel buttons: a recessed well, like the Deskbar's switches */
+.radio-channels {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--well);
+  border: 1px solid var(--chrome-shadow);
+  border-right-color: var(--chrome-light);
+  border-bottom-color: var(--chrome-light);
+  border-radius: 3px;
+}
+
+.radio-channels button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-2);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.radio-channels button:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.radio-channels button[aria-pressed="true"] {
+  color: var(--text);
+  background: var(--sel);
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.25), inset -1px -1px 0 rgba(255, 255, 255, 0.35);
+}
+
+:root[data-theme="dark"] .radio-channels button[aria-pressed="true"] {
+  box-shadow: inset 1px 1px 0 #000, inset -1px -1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.radio-channels button * {
+  color: inherit;
+}
+
+/* A little LED that lights on the tuned channel */
+.radio-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--chrome-shadow);
+  box-shadow: inset 1px 1px 1px rgba(0, 0, 0, 0.35);
+}
+
+.radio-channels button[aria-pressed="true"] .radio-led {
+  background: #3fd44a;
+  box-shadow: 0 0 5px #3fd44a, inset -1px -1px 1px rgba(0, 0, 0, 0.25);
+}
+
+.radio-short {
+  display: none;
+}
+
+.radio-now {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-2);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.radio-off {
+  height: 24px;
+  padding: 0 12px;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  background: linear-gradient(var(--button-top), var(--button-bottom));
+  border: 1px solid var(--chrome-dark);
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 var(--chrome-light);
+  cursor: pointer;
+}
+
+.radio-off:active {
+  box-shadow: inset 1px 1px 0 var(--chrome-shadow);
+}
+
+/* The tuned station, in a small window that pops up over the bar */
+.radio-tuner {
+  position: absolute;
+  left: 10px;
+  bottom: calc(var(--radio-h) + 8px);
+  width: min(440px, calc(100vw - 20px));
+  filter: drop-shadow(0 18px 24px rgba(16, 36, 80, 0.35));
+}
+
+.radio-tuner[hidden],
+.radio-station[hidden] {
+  display: none;
+}
+
+.radio-tuner .title-bar {
+  cursor: default;
+}
+
+.radio-tuner .window-frame {
+  max-height: calc(100vh - var(--radio-h) - 60px);
+  overflow-y: auto;
+}
+
+.radio-station iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.radio-station .details-bar {
+  margin-bottom: 6px;
+}
+
+.radio-station iframe + .radio-mbg {
+  margin-top: 8px;
+}
+
+.radio-mbg {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  text-decoration: none;
+  background: var(--well);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.radio-mbg:hover {
+  background: var(--sel);
+}
+
+.radio-mbg > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1.3;
+}
+
+.radio-mbg strong {
+  font-family: var(--display-font);
+  font-size: 15px;
+}
+
+.radio-mbg > span > span {
+  color: var(--text-2);
+}
+
+@media (max-width: 1000px) {
+  .radio-now {
+    display: none;
+  }
+
+  .radio-channels {
+    flex: 1;
+  }
+
+  .radio-channels button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: var(--radio-h);
+  }
+
+  .radio-label {
+    display: none;
+  }
+
+  .radio-bar {
+    padding: 0 6px;
+    gap: 6px;
+  }
+
+  .radio-channels button {
+    padding: 0 6px;
+  }
+
+  .radio-name {
+    display: none;
+  }
+
+  .radio-short {
+    display: inline;
+  }
+
+  .radio-tuner {
+    left: 6px;
+    width: calc(100vw - 12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radio.on .radio-waves {
+    animation: none;
+  }
 }

@@ -3,6 +3,7 @@
 // plain, readable text face for everything else (Figtree).
 import '@fontsource-variable/outfit';
 import '@fontsource-variable/figtree';
+import Radio from '../components/Radio.astro';
 
 // Ported from the syte EJS template. The page-type rules used to be title
 // string matches; they key off the slug now, with the same results.
@@ -207,6 +208,8 @@ const barTitle = isHome ? 'Posts' : title;
       </>
       )}
     </div>
+
+    <Radio />
 
     <slot name="page-scripts" />
 
