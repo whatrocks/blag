@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- A studio microphone on a desk stand, for the podcasts -->
+  <defs>
+    <linearGradient id="mic-grille" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8d93a8"/>
+      <stop offset="0.35" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#6c7288"/>
+    </linearGradient>
+    <linearGradient id="mic-metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a3f58"/>
+      <stop offset="0.4" stop-color="#7a83ad"/>
+      <stop offset="1" stop-color="#2a2d3e"/>
+    </linearGradient>
+    <pattern id="mic-mesh" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="2.4" height="2.4" fill="url(#mic-grille)"/>
+      <path d="M0 0h2.4M0 0v2.4" stroke="#4a5068" stroke-width="0.5" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="27" cy="42.5" rx="14" ry="4.5" fill="#000" fill-opacity="0.3"/>
+  <!-- Base, with a little thickness -->
+  <path d="M12 38.5v2.2a12 4.6 0 0 0 24 0v-2.2" fill="#1d1f2c" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="24" cy="38.5" rx="12" ry="4.6" fill="url(#mic-metal)" stroke="#000" stroke-width="1.2"/>
+  <ellipse cx="22" cy="37.6" rx="6" ry="1.6" fill="#fff" fill-opacity="0.25"/>
+  <!-- Stand -->
+  <rect x="22.6" y="27" width="2.8" height="11.5" fill="url(#mic-metal)" stroke="#000" stroke-width="1.1"/>
+  <!-- Yoke -->
+  <path d="M15.5 17.5v4a8.5 8.5 0 0 0 17 0v-4" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M15.5 17.5v4a8.5 8.5 0 0 0 17 0v-4" fill="none" stroke="#7a83ad" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Head: a mesh capsule with a band in the Deskbar's yellow -->
+  <rect x="17" y="3.5" width="14" height="24" rx="7" fill="url(#mic-mesh)" stroke="#000" stroke-width="1.3"/>
+  <rect x="17" y="15.2" width="14" height="3.6" fill="#ffcb00" stroke="#000" stroke-width="1"/>
+  <rect x="17.6" y="15.8" width="12.8" height="1" fill="#fff3b0"/>
+  <!-- On-air light -->
+  <circle cx="24" cy="23.2" r="1.3" fill="#e8592a" stroke="#000" stroke-width="0.6"/>
+  <!-- Highlight -->
+  <path d="M20 7.5v5" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.85"/>
+</svg>

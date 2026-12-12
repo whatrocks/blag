@@ -1,0 +1,36 @@
+---
+import App from '../../layouts/App.astro';
+
+// Season One, from the show's feed (github.com/escapingweb/rss)
+const episodes = [
+  { n: 1, title: "A Quantum of Sad Things Happening to Felix Tripier of IonQ", audio: "https://escapingweb.github.io/audio/001_a_quantum_of_sad_things_happening_to_felix_tripier_of_ionq.mp3", minutes: 83 },
+  { n: 2, title: "Epic Slacking with Roo Harrigan of Slack", audio: "https://escapingweb.github.io/audio/002_epic_slacking_with_roo_harrigan_of_slack.mp3", minutes: 63 },
+  { n: 3, title: "Getting Time Serious with Richie Artoul of Uber", audio: "https://escapingweb.github.io/audio/003_getting_time_serious_with_richie_artoul_of_uber.mp3", minutes: 64 },
+  { n: 4, title: "A Graphic(s) Conversation with Lauren Budorick of Figma", audio: "https://escapingweb.github.io/audio/004_a_graphics_conversation_with_lauren_budorick_of_figma.mp3", minutes: 56 },
+  { n: 5, title: "Learning Your Stripes with Grant Wu of Stripe", audio: "https://escapingweb.github.io/audio/005_learning_your_stripes_with_grant_wu_of_stripe.mp3", minutes: 91 },
+  { n: 6, title: "Algorithmically Speaking with Elliott Jin of Triplebyte", audio: "https://escapingweb.github.io/audio/006_algorithmically_speaking_with_elliott_jin_of_triplebyte.mp3", minutes: 77 },
+];
+---
+
+<App title="Escaping Web" description="Escaping Web: a six-episode podcast about software engineers who found their calling beyond routine web development" slug="podcasts/escaping-web">
+  <div class="show">
+    <p>
+      A six-episode podcast with my friend Oz Nova, celebrating software
+      engineers who've found their calling beyond routine web development.
+      Mostly, it's a podcast about learning how to learn how to learn.
+    </p>
+    <p class="show-links">
+      <a href="https://escapingweb.github.io">escapingweb.github.io</a>
+      <a href="https://escapingweb.github.io/rss/feed.rss">Podcast feed</a>
+      <a href="/escaping-web-season-one-retrospective">Season One retrospective</a>
+    </p>
+    <ol class="show-episodes">
+      {episodes.map((e) => (
+        <li>
+          <span class="show-episode-title">{e.n}. {e.title} <span class="show-episode-length">{e.minutes} min</span></span>
+          <audio controls preload="none" src={e.audio}></audio>
+        </li>
+      ))}
+    </ol>
+  </div>
+</App>

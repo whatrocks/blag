@@ -37,6 +37,7 @@
   --code-bg: #f3f3f3;
   --ui-font: "Figtree Variable", "Swis721 BT", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --display-font: "Outfit Variable", var(--ui-font);
+  --radio-h: 40px;
 }
 
 :root[data-theme="dark"] {
@@ -86,7 +87,7 @@ body {
 .everything {
   position: relative;
   width: 100%;
-  height: 100vh;
+  height: calc(100vh - var(--radio-h));
   margin: 0 auto;
   overflow: hidden;
   background: var(--desktop);
@@ -504,7 +505,7 @@ body {
     top: 0 !important;
     width: 100%;
     max-width: 100%;
-    height: 100vh;
+    height: calc(100vh - var(--radio-h));
     display: flex;
     flex-direction: column;
   }
@@ -563,28 +564,24 @@ body {
   overflow: hidden;
 }
 
-.details-bar {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 6px 10px;
-  font-size: 13px;
-  background: var(--well);
-  border-bottom: 1px solid var(--chrome-shadow);
-}
-
 /* Desktop icons */
+/* One column down from under the Deskbar, wrapping into more columns to
+   the left when it runs out of room (desktop.js sets the max height) */
 .desktop-icons {
   position: absolute;
   top: 150px;
   right: 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  grid-template-rows: repeat(auto-fill, 98px);
+  grid-auto-flow: column;
+  grid-auto-columns: 88px;
+  gap: 0 4px;
+  direction: rtl;
   z-index: 0;
 }
 
 .desktop-icon {
+  direction: ltr;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -666,6 +663,85 @@ body {
   color: var(--surface);
 }
 
+/* Show pages (inside the Podcasts and Music folders) */
+.show-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.show-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 12px 0 10px;
+  font-family: var(--ui-font);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  background: linear-gradient(var(--button-top), var(--button-bottom));
+  border: 1px solid var(--chrome-dark);
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 var(--chrome-light);
+  cursor: pointer;
+}
+
+.show-play::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 8px solid currentColor;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.show-play:active {
+  box-shadow: inset 1px 1px 0 var(--chrome-shadow);
+}
+
+.show-embed {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+}
+
+.show-video {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+.show-episodes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.show-episodes li {
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.show-episode-title {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.show-episode-length {
+  font-weight: 400;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.show-episodes audio {
+  width: 100%;
+  height: 36px;
+}
+
 /* Window contents */
 .window-contents {
   padding-left: 1rem;
@@ -732,10 +808,6 @@ body {
 
 @media (max-width: 768px) {
   .desktop-icons {
-    display: none;
-  }
-
-  .sidepanel-window {
     display: none;
   }
 
@@ -1120,4 +1192,424 @@ img {
 .btn:active {
   background: linear-gradient(var(--button-bottom), var(--button-top));
   box-shadow: inset 1px 1px 0 var(--chrome-shadow);
+}
+
+/*
+ * Radio: one WinAmp-style bar across the bottom. It's a skin, so it keeps
+ * its gunmetal and green LCD in both looks; the colors are its own
+ * variables, set once here.
+ */
+:root {
+  --amp-metal-top: #4a4c63;
+  --amp-metal: #2e2f42;
+  --amp-metal-bottom: #20212f;
+  --amp-bevel-light: #6c6e8c;
+  --amp-bevel-dark: #101018;
+  --amp-lcd: #000;
+  --amp-green: #00e000;
+  --amp-green-dim: #0a5c0a;
+  --amp-gold: #e6c34a;
+  --amp-button-top: #c6c8d4;
+  --amp-button-bottom: #8b8da0;
+}
+
+.radio {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2147482000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--radio-h);
+  padding: 0 8px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    linear-gradient(var(--amp-metal-top), var(--amp-metal) 45%, var(--amp-metal-bottom));
+  border-top: 1px solid var(--amp-bevel-light);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 var(--amp-bevel-dark), 0 -8px 24px -14px rgba(0, 0, 0, 0.7);
+  font-family: var(--ui-font);
+  font-size: 12px;
+  line-height: 1;
+  user-select: none;
+}
+
+.radio * {
+  color: inherit;
+}
+
+/* The cassette, where WinAmp has its logo */
+.radio-brand {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: 0 -2px 0 -4px;
+}
+
+/* Transport buttons: small, gray, beveled */
+.radio-transport {
+  display: flex;
+  flex: none;
+}
+
+.radio-transport button {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 18px;
+  padding: 0;
+  color: #1a1a24;
+  background: linear-gradient(var(--amp-button-top), var(--amp-button-bottom));
+  border: 1px solid var(--amp-bevel-dark);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.7), inset -1px -1px 0 rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.radio-transport button + button {
+  border-left: 0;
+}
+
+.radio-transport button:active {
+  background: linear-gradient(var(--amp-button-bottom), var(--amp-button-top));
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.radio-transport svg {
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
+}
+
+.radio-transport .radio-playing {
+  display: none;
+}
+
+.radio[data-status="playing"] [data-radio="play"] svg,
+.radio[data-status="paused"] [data-radio="pause"] svg {
+  fill: #0b5c0b;
+}
+
+/* The LCD: visualizer, play state, time, scrolling title, length */
+.radio-lcd {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 3 1 420px;
+  min-width: 0;
+  height: 30px;
+  padding: 0 7px 0 1px;
+  color: var(--amp-green);
+  background: var(--amp-lcd);
+  border: 1px solid var(--amp-bevel-dark);
+  border-right-color: var(--amp-bevel-light);
+  border-bottom-color: var(--amp-bevel-light);
+  font-family: "Lucida Console", "Consolas", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.radio-screen {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 28px;
+  overflow: hidden;
+}
+
+.radio-vis {
+  display: block;
+  width: 52px;
+  height: 28px;
+}
+
+/* YouTube's player shows small in the screen while a video channel is on */
+.radio-yt {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.radio-yt iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+.radio[data-channel="csprimer"] .radio-yt,
+.radio[data-channel="mbg"] .radio-yt {
+  display: block;
+}
+
+.radio[data-channel="csprimer"] .radio-vis,
+.radio[data-channel="mbg"] .radio-vis {
+  visibility: hidden;
+}
+
+/* Play state: ▶ playing, ❚❚ paused, ■ stopped */
+.radio-state {
+  flex: none;
+  width: 8px;
+  height: 8px;
+}
+
+.radio-state[data-state="playing"] {
+  background: var(--amp-green);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.radio-state[data-state="paused"] {
+  background: linear-gradient(90deg, var(--amp-gold) 0 35%, transparent 35% 65%, var(--amp-gold) 65%);
+}
+
+.radio-state[data-state="stopped"] {
+  background: var(--amp-green-dim);
+}
+
+.radio-time {
+  flex: none;
+  padding: 0;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--amp-green);
+  text-shadow: 0 0 6px rgba(0, 224, 0, 0.55);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.radio[data-status="paused"] .radio-time {
+  animation: radio-blink 1s steps(1) infinite;
+}
+
+@keyframes radio-blink {
+  50% { opacity: 0; }
+}
+
+.radio-marquee {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 10px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 10px), transparent);
+}
+
+.radio-title {
+  display: inline-block;
+  font-size: 12px;
+  white-space: pre;
+  animation: radio-scroll 22s linear infinite;
+}
+
+@keyframes radio-scroll {
+  to { transform: translateX(-50%); }
+}
+
+.radio-len {
+  flex: none;
+  font-size: 11px;
+  color: var(--amp-green);
+  opacity: 0.75;
+}
+
+.radio-len::before {
+  content: '/ ';
+}
+
+/* Sliders: a dark groove, a green fill up to the head, a beveled thumb */
+.radio input[type="range"] {
+  --fill: 0%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  margin: 0;
+  background:
+    linear-gradient(90deg, #1f8f1f, var(--amp-green)) 0 0 / var(--fill) 100% no-repeat,
+    #0b0c12;
+  border: 1px solid var(--amp-bevel-dark);
+  border-right-color: var(--amp-bevel-light);
+  border-bottom-color: var(--amp-bevel-light);
+  cursor: pointer;
+}
+
+.radio input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 12px;
+  background: linear-gradient(var(--amp-button-top), var(--amp-button-bottom));
+  border: 1px solid var(--amp-bevel-dark);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.radio input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 12px;
+  border-radius: 0;
+  background: linear-gradient(var(--amp-button-top), var(--amp-button-bottom));
+  border: 1px solid var(--amp-bevel-dark);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.radio-seek {
+  flex: 1 1 160px;
+  min-width: 80px;
+  max-width: 420px;
+}
+
+.radio-vol {
+  flex: none;
+  width: 64px;
+}
+
+.radio-vol::-webkit-slider-thumb {
+  width: 10px;
+}
+
+.radio-vol::-moz-range-thumb {
+  width: 10px;
+}
+
+/* Channel buttons, like WinAmp's EQ/PL toggles with a light in each */
+.radio-channels {
+  display: flex;
+  flex: none;
+  gap: 3px;
+}
+
+.radio-channels button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 8px 0 6px;
+  font-family: var(--ui-font);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #c8cad8;
+  background: linear-gradient(#3c3e52, #262736);
+  border: 1px solid var(--amp-bevel-dark);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+}
+
+.radio-channels button:hover {
+  color: #fff;
+}
+
+.radio-channels button[aria-pressed="true"] {
+  color: var(--amp-gold);
+  background: linear-gradient(#1e1f2b, #2c2d3e);
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.radio-led {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: #2b3a2b;
+  border: 1px solid #000;
+}
+
+.radio-channels button[aria-pressed="true"] .radio-led {
+  background: var(--amp-green);
+  box-shadow: 0 0 4px var(--amp-green);
+}
+
+.radio-short {
+  display: none;
+}
+
+.radio button:focus-visible,
+.radio input:focus-visible {
+  outline: 1px dotted var(--amp-gold);
+  outline-offset: 1px;
+}
+
+@media (max-width: 1180px) {
+  .radio-vol {
+    display: none;
+  }
+
+  .radio-name {
+    display: none;
+  }
+
+  .radio-short {
+    display: inline;
+  }
+}
+
+/* Phones: the seek bar becomes a thin strip along the top edge */
+@media (max-width: 768px) {
+  body {
+    padding-bottom: var(--radio-h);
+  }
+
+  .radio {
+    gap: 6px;
+    padding: 0 5px;
+  }
+
+  .radio-brand,
+  .radio-transport [data-radio="stop"],
+  .radio-transport [data-radio="pause"],
+  .radio-screen,
+  .radio-len {
+    display: none;
+  }
+
+  .radio-transport button {
+    width: 28px;
+    height: 24px;
+  }
+
+  .radio[data-status="playing"] .radio-play {
+    display: none;
+  }
+
+  .radio[data-status="playing"] .radio-playing {
+    display: block;
+  }
+
+  .radio-lcd {
+    flex: 1;
+    gap: 5px;
+    padding-left: 6px;
+  }
+
+  .radio-time {
+    font-size: 14px;
+  }
+
+  .radio-seek {
+    max-width: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -4px;
+    height: 5px;
+    min-width: 0;
+    border: 0;
+  }
+
+  .radio-seek::-webkit-slider-thumb {
+    width: 10px;
+    height: 10px;
+  }
+
+  .radio-channels button {
+    padding: 0 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radio-title,
+  .radio[data-status="paused"] .radio-time {
+    animation: none;
+  }
 }
