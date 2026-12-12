@@ -1,0 +1,53 @@
+name: CI
+
+# Type-checks, builds and tests every pull request (and main, so its status
+# is visible). Make the "Check, build and test" job a required status check
+# in the branch protection rules for main to block merging on a failure.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Check, build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+
+      - name: Test the built site
+        run: npm run test:build
+
+      # The Playwright version is pinned in package.json, so this fetches the
+      # Chromium that matches it.
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Test in the browser
+        run: npm run test:browser

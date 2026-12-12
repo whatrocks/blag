@@ -33,6 +33,7 @@ This is a personal blog built with Astro that uses a BeOS-inspired desktop inter
 
 ## Deploy
 - Hosted on Cloudflare Workers (static assets, no Worker script), configured in `/wrangler.jsonc`
+- Pull requests are type-checked, built and tested by `.github/workflows/ci.yml` (see Testing)
 - Pushing to `main` builds and deploys via `.github/workflows/deploy.yml`, which runs the repo's pinned wrangler with the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets; `make deploy` deploys by hand
 - `html_handling: "drop-trailing-slash"` means `/about/` redirects to `/about`
 - `not_found_handling: "404-page"` serves `build/404.html` from `/src/pages/404.astro`
@@ -80,7 +81,11 @@ This is a personal blog built with Astro that uses a BeOS-inspired desktop inter
 - Dynamic window titles based on current page
 
 ## Testing
-No test suite. `make check` type-checks; `make build` is the real smoke test.
+- `make build && make test` (or `npm test`) runs the tests in `/tests/` against `build/`, with Node's built-in test runner. `npm run test:build` and `npm run test:browser` run each half
+- `tests/build.test.mjs`: post frontmatter (title, real `YYYY-MM-DD` date, lowercase-hyphenated file name), every post built as HTML and `.md`, the homepage listing, internal links and assets resolving (including absolute links to the site's own domain), `_redirects` targets, the RSS feed (one item per post, no pages, guids unchanged in spelling, newest first) and the llms.txt files
+- `tests/browser.test.mjs`: Playwright (pinned in `package.json`) loads the built site through `tests/helpers/site.mjs`, a small server that follows the Worker's routing rules, with outside hosts blocked. Checks pages load without script errors and the window manager: opening, focusing, closing, minimizing, zooming, dragging, back/forward, persistence across reloads, the Deskbar switches, and plain navigation on mobile
+- `.github/workflows/ci.yml` runs `check`, `build` and both test files on every pull request and push to main
+- A new standalone page in `/src/pages/` belongs in `STANDALONE` in `tests/build.test.mjs` (and in the browser test's URL list if it has scripts)
 
 ## Common Tasks
 - Blog posts: Add new files to `/src/content/posts/` (or run `make post`)
