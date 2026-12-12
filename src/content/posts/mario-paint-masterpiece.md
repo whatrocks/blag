@@ -34,7 +34,7 @@ Thinking about it now, Mario Paint reminds me of that poster of kindergarten cla
 
 Why do I like making [weird songs](/relay) on Garageband? Mario Paint
 
-Why do I like making [logos for bands and apps](/lendup-critters) and companies? Mario Paint.
+Why do I like making [logos for bands and apps](/critters) and companies? Mario Paint.
 
 Why am I a software engineer? Mario Paint.
 

@@ -18,7 +18,7 @@ I keep my reading list in a Google Sheet. Here's what I looks like (...it's just
 
 ![Book List](/img/sql-reading-list/spreadsheet.png)
 
-For a while, I was relying heavily on Goodreads for my reading data, but now I'm doing my best to live up to Tom MacWrite's [Indie Bookshelves guidance](/https://macwright.com/2022/02/24/indie-bookshelves.html), though, like he suggests, I'd ideally love to have some sort of [POSSE](https://indieweb.org/POSSE) (Publish (on your) Own Site, Syndicate Elsewhere) setup going.
+For a while, I was relying heavily on Goodreads for my reading data, but now I'm doing my best to live up to Tom MacWrite's [Indie Bookshelves guidance](https://macwright.com/2022/02/24/indie-bookshelves.html), though, like he suggests, I'd ideally love to have some sort of [POSSE](https://indieweb.org/POSSE) (Publish (on your) Own Site, Syndicate Elsewhere) setup going.
 
 As you may have noticed (if you squinted), I'm still behind in inputting all of my "data" (the *is_fiction* and *is_reread* columns are still not fully populated). Also adding new entries is still painfully manual, which needs further thinking.
 
