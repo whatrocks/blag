@@ -36,7 +36,18 @@ const channels = [
   <div class="radio-lcd">
     <div class="radio-screen">
       <canvas class="radio-vis" id="radio-vis" width="64" height="30" aria-hidden="true"></canvas>
-      <div class="radio-yt"><div id="radio-yt"></div></div>
+      <div class="radio-video" id="radio-video">
+        <div class="radio-video-tab">
+          <span class="radio-video-title" id="radio-video-title"></span>
+          <button type="button" class="radio-video-shrink" id="radio-video-shrink" aria-label="Shrink video" title="Shrink video">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>
+          </button>
+        </div>
+        <div class="radio-video-frame"><div id="radio-yt"></div></div>
+      </div>
+      <button type="button" class="radio-expand" id="radio-expand" aria-label="Expand video" title="Expand video">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7 1.5h3.5V5M10.5 1.5 6.8 5.2M5 10.5H1.5V7M1.5 10.5l3.7-3.7"/></svg>
+      </button>
     </div>
     <span class="radio-state" id="radio-state" aria-hidden="true"></span>
     <button type="button" class="radio-time" id="radio-time" title="Elapsed / remaining">00:00</button>
@@ -72,6 +83,7 @@ const channels = [
     nextVideo(): void;
     previousVideo(): void;
     seekTo(seconds: number, allowSeekAhead: boolean): void;
+    stopVideo(): void;
     setVolume(volume: number): void;
     getCurrentTime(): number;
     getDuration(): number;
@@ -123,6 +135,9 @@ const channels = [
     const vol = $<HTMLInputElement>('radio-vol');
     const vis = $<HTMLCanvasElement>('radio-vis');
     const channelButtons = radio.querySelectorAll<HTMLButtonElement>('[data-channel]');
+    const videoTitle = $('radio-video-title');
+    const expandButton = $<HTMLButtonElement>('radio-expand');
+    const shrinkButton = $<HTMLButtonElement>('radio-video-shrink');
 
     let saved: { channel?: ChannelId; f52?: number; volume?: number } = {};
     try { saved = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch {}
@@ -142,18 +157,39 @@ const channels = [
     const episode = () => f52Episodes[f52Index];
     const f52Title = () => `${episode().week}. Fahrenheit 52 - ${episode().title}`;
 
-    // ---- Fahrenheit 52: plain audio ----
+    // ---- Fahrenheit 52: plain audio, run through an analyser for the
+    // visualizer (GitHub Pages serves the MP3s with CORS, so they can be read) ----
     let audio: HTMLAudioElement | null = null;
+    let audioCtx: AudioContext | null = null;
+    let analyser: AnalyserNode | null = null;
+    function listen() {
+      if (!audio) return;
+      if (!audioCtx) {
+        try {
+          audioCtx = new AudioContext();
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 512;
+          analyser.smoothingTimeConstant = 0.55;
+          audioCtx.createMediaElementSource(audio).connect(analyser);
+          analyser.connect(audioCtx.destination);
+        } catch {
+          analyser = null;
+        }
+      }
+      // Browsers start an AudioContext suspended until a click
+      audioCtx?.resume().catch(() => {});
+    }
     function loadF52(play: boolean) {
       if (!audio) return;
       audio.src = f52Audio(episode().week);
       remember();
-      if (play) audio.play().catch(() => {});
+      if (play) { listen(); audio.play().catch(() => {}); }
       render();
     }
     function f52(): Source {
       if (!audio) {
         audio = new Audio();
+        audio.crossOrigin = 'anonymous';
         audio.preload = 'none';
         audio.addEventListener('ended', () => {
           if (f52Index < f52Episodes.length - 1) { f52Index++; loadF52(true); } else setStatus('stopped');
@@ -167,7 +203,7 @@ const channels = [
       const a = audio;
       const ensure = () => { if (!a.getAttribute('src')) loadF52(false); };
       return {
-        play: () => { ensure(); a.play().catch(() => {}); },
+        play: () => { ensure(); listen(); a.play().catch(() => {}); },
         pause: () => a.pause(),
         stop: () => { a.pause(); if (a.readyState) a.currentTime = 0; },
         step: (by) => {
@@ -186,7 +222,48 @@ const channels = [
     let yt: YTPlayer | null = null;
     let ytReady: Promise<YTPlayer> | null = null;
     let ytChannel: ChannelId | null = null;
+    // Whether ytChannel's playlist has actually replaced the last one
+    let ytLoaded = false;
     let mbgFellBack = false;
+
+    // Load a channel's playlist, then make sure it took: YouTube can quietly
+    // keep the previous channel's videos when a playlist ID doesn't resolve,
+    // which would play one channel's videos under the other's name.
+    function loadChannel(player: YTPlayer, id: ChannelId) {
+      ytChannel = id;
+      ytLoaded = false;
+      const before = JSON.stringify(player.getPlaylist() || []);
+      player.stopVideo();
+      if (id === 'mbg' && mbgFellBack) player.loadPlaylist(mbgVideos);
+      else player.loadPlaylist({ listType: 'playlist', list: id === 'mbg' ? mbgPlaylist : csPrimerPlaylist });
+      let tries = 8;
+      const check = () => {
+        if (ytChannel !== id || ytLoaded) return;
+        const now = player.getPlaylist();
+        if (now && now.length && JSON.stringify(now) !== before) {
+          ytLoaded = true;
+          render();
+        } else if (--tries > 0) {
+          setTimeout(check, 750);
+        } else {
+          playlistFailed(player, id);
+        }
+      };
+      setTimeout(check, 750);
+    }
+
+    function playlistFailed(player: YTPlayer, id: ChannelId) {
+      if (ytChannel !== id) return;
+      // The band's playlist didn’t load: fall back to its videos
+      if (id === 'mbg' && !mbgFellBack) {
+        mbgFellBack = true;
+        loadChannel(player, 'mbg');
+      } else {
+        player.stopVideo();
+        message = 'Couldn’t load this playlist';
+        setStatus('stopped');
+      }
+    }
 
     function youTube(): Promise<YTPlayer> {
       if (ytReady) return ytReady;
@@ -209,14 +286,9 @@ const channels = [
                 else render();
               },
               onError: () => {
-                // A playlist YouTube can't load: fall back to the band's videos
-                if (ytChannel === 'mbg' && !mbgFellBack) {
-                  mbgFellBack = true;
-                  player.loadPlaylist(mbgVideos);
-                } else {
-                  message = 'Couldn’t play this video';
-                  setStatus('stopped');
-                }
+                if (!ytLoaded && ytChannel) return playlistFailed(player, ytChannel);
+                message = 'Couldn’t play this video';
+                setStatus('stopped');
               },
             },
           });
@@ -235,6 +307,8 @@ const channels = [
     function ytSource(id: ChannelId): Source {
       const name = id === 'mbg' ? 'Money Back Guarantee*' : 'CS Primer Show';
       const live = () => (yt && ytChannel === id ? yt : null);
+      // Titles and lengths only once this channel's own playlist is in
+      const loaded = () => (ytLoaded ? live() : null);
       // Calls made before this channel's playlist is loaded wait for it
       const withPlayer = (fn: (p: YTPlayer) => void) => {
         const p = live();
@@ -243,12 +317,8 @@ const channels = [
         render();
         youTube().then((player) => {
           if (channel !== id) return;
-          if (ytChannel !== id) {
-            ytChannel = id;
-            if (id === 'mbg' && mbgFellBack) player.loadPlaylist(mbgVideos);
-            else player.loadPlaylist({ listType: 'playlist', list: id === 'mbg' ? mbgPlaylist : csPrimerPlaylist });
-            return; // loadPlaylist starts playing on its own
-          }
+          // Loading the playlist starts it playing on its own
+          if (ytChannel !== id) return loadChannel(player, id);
           fn(player);
         });
       };
@@ -264,10 +334,10 @@ const channels = [
         }),
         seek: (s) => live()?.seekTo(s, true),
         volume: (v) => yt?.setVolume(v),
-        time: () => live()?.getCurrentTime() || 0,
-        duration: () => live()?.getDuration() || NaN,
+        time: () => loaded()?.getCurrentTime() || 0,
+        duration: () => loaded()?.getDuration() || NaN,
         title: () => {
-          const p = live();
+          const p = loaded();
           const t = p?.getVideoData()?.title;
           if (!p || !t) return name;
           return `${(p.getPlaylistIndex() ?? 0) + 1}. ${name} - ${t}`;
@@ -305,6 +375,8 @@ const channels = [
       stateEl.dataset.state = status;
       radio.dataset.status = status;
       radio.dataset.channel = channel;
+      if (channel === 'f52') expand(false);
+      videoTitle.textContent = line;
       channelButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.channel === channel)));
     }
 
@@ -371,6 +443,18 @@ const channels = [
       else if (status !== 'playing') current().play();
     });
 
+    // The video, small in the display, opens up into a window over the bar
+    function expand(on: boolean) {
+      if (on) radio.dataset.video = 'big';
+      else delete radio.dataset.video;
+      expandButton.setAttribute('aria-expanded', String(on));
+    }
+    expandButton.addEventListener('click', () => expand(radio.dataset.video !== 'big'));
+    shrinkButton.addEventListener('click', () => { expand(false); expandButton.focus(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && radio.dataset.video === 'big') expand(false);
+    });
+
     timeEl.addEventListener('click', () => { remaining = !remaining; render(); });
 
     const seekLength = () => (source ? source.duration() : channel === 'f52' ? episode().duration : NaN);
@@ -394,30 +478,72 @@ const channels = [
     });
     vol.style.setProperty('--fill', `${vol.value}%`);
 
-    // ---- The little spectrum analyzer: for show, since the MP3s come
-    // from another origin and YouTube's audio can't be tapped at all ----
+    // ---- The spectrum analyzer: Fahrenheit 52's real spectrum, in bars
+    // spaced like a graphic EQ's, with peaks that fall back slowly ----
     const ctx = vis.getContext('2d')!;
-    const bars = new Array(14).fill(0);
+    const BARS = 16;
+    const bars = new Array(BARS).fill(0);
+    const peaks = new Array(BARS).fill(0);
+    let spectrum: Uint8Array<ArrayBuffer> | null = null;
     const still = matchMedia('(prefers-reduced-motion: reduce)');
     const grad = ctx.createLinearGradient(0, vis.height, 0, 0);
     grad.addColorStop(0, '#18b418');
     grad.addColorStop(0.6, '#d8d820');
     grad.addColorStop(1, '#ee4018');
-    function draw() {
-      const w = vis.width, h = vis.height, bw = w / bars.length;
-      const on = status === 'playing' && !still.matches;
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = grad;
-      for (let i = 0; i < bars.length; i++) {
-        const target = on ? (0.25 + Math.random() * 0.75) * (1 - i / (bars.length * 1.7)) : 0;
-        bars[i] += (target - bars[i]) * (on ? 0.5 : 0.18);
-        const bh = Math.max(1, Math.round(bars[i] * h));
-        ctx.fillRect(Math.round(i * bw), h - bh, Math.max(1, Math.round(bw) - 1), bh);
+
+    // Which FFT bins each bar covers: log-spaced from ~60Hz to ~11kHz
+    function bands(binCount: number, rate: number) {
+      const hz = rate / 2 / binCount;
+      const lo = 60, hi = 11000;
+      return Array.from({ length: BARS }, (_, i) => {
+        const a = Math.max(1, Math.floor((lo * Math.pow(hi / lo, i / BARS)) / hz));
+        const b = Math.max(a + 1, Math.floor((lo * Math.pow(hi / lo, (i + 1) / BARS)) / hz));
+        return [a, Math.min(b, binCount)];
+      });
+    }
+    let ranges: number[][] | null = null;
+
+    function levels(): number[] | null {
+      if (!analyser || !audioCtx || channel !== 'f52' || status !== 'playing') return null;
+      if (!spectrum) {
+        spectrum = new Uint8Array(analyser.frequencyBinCount);
+        ranges = bands(analyser.frequencyBinCount, audioCtx.sampleRate);
       }
+      analyser.getByteFrequencyData(spectrum);
+      return ranges!.map(([a, b]) => {
+        let m = 0;
+        for (let k = a; k < b; k++) m = Math.max(m, spectrum![k]);
+        // A little lift for the treble, which is quieter in speech
+        return Math.min(1, (m / 255) * (0.85 + (0.5 * a) / spectrum!.length));
+      });
     }
 
+    function draw() {
+      const w = vis.width, h = vis.height, bw = w / BARS;
+      const now = still.matches ? null : levels();
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < BARS; i++) {
+        const target = now ? now[i] : 0;
+        // Up at once, down gently, like the real thing
+        bars[i] = target > bars[i] ? target : bars[i] * 0.82;
+        peaks[i] = Math.max(bars[i], peaks[i] - 0.025);
+        const x = Math.round(i * bw), bwi = Math.max(1, Math.round(bw) - 1);
+        const bh = Math.round(bars[i] * (h - 2));
+        if (bh > 0) {
+          ctx.fillStyle = grad;
+          ctx.fillRect(x, h - bh, bwi, bh);
+        }
+        const ph = Math.round(peaks[i] * (h - 2));
+        if (ph > 0) {
+          ctx.fillStyle = '#c8c8d0';
+          ctx.fillRect(x, h - ph - 2, bwi, 1);
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+
     setInterval(() => { if (status === 'playing') render(); }, 250);
-    setInterval(draw, 80);
     render();
   }
 
