@@ -1,17 +1,18 @@
 name: CI
 
-# Type-checks, builds and tests every pull request (and main, so its status
-# is visible). Make the "Check, build and test" job a required status check
-# in the branch protection rules for main to block merging on a failure.
+# Type-checks, builds and tests every pull request. Make the "Check, build
+# and test" job a required status check in the branch protection rules for
+# main to block merging on a failure. deploy.yml calls this workflow too, so
+# pushes to main are tested before they deploy.
 on:
   pull_request:
-  push:
-    branches:
-      - main
+  workflow_call:
   workflow_dispatch:
 
+# github.workflow is the caller's name when deploy.yml runs this, which keeps
+# the two apart.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
