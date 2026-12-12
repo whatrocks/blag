@@ -79,7 +79,9 @@ document.addEventListener("DOMContentLoaded", function() {
   var desktopIcons = document.querySelector('.desktop-icons');
   function placeDesktopIcons() {
     if (!deskbar || !desktopIcons) return;
-    desktopIcons.style.top = Math.round(deskbar.getBoundingClientRect().bottom + 16) + 'px';
+    var top = Math.round(deskbar.getBoundingClientRect().bottom + 16);
+    desktopIcons.style.top = top + 'px';
+    desktopIcons.style.maxHeight = Math.max(98, desktopIcons.parentElement.clientHeight - top - 8) + 'px';
   }
   function showFold(folded) {
     root.dataset.deskbar = folded ? 'folded' : 'open';
@@ -134,11 +136,6 @@ document.addEventListener("DOMContentLoaded", function() {
     currentFocusedUrl = url;
   }
 
-  // Sidepanels have no URL, so key them by title
-  document.querySelectorAll('.sidepanel-window').forEach(function(win) {
-    win.dataset.key = 'panel:' + windowLabel(win);
-  });
-
   // Desktop persistence: window positions, stacking order, minimized and
   // zoomed state, and which page windows are open, kept in localStorage
   // so the desktop looks the same on the next visit. Desktop only.
@@ -184,13 +181,6 @@ document.addEventListener("DOMContentLoaded", function() {
         maximized: win.classList.contains('maximized')
       };
     });
-    // Pages without sidepanels (About, Library) keep the panels' saved layout
-    var prev = loadDesktop();
-    if (prev && !document.querySelector('.sidepanel-window')) {
-      prev.windows.forEach(function(entry) {
-        if (entry.key && entry.key.indexOf('panel:') === 0) entries.push(entry);
-      });
-    }
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ windows: entries }));
     } catch (e) {}
@@ -215,7 +205,9 @@ document.addEventListener("DOMContentLoaded", function() {
     var url = win.dataset.url || '';
     if (url === '/') return windowList.dataset.iconPosts;
     if (/\/library$/.test(url)) return windowList.dataset.iconBooks;
-    if (/\/extras$/.test(url)) return windowList.dataset.iconFolder;
+    if (/\/(extras|podcasts|music)$/.test(url)) return windowList.dataset.iconFolder;
+    if (/\/podcasts\//.test(url)) return windowList.dataset.iconMic;
+    if (/\/music\//.test(url)) return windowList.dataset.iconBand;
     if (/\/wake-up-call$/.test(url)) return windowList.dataset.iconBand;
     return windowList.dataset.iconDocument;
   }
@@ -527,18 +519,11 @@ document.addEventListener("DOMContentLoaded", function() {
   if (!isMobile()) {
     var allWindows = document.querySelectorAll('.window');
     allWindows.forEach(function(win, i) {
-      if (win.classList.contains('sidepanel-window')) {
-        var desktopWidth = win.parentElement.clientWidth;
-        win.style.left = Math.max(0, desktopWidth - 620) + 'px';
-        win.style.top = (40 + i * 400) + 'px';
-        win.style.zIndex = highestZIndex - i;
-      } else {
-        // Measured, so the double-width About and Library windows stay on screen
-        var x = Math.random() * Math.max(0, win.parentElement.clientWidth - (win.offsetWidth || 720));
-        win.style.left = Math.max(0, x) + 'px';
-        win.style.top = (40 + i * 50) + 'px';
-        win.style.zIndex = highestZIndex - i;
-      }
+      // Measured, so the double-width About and Library windows stay on screen
+      var x = Math.random() * Math.max(0, win.parentElement.clientWidth - (win.offsetWidth || 720));
+      win.style.left = Math.max(0, x) + 'px';
+      win.style.top = (40 + i * 50) + 'px';
+      win.style.zIndex = highestZIndex - i;
     });
 
     // Bring main window to front last

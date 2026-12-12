@@ -19,10 +19,13 @@ const { title, description = '', date, slug } = Astro.props;
 const isHome = slug === undefined;
 const WIDE_PAGES = ['about', 'library'];
 // Pages that supply their own heading, so the layout skips the post header.
-const UNTITLED_PAGES = ['about', 'library', 'books', 'walkingman', '404', 'extras', 'wake-up-call'];
+const UNTITLED_PAGES = [
+  'about', 'library', 'books', 'walkingman', '404', 'extras', 'wake-up-call',
+  'podcasts', 'music', 'podcasts/fahrenheit-52', 'podcasts/cs-primer-show', 'podcasts/escaping-web',
+  'music/money-back-guarantee',
+];
 
 const wide = slug !== undefined && WIDE_PAGES.includes(slug);
-const showSidepanels = !wide;
 const showPostHeader = !isHome && slug !== undefined && !UNTITLED_PAGES.includes(slug);
 const barTitle = isHome ? 'Posts' : title;
 ---
@@ -86,6 +89,8 @@ const barTitle = isHome ? 'Posts' : title;
           <li><a href="/"><img class="team-icon" src="/icons/posts.svg" alt="" width="22" height="22">Posts</a></li>
           <li><a href="/about"><img class="team-icon" src="/icons/document.svg" alt="" width="22" height="22">About</a></li>
           <li><a href="/library"><img class="team-icon" src="/icons/books.svg" alt="" width="22" height="22">Library</a></li>
+          <li><a href="/podcasts"><img class="team-icon" src="/icons/folder.svg" alt="" width="22" height="22">Podcasts</a></li>
+          <li><a href="/music"><img class="team-icon" src="/icons/folder.svg" alt="" width="22" height="22">Music</a></li>
           <li><a href="/extras"><img class="team-icon" src="/icons/folder.svg" alt="" width="22" height="22">Extras</a></li>
         </ul>
         <!-- Open windows, filled in by the template JS -->
@@ -94,7 +99,8 @@ const barTitle = isHome ? 'Posts' : title;
           data-icon-books="/icons/books.svg"
           data-icon-document="/icons/document.svg"
           data-icon-folder="/icons/folder.svg"
-          data-icon-band="/icons/wake-up-call.svg"></ul>
+          data-icon-band="/icons/wake-up-call.svg"
+          data-icon-mic="/icons/microphone.svg"></ul>
         </div>
       </nav>
 
@@ -111,6 +117,14 @@ const barTitle = isHome ? 'Posts' : title;
         <div class="desktop-icon" data-url="/library">
           <img class="icon-shape" src="/icons/books.svg" alt="" width="64" height="64">
           <span class="icon-label">Library</span>
+        </div>
+        <div class="desktop-icon" data-url="/podcasts">
+          <img class="icon-shape" src="/icons/folder.svg" alt="" width="64" height="64">
+          <span class="icon-label">Podcasts</span>
+        </div>
+        <div class="desktop-icon" data-url="/music">
+          <img class="icon-shape" src="/icons/folder.svg" alt="" width="64" height="64">
+          <span class="icon-label">Music</span>
         </div>
         <div class="desktop-icon" data-url="/extras">
           <img class="icon-shape" src="/icons/folder.svg" alt="" width="64" height="64">
@@ -170,43 +184,6 @@ const barTitle = isHome ? 'Posts' : title;
         </footer>
         </div>
       </div>
-
-      <!-- Sidepanel windows -->
-      {showSidepanels && (
-      <>
-      <div class="window sidepanel-window">
-        <div class="title-bar">
-          <button aria-label="Close" class="close"></button>
-          <h2 class="title">CS Primer Show</h2>
-          <button aria-label="Resize" class="resize"></button>
-        </div>
-        <div class="window-frame">
-        <div class="details-bar">
-          <span>A podcast about computer science and computer science education</span>
-        </div>
-        <div>
-          <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/videoseries?si=xysjPOA0G7Qde94O&list=PL4E4jY21e9ntlbxBV1rUU3b8HWldkUTz2" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
-        </div>
-      </div>
-      <div class="window sidepanel-window">
-        <div class="title-bar">
-          <button aria-label="Close" class="close"></button>
-          <h2 class="title">Fahrenheit 52</h2>
-          <button aria-label="Resize" class="resize"></button>
-        </div>
-        <div class="window-frame">
-        <div class="details-bar">
-          <a href="https://f52.charlieharrington.com">Read the stories</a>
-          <span>Listen below</span>
-        </div>
-        <div>
-          <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.podcasts.apple.com/us/podcast/fahrenheit-52/id1600947555"></iframe>
-        </div>
-        </div>
-      </div>
-      </>
-      )}
     </div>
 
     <Radio />

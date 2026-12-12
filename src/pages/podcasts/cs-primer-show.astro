@@ -1,0 +1,26 @@
+---
+import App from '../../layouts/App.astro';
+import { csPrimerPlaylist } from '../../data/radio';
+---
+
+<App title="CS Primer Show" description="The CS Primer Show: a podcast about computer science and computer science education" slug="podcasts/cs-primer-show">
+  <div class="show">
+    <p>
+      A podcast with my friend Oz Nova about computer science and computer
+      science education.
+    </p>
+    <p class="show-links">
+      <button type="button" class="show-play" data-radio-tune="csprimer">Play on the Radio</button>
+      <a href="https://show.csprimer.com">show.csprimer.com</a>
+      <a href="https://www.youtube.com/@cs_primer">YouTube</a>
+    </p>
+    <iframe
+      class="show-embed show-video"
+      src={`https://www.youtube-nocookie.com/embed/videoseries?list=${csPrimerPlaylist}`}
+      title="The CS Primer Show on YouTube"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen></iframe>
+  </div>
+</App>

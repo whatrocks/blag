@@ -360,6 +360,17 @@ const channels = [
       });
     });
 
+    // "Play on the Radio" buttons on the show pages, which can turn up later
+    // in windows the SPA loader opens
+    document.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('[data-radio-tune]');
+      if (!b) return;
+      const id = b.dataset.radioTune as ChannelId;
+      if (!CHANNELS.includes(id)) return;
+      if (id !== channel) tune(id);
+      else if (status !== 'playing') current().play();
+    });
+
     timeEl.addEventListener('click', () => { remaining = !remaining; render(); });
 
     const seekLength = () => (source ? source.duration() : channel === 'f52' ? episode().duration : NaN);
