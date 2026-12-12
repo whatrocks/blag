@@ -1168,28 +1168,12 @@ img {
   color: inherit;
 }
 
-/* The title stripe: gold lettering between grooved bars, like the main
-   window's title bar */
+/* The cassette, where WinAmp has its logo */
 .radio-brand {
-  display: flex;
-  align-items: center;
-  gap: 6px;
   flex: none;
-  color: var(--amp-gold);
-  font-family: var(--display-font);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 0 #000;
-}
-
-.radio-brand::before {
-  content: '';
-  width: 14px;
-  height: 14px;
-  background: repeating-linear-gradient(var(--amp-gold) 0 1px, transparent 1px 3px);
-  opacity: 0.7;
+  width: 36px;
+  height: 36px;
+  margin: 0 -2px 0 -4px;
 }
 
 /* Transport buttons: small, gray, beveled */
@@ -1476,7 +1460,6 @@ img {
 }
 
 @media (max-width: 1180px) {
-  .radio-brand,
   .radio-vol {
     display: none;
   }
@@ -1501,6 +1484,7 @@ img {
     padding: 0 5px;
   }
 
+  .radio-brand,
   .radio-transport [data-radio="stop"],
   .radio-transport [data-radio="pause"],
   .radio-screen,

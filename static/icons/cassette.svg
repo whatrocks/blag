@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- An isometric cassette tape. The top is drawn flat, 100 x 64, and
+       projected by the matrix; the two visible sides drop 4px below it. -->
+  <defs>
+    <linearGradient id="cassette-shell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7a83ad"/>
+      <stop offset="1" stop-color="#3e4462"/>
+    </linearGradient>
+    <linearGradient id="cassette-label" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbea"/>
+      <stop offset="1" stop-color="#efe2bb"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <polygon points="7,23 37,8 48.5,25.5 18.5,40.5" fill="#000" fill-opacity="0.3"/>
+  <!-- Sides -->
+  <polygon points="3,19 14.5,36.3 14.5,40.3 3,23" fill="#2a2d3e" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="14.5,36.3 44.5,21.3 44.5,25.3 14.5,40.3" fill="#1d1f2c" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- Notches along the front side -->
+  <g fill="#000" fill-opacity="0.6">
+    <polygon points="20.5,33.3 22.3,32.4 22.3,35.4 20.5,36.3"/>
+    <polygon points="36.7,25.2 38.5,24.3 38.5,27.3 36.7,28.2"/>
+  </g>
+  <!-- Top -->
+  <g transform="matrix(0.3 -0.15 0.18 0.27 3 19)">
+    <rect x="0" y="0" width="100" height="64" rx="4" fill="url(#cassette-shell)" stroke="#000" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+    <!-- Screws -->
+    <g fill="#23263a">
+      <circle cx="4.5" cy="4.5" r="1.8"/>
+      <circle cx="95.5" cy="4.5" r="1.8"/>
+      <circle cx="4.5" cy="59.5" r="1.8"/>
+      <circle cx="95.5" cy="59.5" r="1.8"/>
+      <circle cx="50" cy="57" r="1.8"/>
+    </g>
+    <!-- The bump at the bottom edge, where the tape shows -->
+    <polygon points="20,64 26,48 74,48 80,64" fill="#4d5370" stroke="#000" stroke-width="0.8" vector-effect="non-scaling-stroke"/>
+    <g fill="#14151e">
+      <circle cx="32" cy="57" r="2.6"/>
+      <circle cx="68" cy="57" r="2.6"/>
+    </g>
+    <!-- Label, with a stripe in the Deskbar's yellow and an orange band -->
+    <rect x="8" y="6" width="84" height="38" rx="2.5" fill="url(#cassette-label)" stroke="#000" stroke-width="0.8" vector-effect="non-scaling-stroke"/>
+    <rect x="8" y="10.5" width="84" height="4.5" fill="#ffcb00"/>
+    <rect x="8" y="15" width="84" height="3.5" fill="#e8592a"/>
+    <!-- Handwritten title line -->
+    <path d="M14 8.6 h30" stroke="#3a64c8" stroke-width="1.1" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    <!-- Window, with the reels -->
+    <rect x="26" y="22" width="48" height="17" rx="8.5" fill="#15161f" stroke="#000" stroke-width="0.8" vector-effect="non-scaling-stroke"/>
+    <circle cx="37" cy="30.5" r="7" fill="#6b4024"/>
+    <circle cx="63" cy="30.5" r="4.6" fill="#6b4024"/>
+    <g fill="#f6f6f6" stroke="#000" stroke-width="0.6" vector-effect="non-scaling-stroke">
+      <circle cx="37" cy="30.5" r="3.6"/>
+      <circle cx="63" cy="30.5" r="3.6"/>
+    </g>
+    <g fill="#15161f">
+      <circle cx="37" cy="30.5" r="1.5"/>
+      <circle cx="63" cy="30.5" r="1.5"/>
+    </g>
+    <!-- A glint on the window -->
+    <path d="M30 25 h10" stroke="#fff" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>
