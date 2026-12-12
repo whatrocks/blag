@@ -113,6 +113,35 @@ describe('window manager (desktop)', () => {
     await page.close();
   });
 
+  test('Cmd/Ctrl-click leaves the link to the browser (new tab)', async () => {
+    const { page } = await open();
+    await page.goto(server.url + '/');
+    const [tab] = await Promise.all([
+      page.context().waitForEvent('page'),
+      page.locator(`.main-window a[href="${postUrl}"]`).click({ modifiers: ['ControlOrMeta'] }),
+    ]);
+    await tab.waitForLoadState();
+    assert.equal(path(tab), postUrl);
+    assert.equal(await pageWindow(page, postUrl).count(), 0, 'a window opened as well');
+    assert.equal(path(page), '/');
+    await page.close();
+  });
+
+  test('links to files load normally instead of opening a window', async () => {
+    const { page } = await open();
+    await page.goto(server.url + '/');
+    for (const file of ['/llms.txt', `${postUrl}.md`]) {
+      await page.locator('.main-window .window-contents').evaluate((el, href) => {
+        el.insertAdjacentHTML('afterbegin', `<a id="file-link" href="${href}">file</a>`);
+      }, file);
+      await Promise.all([page.waitForURL(`**${file}`), page.locator('#file-link').click()]);
+      assert.equal(path(page), file);
+      await page.goBack();
+      await page.locator('.window.main-window').waitFor();
+    }
+    await page.close();
+  });
+
   test('closing the focused window focuses the one beneath and restores its URL', async () => {
     const { page } = await open();
     await page.goto(server.url + '/');
