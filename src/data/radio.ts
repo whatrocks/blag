@@ -78,4 +78,4 @@ export const csPrimerPlaylist = 'PL4E4jY21e9ntlbxBV1rUU3b8HWldkUTz2';
  * can't load it, the channel falls back to these videos.
  */
 export const mbgPlaylist = 'PLL8_iGVHCQc8';
-export const mbgVideos = ['PkiwIzlOOww'];
+export const mbgVideos = ['jKuIO9XvSKI', 'PkiwIzlOOww'];
