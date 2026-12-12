@@ -14,6 +14,7 @@ This is a personal blog built with Astro that uses a BeOS-inspired desktop inter
 - `/src/pages/index.astro` - Homepage post listing
 - `/src/pages/[slug].astro` - Route for every post and page
 - `/src/pages/rss.xml.js` - RSS feed
+- `/src/lib/llms.ts` - Builds `/llms.txt`, `/llms-recent.txt`, `/llms-full.txt` (endpoints in `/src/pages/`) and a raw `/<slug>.md` for every post (`/src/pages/[slug].md.ts`). Generated from the posts collection on every build; the bio, projects and profiles are read from `about.md`, so only the category headings in `llms.ts` are hand-edited
 - `/src/components/Library.astro` + `LibraryScript.astro` - SQL book search widget and its DuckDB script
 - `/src/pages/extras.astro` - Extras folder window, an icon view of odds and ends
 - `/src/pages/wake-up-call.astro` + `/src/components/BuildABand.astro` - Build-a-Bandmate: the clay Money Back Guarantee* band jamming through Wake-Up Call (song chart in `/src/data/wake-up-call.ts`), moved here from mbgstar.com
