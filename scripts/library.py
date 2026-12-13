@@ -269,7 +269,8 @@ def goodreads_book(book_id):
         raw = re.sub(r'[^\dX]', '', m.group(1)) if m else ''
         isbn13 = raw if len(raw) == 13 else isbn10_to_13(clean_isbn10(raw))
         isbn10 = isbn13_to_10(isbn13) if len(raw) == 13 else clean_isbn10(raw)
-    title = (work_details.get('originalTitle') or book.get('title') or '').strip()
+    # The edition's title: a work's "original title" can be in another language (L'ordine del tempo)
+    title = (book.get('title') or work_details.get('originalTitle') or '').strip()
     title = re.sub(r'\s*\([^)]*#[\d.]+\)$', '', title)  # drop "(Series, #2)"
     return {
         'goodreads_id': str(book.get('legacyId') or book_id),
@@ -406,6 +407,8 @@ def has_local_cover(row):
 
 def fill_row(row, book, overwrite=False):
     """Copy looked-up data into a row, keeping anything already set unless overwrite."""
+    if book.get('author'):
+        book['author'] = ' '.join(book['author'].split())  # Goodreads has "Stephen  King"
     for key in ('title', 'author', 'isbn', 'isbn13', 'page_count', 'publisher',
                 'year_published', 'description', 'goodreads_genres', 'goodreads_id'):
         if book.get(key) and (overwrite or not row.get(key)):
@@ -561,13 +564,14 @@ def cmd_import_goodreads(args):
         for src in csv.DictReader(f):
             if src.get('Exclusive Shelf') != 'read':
                 continue
-            date_read = parse_date(src.get('Date Read') or '')
+            # Goodreads leaves Date Read empty when it wasn't set; Date Added is close enough
+            date_read = parse_date(src.get('Date Read') or src.get('Date Added') or '')
             if args.since and (not date_read or date_read < args.since):
                 continue
             isbn13 = re.sub(r'\D', '', src.get('ISBN13') or '')
             stub = {'goodreads_id': src.get('Book Id', ''), 'isbn13': isbn13,
                     'title': re.sub(r'\s*\([^)]*#[\d.]+\)$', '', src.get('Title', '')),
-                    'author': src.get('Author', '')}
+                    'author': ' '.join(src.get('Author', '').split())}
             if find_existing(rows, stub):
                 continue
             print(f"- {stub['title']} — {stub['author']} ({date_read or 'no date'})", file=sys.stderr)
@@ -578,6 +582,7 @@ def cmd_import_goodreads(args):
             row['is_reread'] = bool_str(int(src.get('Read Count') or 1) > 1)
             try:
                 book = goodreads_book(stub['goodreads_id'])
+                book['title'], book['author'] = stub['title'], stub['author']
                 fill_row(row, book)
                 save_cover(book.get('cover_source'), row)
             except Exception as e:
