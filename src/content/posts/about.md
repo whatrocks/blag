@@ -20,15 +20,15 @@ I'm a computer programmer working on [Folio](https://folio.co). Previously, I wo
 ### Points Elsewhere
 
 <ul class="folder-icons">
-  <li><a class="folder-icon" href="https://www.youtube.com/@whatrocks"><img class="icon-shape" src="/icons/youtube.svg" alt="" width="64" height="64"><span class="folder-icon-label">YouTube</span></a></li>
-  <li><a class="folder-icon" href="https://twitter.com/whatrocks"><img class="icon-shape" src="/icons/twitter.svg" alt="" width="64" height="64"><span class="folder-icon-label">Twitter</span></a></li>
-  <li><a class="folder-icon" href="https://mastodon.social/@whatrocks"><img class="icon-shape" src="/icons/mastodon.svg" alt="" width="64" height="64"><span class="folder-icon-label">Mastodon</span></a></li>
-  <li><a class="folder-icon" href="https://twitch.tv/what_rocks"><img class="icon-shape" src="/icons/twitch.svg" alt="" width="64" height="64"><span class="folder-icon-label">Twitch</span></a></li>
-  <li><a class="folder-icon" href="https://github.com/whatrocks"><img class="icon-shape" src="/icons/github.svg" alt="" width="64" height="64"><span class="folder-icon-label">GitHub</span></a></li>
-  <li><a class="folder-icon" href="https://instagram.com/whatrocks"><img class="icon-shape" src="/icons/instagram.svg" alt="" width="64" height="64"><span class="folder-icon-label">Instagram</span></a></li>
-  <li><a class="folder-icon" href="https://www.goodreads.com/whatrocks"><img class="icon-shape" src="/icons/goodreads.svg" alt="" width="64" height="64"><span class="folder-icon-label">Goodreads</span></a></li>
-  <li><a class="folder-icon" href="https://www.linkedin.com/in/charlieharrington"><img class="icon-shape" src="/icons/linkedin.svg" alt="" width="64" height="64"><span class="folder-icon-label">LinkedIn</span></a></li>
-  <li><a class="folder-icon" href="https://whatrocks.substack.com"><img class="icon-shape" src="/icons/substack.svg" alt="" width="64" height="64"><span class="folder-icon-label">Substack</span></a></li>
+  <li><a class="folder-icon" href="https://www.youtube.com/@whatrocks"><img class="icon-shape" src="/icons/youtube.png" alt="" width="64" height="64"><span class="folder-icon-label">YouTube</span></a></li>
+  <li><a class="folder-icon" href="https://twitter.com/whatrocks"><img class="icon-shape" src="/icons/twitter.png" alt="" width="64" height="64"><span class="folder-icon-label">Twitter</span></a></li>
+  <li><a class="folder-icon" href="https://mastodon.social/@whatrocks"><img class="icon-shape" src="/icons/mastodon.png" alt="" width="64" height="64"><span class="folder-icon-label">Mastodon</span></a></li>
+  <li><a class="folder-icon" href="https://twitch.tv/what_rocks"><img class="icon-shape" src="/icons/twitch.png" alt="" width="64" height="64"><span class="folder-icon-label">Twitch</span></a></li>
+  <li><a class="folder-icon" href="https://github.com/whatrocks"><img class="icon-shape" src="/icons/github.png" alt="" width="64" height="64"><span class="folder-icon-label">GitHub</span></a></li>
+  <li><a class="folder-icon" href="https://instagram.com/whatrocks"><img class="icon-shape" src="/icons/instagram.png" alt="" width="64" height="64"><span class="folder-icon-label">Instagram</span></a></li>
+  <li><a class="folder-icon" href="https://www.goodreads.com/whatrocks"><img class="icon-shape" src="/icons/goodreads.png" alt="" width="64" height="64"><span class="folder-icon-label">Goodreads</span></a></li>
+  <li><a class="folder-icon" href="https://www.linkedin.com/in/charlieharrington"><img class="icon-shape" src="/icons/linkedin.png" alt="" width="64" height="64"><span class="folder-icon-label">LinkedIn</span></a></li>
+  <li><a class="folder-icon" href="https://whatrocks.substack.com"><img class="icon-shape" src="/icons/substack.png" alt="" width="64" height="64"><span class="folder-icon-label">Substack</span></a></li>
 </ul>
 
 Thanks for visiting my website!
