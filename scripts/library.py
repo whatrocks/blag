@@ -221,20 +221,22 @@ def gr_cover_url(url):
 
 
 def goodreads_book(book_id):
-    for attempt in range(2):  # Goodreads now and then serves a page without the data
+    books, state, final = [], {}, ''
+    for attempt in range(3):  # Goodreads now and then serves a page without the data
         text, final = fetch_text(f'https://www.goodreads.com/book/show/{book_id}')
         m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', text, re.S)
         if m:
+            state = json.loads(m.group(1))['props']['pageProps'].get('apolloState') or {}
+            books = [v for k, v in state.items() if k.startswith('Book:') and v.get('title')]
+        if books:
             break
-        time.sleep(5)
-    if not m:
+        time.sleep(5 * (attempt + 1))
+    if not books:
         raise RuntimeError(f'no book data on {final}')
-    state = json.loads(m.group(1))['props']['pageProps']['apolloState']
 
     def deref(ref):
         return state.get(ref['__ref'], {}) if isinstance(ref, dict) and '__ref' in ref else ref
 
-    books = [v for k, v in state.items() if k.startswith('Book:') and v.get('title')]
     # Old ids redirect to the current edition, so fall back to the page's main book
     book = next((b for b in books if str(b.get('legacyId')) == str(book_id)), books[0])
     details = book.get('details') or {}
@@ -376,7 +378,11 @@ def save_cover(url, row):
     if not url:
         return False
     os.makedirs(COVERS_DIR, exist_ok=True)
-    name = slugify(f"{row['title'].split(':')[0]} {row['author']}") + '.jpg'
+    base = slugify(f"{row['title'].split(':')[0]} {row['author']}")
+    name = base + '.jpg'
+    if row['cover_url'] != f'{COVERS_URL}/{name}' and os.path.exists(os.path.join(COVERS_DIR, name)):
+        # Another book has this name (Dog Man and Dog Man: A Tale of Two Kitties)
+        name = f"{base}-{row['goodreads_id'] or slugify(row['title'])[:20]}.jpg"
     try:
         body, _ = fetch(url)
     except Exception as e:
