@@ -124,7 +124,7 @@ Carly and I are in a daze for most of the next week. And so are our parents and 
 
 Much like the South Park lament "The Simpsons did it!", there's usually an [xkcd](https://xkcd.com/1048/) for whatever you're feeling or thinking:
 
-![emotions](/img/https://imgs.xkcd.com/comics/emotion.png)
+![emotions](https://imgs.xkcd.com/comics/emotion.png)
 
 As a wannabe stoic, I allow my negative visualization to run rampant. I'm thinking of the possibility that I've got only a few years (months?) left to live.
 

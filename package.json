@@ -4,7 +4,10 @@
         "build": "astro build",
         "preview": "astro preview",
         "check": "astro check",
-        "deploy": "astro build && wrangler deploy"
+        "deploy": "astro build && wrangler deploy",
+        "test": "node --test \"tests/*.test.mjs\"",
+        "test:build": "node --test tests/build.test.mjs",
+        "test:browser": "node --test tests/browser.test.mjs"
     },
     "dependencies": {
         "@astrojs/rss": "^4.0.14",
@@ -14,6 +17,7 @@
     },
     "devDependencies": {
         "@astrojs/check": "^0.9.6",
+        "playwright": "1.63.0",
         "typescript": "^5.9.3",
         "wrangler": "^4.150.0"
     },

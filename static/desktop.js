@@ -635,11 +635,14 @@ document.addEventListener("DOMContentLoaded", function() {
   // mobile falls through to a plain page load)
   document.addEventListener('click', function(e) {
     if (isMobile()) return;
+    // Leave Cmd/Ctrl/Shift/Alt-clicks to the browser (new tab, new window,
+    // download), and clicks something else already handled.
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var link = e.target.closest('a[href]');
     if (!link) return;
 
-    // Don't intercept external links or target=_blank
-    if (link.target === '_blank') return;
+    // Don't intercept external links, target=_blank or downloads
+    if (link.target === '_blank' || link.hasAttribute('download')) return;
 
     var href = link.getAttribute('href');
     if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('javascript:')) return;
@@ -652,8 +655,9 @@ document.addEventListener("DOMContentLoaded", function() {
       return;
     }
 
-    // Don't intercept RSS links
-    if (href.includes('.xml')) return;
+    // Only pages open as windows: files (the RSS feed, llms.txt, raw .md,
+    // images) load normally instead of turning into empty windows.
+    if (/\.[a-z0-9]+$/i.test(url.pathname) && !/\.html$/i.test(url.pathname)) return;
 
     e.preventDefault();
     spaNavigate(href);
