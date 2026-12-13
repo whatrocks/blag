@@ -75,6 +75,8 @@ def fetch_text(url):
 
 
 def slugify(text):
+    # é -> e, so le Carré becomes le-carre rather than le-carr
+    text = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode()
     text = text.lower().replace('&', 'and')
     text = re.sub(r"['’]", '', text)
     return re.sub(r'[^a-z0-9]+', '-', text).strip('-')[:80]
