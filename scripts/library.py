@@ -25,6 +25,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import subprocess
 import tempfile
 import urllib.parse
