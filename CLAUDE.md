@@ -16,6 +16,7 @@ This is a personal blog built with Astro that uses a BeOS-inspired desktop inter
 - `/src/pages/rss.xml.js` - RSS feed
 - `/src/lib/llms.ts` - Builds `/llms.txt`, `/llms-recent.txt`, `/llms-full.txt` (endpoints in `/src/pages/`) and a raw `/<slug>.md` for every post (`/src/pages/[slug].md.ts`). Generated from the posts collection on every build; the bio, projects and profiles are read from `about.md`, so only the category headings in `llms.ts` are hand-edited
 - `/src/components/Library.astro` + `LibraryScript.astro` - SQL book search widget and its DuckDB script
+- `/static/library.csv` - The Library's book list (one row per finished book), with covers in `/static/img/covers/`. Kept by `/scripts/library.py` (lookup, add, enrich, import-goodreads), which pulls covers and details from Goodreads' public book pages with Open Library as fallback. The `add-book` skill (`/.claude/skills/add-book/`) is the routine for logging a book Charlie finished
 - `/src/pages/extras.astro` - Extras folder window, an icon view of odds and ends
 - `/src/pages/wake-up-call.astro` + `/src/components/BuildABand.astro` - Build-a-Bandmate: the clay Money Back Guarantee* band jamming through Wake-Up Call (song chart in `/src/data/wake-up-call.ts`), moved here from mbgstar.com
 - `/src/lib/posts.ts` - Slug, filtering and sorting helpers shared by the routes and feed
@@ -72,7 +73,7 @@ This is a personal blog built with Astro that uses a BeOS-inspired desktop inter
 - RSS links and guids match that spelling; changing them would resurface every post as new for subscribers
 
 ## Special Features
-- Library page has interactive SQL book search functionality, powered by DuckDB-WASM
+- Library page has interactive SQL book search functionality, powered by DuckDB-WASM, over `/library.csv` (no Google Sheet or Goodreads feed any more)
 - The library script stays inline (`is:inline type="module"`) because the SPA window loader re-runs inline module scripts when the Library opens in a new window
 - Bundled component scripts (like Build-a-Bandmate's) load once, so they mount on any matching markup that turns up later; the window loader also copies a fetched page's head stylesheets over so component styles apply
 - Code blocks are highlighted at build time by Shiki with both `github-light` and `github-dark`; `app.css` switches to the dark colors under the Nighttime look
@@ -84,6 +85,7 @@ No test suite. `make check` type-checks; `make build` is the real smoke test.
 
 ## Common Tasks
 - Blog posts: Add new files to `/src/content/posts/` (or run `make post`)
+- Library: add a finished book with the `add-book` skill / `python3 scripts/library.py add`
 - Styling: Modify `/static/app.css`
 - Layout changes: Edit `/src/layouts/App.astro`
 - Window behavior: Edit `/static/desktop.js`

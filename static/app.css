@@ -1063,6 +1063,16 @@ img {
   max-width: 400px;
 }
 
+.card-description {
+  text-align: left;
+  margin: 0.5rem 0;
+}
+
+.card-description summary {
+  cursor: pointer;
+  text-align: center;
+}
+
 #library-button-row {
   display: flex;
   flex-direction: row;
