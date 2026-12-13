@@ -26,7 +26,6 @@ I'm a computer programmer working on [Folio](https://folio.co). Previously, I wo
   <li><a class="folder-icon" href="https://twitch.tv/what_rocks"><img class="icon-shape" src="/icons/twitch.png" alt="" width="64" height="64"><span class="folder-icon-label">Twitch</span></a></li>
   <li><a class="folder-icon" href="https://github.com/whatrocks"><img class="icon-shape" src="/icons/github.png" alt="" width="64" height="64"><span class="folder-icon-label">GitHub</span></a></li>
   <li><a class="folder-icon" href="https://instagram.com/whatrocks"><img class="icon-shape" src="/icons/instagram.png" alt="" width="64" height="64"><span class="folder-icon-label">Instagram</span></a></li>
-  <li><a class="folder-icon" href="https://www.goodreads.com/whatrocks"><img class="icon-shape" src="/icons/goodreads.png" alt="" width="64" height="64"><span class="folder-icon-label">Goodreads</span></a></li>
   <li><a class="folder-icon" href="https://www.linkedin.com/in/charlieharrington"><img class="icon-shape" src="/icons/linkedin.png" alt="" width="64" height="64"><span class="folder-icon-label">LinkedIn</span></a></li>
   <li><a class="folder-icon" href="https://whatrocks.substack.com"><img class="icon-shape" src="/icons/substack.png" alt="" width="64" height="64"><span class="folder-icon-label">Substack</span></a></li>
 </ul>

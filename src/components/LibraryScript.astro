@@ -2,7 +2,8 @@
 // Charlie's library script — powered by DuckDB-WASM
 import * as duckdb from 'https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.29.0/+esm';
 
-const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSHICT36VDqxUCKkbUCJOIHIurDE3KbKwgKhyWk5rMUfISThVYZalOQ67xH_0QPwSB7-AJSh_nbFGU9/pub?gid=774696021&single=true&output=csv';
+// The book list lives in the repo as static/library.csv (kept by scripts/library.py)
+const CSV_URL = new URL('/library.csv', location.origin).href;
 
 let db = null;
 let conn = null;
@@ -24,7 +25,9 @@ async function initDuckDB() {
   await db.registerFileText('library.csv', csvText);
 
   conn = await db.connect();
-  await conn.query("CREATE TABLE library AS SELECT * FROM read_csv_auto('library.csv')");
+  // ISBNs keep their leading zeros, dates stay readable 'YYYY-MM-DD' strings
+  await conn.query(`CREATE TABLE library AS SELECT * FROM read_csv('library.csv', header = true,
+    types = {'isbn': 'VARCHAR', 'isbn13': 'VARCHAR', 'date_read': 'VARCHAR', 'goodreads_id': 'VARCHAR'})`);
 }
 
 async function query(sql) {
@@ -36,7 +39,7 @@ async function query(sql) {
 }
 
 function renderError(message) {
-  booklist.innerHTML = `<p>That didn't work: ${message}</p>`;
+  booklist.innerHTML = `<p>That didn't work: ${escapeHtml(message)}</p>`;
 }
 
 function renderSchema(rows) {
@@ -45,9 +48,22 @@ function renderSchema(rows) {
   ).join('');
 }
 
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
+
 function renderBookField(book, key) {
   if (key === 'cover_url') {
-    return `<img alt="${book.title}" src="${book.cover_url}" height="250" width="165">`;
+    if (!book.cover_url) return '';
+    return `<img alt="${escapeHtml(book.title)}" src="${escapeHtml(book.cover_url)}" height="250" width="165" loading="lazy">`;
+  }
+  if (key === 'description') {
+    if (!book.description) return '';
+    return `<details class="card-description"><summary>Description</summary><p>${escapeHtml(book.description)}</p></details>`;
+  }
+  if (key === 'goodreads_id') {
+    if (!book.goodreads_id) return '';
+    return `<a href="https://www.goodreads.com/book/show/${escapeHtml(book.goodreads_id)}" target="_blank">Goodreads</a>`;
   }
   if (key === 'amazon_link') {
     const href = book.amazon_link;
@@ -55,7 +71,7 @@ function renderBookField(book, key) {
     return `<a href="${href}" target="_blank">Buy on Amazon</a>`;
   }
   const label = key.startsWith('count') ? 'Count' : key;
-  return `<p>${label}: ${book[key]}</p>`;
+  return `<p>${escapeHtml(label)}: ${escapeHtml(book[key])}</p>`;
 }
 
 function renderBooks(books) {
@@ -87,7 +103,9 @@ function updateUrl(sql) {
 }
 
 const SAMPLE_QUERIES = [
-  "select * from library where is_favorite = true order by year_read desc;",
+  "select title, author, cover_url, amazon_link, review from library where is_favorite = true order by date_read desc;",
+  "select title, author, page_count, cover_url from library order by page_count desc limit 10;",
+  "select title, author, year_published, cover_url, description from library where years_between > 50 order by year_published;",
   "select author, title, cover_url, amazon_link, review from library where genre = 'Middle Grade' order by year_read desc;",
   "select count(*), year_read from library group by 2;",
   "select title, author, cover_url, amazon_link from library where topic = 'Ancient Rome'",
