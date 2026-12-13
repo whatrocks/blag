@@ -1,0 +1,27 @@
+---
+import App from '../../layouts/App.astro';
+import { mbgPlaylist } from '../../data/radio';
+---
+
+<App title="Money Back Guarantee*" description="Money Back Guarantee*: a band of dads playing originals and covers, after bedtime" slug="music/money-back-guarantee">
+  <div class="show">
+    <p>
+      A band of dads from Marin County and the East Bay playing originals and
+      covers, after bedtime.
+    </p>
+    <p class="show-links">
+      <button type="button" class="show-play" data-radio-tune="mbg">Play on the Radio</button>
+      <a href="https://mbgstar.com">mbgstar.com</a>
+      <a href="https://www.youtube.com/@moneybackguaranteeasterisk">YouTube</a>
+      <a href="/wake-up-call">Build-a-Bandmate</a>
+    </p>
+    <iframe
+      class="show-embed show-video"
+      src={`https://www.youtube-nocookie.com/embed/videoseries?list=${mbgPlaylist}`}
+      title="Money Back Guarantee* on YouTube"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen></iframe>
+  </div>
+</App>
