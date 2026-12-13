@@ -21,11 +21,14 @@ field on an existing row.
    matches" list and pass its Goodreads id as the query.
    It also says if the book is already in the library.
 
-2. **Fill in Charlie's fields.** Ask only for what Charlie didn't say:
+2. **Fill in Charlie's fields.** Always settle whether it's a reread: if Charlie
+   didn't say, ask (one short question, together with anything else missing).
+   Ask for nothing else Charlie already gave:
    - `--date-read YYYY-MM-DD`: when Charlie finished it. "Yesterday", "last week" are fine to convert; default is today
    - `--review "..."`: Charlie's few sentences, in Charlie's words. Never write one; leave it out if none is given
    - `--favorite`: only if Charlie says so
-   - `--reread`: if Charlie had read it before (also needed to log a book already in the list)
+   - `--reread`: if Charlie had read it before. Always ask when it isn't clear; a book
+     already in the list is a strong hint, and logging it again needs this flag
    - `--genre` and `--topic`: choose them yourself from the existing vocabulary
      (`python3 scripts/library.py vocab`), using the Goodreads genres from the lookup as a guide.
      Reuse an existing genre wherever one fits (Science Fiction, Fantasy, Middle
@@ -38,7 +41,7 @@ field on an existing row.
    ```bash
    python3 scripts/library.py add "<same query>" --date-read 2026-12-01 --genre Fantasy --topic Labyrinths --review "..."
    ```
-   Show Charlie the saved row (title, author, date, genre, topic, review, favorite)
+   Show Charlie the saved row (title, author, date, genre, topic, review, favorite, reread)
    in a short list, and mention the cover was saved. Run `make build` if the
    project's dependencies are installed.
 

@@ -271,7 +271,7 @@ def goodreads_book(book_id):
         isbn10 = isbn13_to_10(isbn13) if len(raw) == 13 else clean_isbn10(raw)
     # The edition's title: a work's "original title" can be in another language (L'ordine del tempo)
     title = (book.get('title') or work_details.get('originalTitle') or '').strip()
-    title = re.sub(r'\s*\([^)]*#[\d.]+\)$', '', title)  # drop "(Series, #2)"
+    title = re.sub(r'\s*\([^)]*#[\d.–-]+\)$', '', title)  # drop "(Series, #2)"
     return {
         'goodreads_id': str(book.get('legacyId') or book_id),
         'title': title,
@@ -570,7 +570,7 @@ def cmd_import_goodreads(args):
                 continue
             isbn13 = re.sub(r'\D', '', src.get('ISBN13') or '')
             stub = {'goodreads_id': src.get('Book Id', ''), 'isbn13': isbn13,
-                    'title': re.sub(r'\s*\([^)]*#[\d.]+\)$', '', src.get('Title', '')),
+                    'title': re.sub(r'\s*\([^)]*#[\d.–-]+\)$', '', src.get('Title', '')),
                     'author': ' '.join(src.get('Author', '').split())}
             if find_existing(rows, stub):
                 continue
