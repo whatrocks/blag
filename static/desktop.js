@@ -203,13 +203,14 @@ document.addEventListener("DOMContentLoaded", function() {
 
   function windowIcon(win) {
     var url = win.dataset.url || '';
-    if (url === '/') return windowList.dataset.iconPosts;
-    if (/\/library$/.test(url)) return windowList.dataset.iconBooks;
-    if (/\/(extras|podcasts|music)$/.test(url)) return windowList.dataset.iconFolder;
-    if (/\/podcasts\//.test(url)) return windowList.dataset.iconMic;
+    if (/\/about$/.test(url)) return windowList.dataset.iconAbout;
+    if (/\/library$/.test(url)) return windowList.dataset.iconLibrary;
+    if (/\/extras$/.test(url)) return windowList.dataset.iconExtras;
+    if (/\/podcasts(\/|$)/.test(url)) return windowList.dataset.iconPodcasts;
+    if (/\/music$/.test(url)) return windowList.dataset.iconMusic;
     if (/\/music\//.test(url)) return windowList.dataset.iconBand;
     if (/\/wake-up-call$/.test(url)) return windowList.dataset.iconBand;
-    return windowList.dataset.iconDocument;
+    return windowList.dataset.iconPosts;
   }
 
   var frontLabel = document.getElementById('deskbar-front');
