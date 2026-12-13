@@ -90,12 +90,6 @@ icon("instagram", rrect(2.5, 2.5, 19, 19, 5.5), ("#fdc468", "#b62a8c"), "#6a2493
      '<circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/>'
      '<circle cx="15.5" cy="8.5" r="0.95" fill="#fff"/>', thick=3.5)
 
-# Goodreads: the cream tile with its brown g
-icon("goodreads", rrect(2.5, 2.5, 19, 19, 5), ("#fbf7ee", "#e6dcc6"), "#a8946c",
-     '<circle cx="12" cy="10.6" r="3.4" fill="none" stroke="#5a3a1c" stroke-width="2"/>'
-     '<path d="M15.4 7.2 V15.2 C15.4 17.8 13.8 19 11.8 19 C10.3 19 9.2 18.4 8.7 17.3" fill="none" stroke="#5a3a1c" '
-     'stroke-width="2" stroke-linecap="round"/>', thick=3.5)
-
 # LinkedIn: the blue tile and its in
 icon("linkedin", rrect(2.5, 2.5, 19, 19, 3.5), ("#3f93e4", "#0a5aab"), "#063a6e",
      '<circle cx="7.6" cy="7.2" r="1.6" fill="#fff"/>'
