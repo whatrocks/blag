@@ -1,0 +1,1 @@
+[{"name":"link","url":"/library","looks":["light","dark"],"run":"return page.locator('#library-years').evaluate(l => { const b = l.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.right), document.elementFromPoint(b.left + b.width/2, b.top + b.height/2) === l]; });"}]

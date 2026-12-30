@@ -52,3 +52,8 @@ jobs:
 
       - name: Test in the browser
         run: npm run test:browser
+
+      - name: Preview pictures
+        if: always()
+        run: node preview/shots.mjs
+
