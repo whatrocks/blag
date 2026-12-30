@@ -346,6 +346,29 @@ describe('Library', () => {
   });
 });
 
+describe('newsletter signup', () => {
+  test('hands the address to Substack in a new tab, from a window too', async () => {
+    const { page } = await open();
+    await page.goto(server.url + '/');
+    await page.locator('.deskbar-teams a[href="/about"]').click();
+    const form = pageWindow(page, '/about').locator('.newsletter form');
+
+    // Nothing is sent for an empty or half-typed address
+    await form.locator('input').fill('reader');
+    await form.locator('button').click();
+    assert.equal(page.context().pages().length, 1);
+
+    await form.locator('input').fill('reader+blag@example.com');
+    const [request] = await Promise.all([
+      page.context().waitForEvent('request', (r) => r.url().includes('substack.com')),
+      form.locator('button').click(),
+    ]);
+    assert.equal(request.url(), 'https://whatrocks.substack.com/subscribe?email=reader%2Bblag%40example.com');
+    assert.equal(path(page), '/about', 'the site should stay open');
+    await page.close();
+  });
+});
+
 describe('Deskbar', () => {
   test('the look switch sets the theme and remembers it', async () => {
     const { page } = await open();

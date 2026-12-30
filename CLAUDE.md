@@ -20,6 +20,7 @@ This is a personal blog built with Astro that uses a BeOS-inspired desktop inter
 - `/src/lib/library.ts` - Reads `/static/library.csv` at build time for the shelf, the book pages and Year in books. Its `DEFAULT_SQL` and `newestFirst()` have to agree, as does `composeSql()` in `LibraryScript.astro`
 - `/src/pages/library/[book].astro` + `years.astro` - A page per book, named after its cover file, and Year in books
 - `/static/library.csv` - The Library's book list (one row per finished book), with covers in `/static/img/covers/`. Kept by `/scripts/library.py` (lookup, add, enrich, import-goodreads), which pulls covers and details from Goodreads' public book pages with Open Library as fallback. The `add-book` skill (`/.claude/skills/add-book/`) is the routine for logging a book Charlie finished
+- `/src/components/Newsletter.astro` - Newsletter signup at the foot of the About page: a plain form, no script, that opens Substack's subscribe page in a new tab with the address filled in (`?email=`)
 - `/src/pages/extras.astro` - Extras folder window, an icon view of odds and ends
 - `/src/pages/podcasts.astro` + `/src/pages/podcasts/` - Podcasts folder (Fahrenheit 52, CS Primer Show, Escaping Web), each show a page with its player and a "Play on the Radio" button (`data-radio-tune`)
 - `/src/pages/music.astro` + `/src/pages/music/` - Music folder, holding Money Back Guarantee*
