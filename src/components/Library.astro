@@ -48,8 +48,12 @@ const years = countBy(books, 'yearRead').sort((a, b) => Number(b[0]) - Number(a[
       <div class="card">
         <p>author: {book.author}</p>
         <p>title: {book.title}</p>
-        {book.coverUrl && <img alt={book.title} src={book.coverUrl} height="250" width="165" loading={i < EAGER_COVERS ? 'eager' : 'lazy'} />}
-        {book.amazonLink.startsWith('http') && <a href={book.amazonLink} target="_blank">Buy on Amazon</a>}
+        {book.coverUrl && (
+          <a class="card-cover" href={`/library/${book.slug}`}>
+            <img alt={book.title} src={book.coverUrl} height="250" width="165" loading={i < EAGER_COVERS ? 'eager' : 'lazy'} />
+          </a>
+        )}
+        {book.amazonLink && <a href={book.amazonLink} target="_blank">Buy on Amazon</a>}
       </div>
     ))}
   </div>
