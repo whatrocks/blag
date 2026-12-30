@@ -32,7 +32,7 @@ Another thing I've been trying to do is learning one new movie-making technique 
 
 I also tried to create a storyboard this year:
 
-![storyboard](/img/rb2/storyboard.png)
+![storyboard](/img/rb2/storyboard.webp)
 
 Would be fun to try some actual storyboarding software for 2026. Which reminds me to also look into comic book / graphic novel software, because Tavie's getting really into Dog Man at the moment.
  

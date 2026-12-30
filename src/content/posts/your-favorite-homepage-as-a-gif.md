@@ -10,11 +10,11 @@ The [Wayback Machine](https://archive.org/web/) is a treasure. But it's also a l
 
 Yes, we can. Here's a neato gif of Apple's homepage from 1996 to present:
 
-![Apple homepage gif](/img/wayback/apple.gif)
+![Apple homepage gif](/img/wayback/apple.webp)
 
 Or maybe you're looking for some H1 or CSS gradient inspiration for your enterprise SaaS web3 startup? Look no further - here's Stripe's homepage since 2009:
 
-![Stripe homepage gif](/img/wayback/stripe.gif)
+![Stripe homepage gif](/img/wayback/stripe.webp)
 
 Gotta love that *cloud with gears inside* image. APIs, baby.
 
@@ -22,7 +22,7 @@ These gifs are neat, right? Much faster than clicking around the Wayback Machine
 
 Here's another great example: whitehouse.gov (and, no, this is not whitehouse.com, to those of you from the 90s who've made that most-enlightening of mistakes before):
 
-![Whitehouse homepage gif](/img/wayback/whitehouse.gif)
+![Whitehouse homepage gif](/img/wayback/whitehouse.webp)
 
 This is almost itself a history lesson of the web in a single gif.
 
@@ -48,13 +48,13 @@ For example, the URL to search was originally hardcoded in the script. After eve
 
 How about the Everything Store?
 
-![Amazon homepage gif](/img/wayback/amazon.gif)
+![Amazon homepage gif](/img/wayback/amazon.webp)
 
 Seems like they got wind of the automated test software by 2020.
 
 Let's do one more. How about YahoooOooOOo?
 
-![Yahoo homepage gif](/img/wayback/yahoo.gif)
+![Yahoo homepage gif](/img/wayback/yahoo.webp)
 
 Kinda disturbing to see Yahoo transform from covering "Arts and Humanities" and "Science" into the LCD of our attention span over the years, actually. I think I'm going to stop now.
 

@@ -10,7 +10,7 @@ image: "wed-techie.jpg"
 
 The other day I lopped off a sizeable chunk of my thumbprint while making a robot. The cut? It was one of those bright-red, swiftly-flowing ones, where you're pretty sure you're seeing bone or muscle or some other gross-thing-that-should-probably-stay-inside-your-body. The robot? It was made of cardboard and beer cans:
 
-![cardboard robot](/img/cardboard.png)
+![cardboard robot](/img/cardboard.webp)
 
 This little guy is one of many cardboard robots that I've made over the years. During summers, my sister and I would go to Vineland, New Jersey to stay with my aunt and cousins for a glorious week of catching frogs, playing Sega Genesis, eating spoonfuls of iced tea mix, and arts 'n' crafts.
 
@@ -26,7 +26,7 @@ There are all kinds of robots, cardboard and not. But there's a certain sort of 
 
 It's a robot... for your original Nintendo. I'm embarassed to admit it, but I've never seen a R.O.B. in real-life, despite scouring every local garage sale in New Jersey for years.
 
-![rob1](/img/rob.png)
+![rob1](/img/rob.webp)
 > Source: [Wikipedia](https://en.wikipedia.org/wiki/R.O.B.)
 
 These Nintendo ads are just perfection. I'm still more excited for the promise of this system than any game console out today.
@@ -66,7 +66,7 @@ I also just discovered this video of someone's real-life Wall-E, and it's fright
 
 I don't remember much about this movie, other than that my sister and I watched the recorded-from-TV VHS tape all the time, and there were these super cute baby flying robots who lived with a bunch of old people in an apartment building in New York City.
 
-![batteries robots](/img/batteries.png)
+![batteries robots](/img/batteries.webp)
 > Source: [Google Play Store](https://play.google.com/store/movies/details?id=lfDVLChs2jI&gl=US&utm_source=na_Med&utm_medium=hasem&utm_campaign=MoviesPLA&pcampaignid=MKT-DR-na-us-all-Med-pla-mo-Evergreen-Dec1115-1-movieslibrary&gclid=CjwKCAjwyo36BRAXEiwA24CwGWL_psFBrrF21EnfNQPDkkWrr37zjejRvlynYt1oSgr2cXgp5DmPyhoCppwQAvD_BwE&gclsrc=aw.ds)
 
 I think these robots might actually be aliens, but I'm not sure, so let's keep 'em around.
@@ -128,7 +128,7 @@ And it's now memorialized in one of my favorite TV shows.
 
 The best JRPG of all time? I think so. I loved Chrono and his gang. I used to draw them all the time. Frog and Robo were my favs.
 
-![Robo](/img/robo.png)
+![Robo](/img/robo.webp)
 > Source: [Fandom](https://chrono.fandom.com/wiki/Robo)
 
 ### The Iron Giant
@@ -144,7 +144,7 @@ Kids and robots just go together, like kids and E.T.
 
 A programmable robot!
 
-![Cozmo](/img/cozmo.png)
+![Cozmo](/img/cozmo.webp)
 > Source: [Digital Dream Labs](https://www.digitaldreamlabs.com/pages/cozmo)
 
 Cozmo's fatal flaw is how nearly impossible it is to connect your phone to the robot's local wifi service, which is how you are forced to control and interact with Cozmo. The connection process is random, non-deterministic, and saps up most of the time you've allocated to play with Cozmo. Also, Cozmo's parent company recently went out of business, which is a huge bummer for the robot-toy industry.
@@ -166,7 +166,7 @@ It's R.O.B. with a longer neck, a blue face, and way more creepy claw arms. You 
 
 I treasuring my WED-15-1016 card from the Star Wars collectible card game, and I'd play it every single one of our daily games in latchkey, no matter what. (Side note: listen to this [great Zachtronics podcast](http://www.zachtronics.com/podcast/) episode with one of the designers of the Star Wars and Star Trek collectible card games)
 
-![wed-card](/img/wed-card.png)
+![wed-card](/img/wed-card.webp)
 > Source: [Card Game DB](http://www.cardgamedb.com/index.php/starwars/star-wars-card-spoilers/_/the-hoth-cycle/assault-on-echo-base/wed-15-1016-assault-on-echo-base-55-2)
 
 Here is one of WED-15-1016's cousins, a fully tricked-out WED Treadwell with all sorts of terrifying arms and claws:

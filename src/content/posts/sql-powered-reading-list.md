@@ -8,7 +8,7 @@ image: "sql-reading-list/booklist.png"
 
 I have some items burning a hole on my to-do list, so instead I made my [reading list](/library) queryable via SQL.
 
-![Book List](/img/sql-reading-list/booklist.png)
+![Book List](/img/sql-reading-list/booklist.webp)
 
 Hit the **I'm Feeling Lazy** button if you're not feeling especially structured in your queries.
 
@@ -102,7 +102,7 @@ while True:
 ```
 * Hit Run at the top and we're done! I can see my logs in the bottom right corner for any incoming requests. Replit's like being able to SSH into your API server and make random changes at will - dangerous AND fun!
 
-![Replit](/img/sql-reading-list/replit.png)
+![Replit](/img/sql-reading-list/replit.webp)
 
 My API is public, so anyone can give this a shot in their terminal (why not try out the GraphQL endpoint?):
 

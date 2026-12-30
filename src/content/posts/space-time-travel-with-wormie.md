@@ -10,23 +10,23 @@ image: "WormieLive.gif"
 
 [Wormie](http://www.wormieapp.com/) is an iOS app to connect you with people in the places you want to see.
 
-![Live](/img/WormieLive.gif)
+<video src="/img/WormieLive.mp4" width="270" height="480" autoplay loop muted playsinline aria-label="Live"><a href="/img/WormieLive.gif">Live</a></video>
 
 Maybe you want to see if there's a line at your favorite restaurant right now. Or maybe you want to see tonight's sunset, but from Australia.
 
-![Live](/img/WormieExplore.gif)
+<video src="/img/WormieExplore.mp4" width="270" height="480" autoplay loop muted playsinline aria-label="Live"><a href="/img/WormieExplore.gif">Live</a></video>
 
 Just open up Wormie, make a new Wormhole request, and Wormie will connect you with someone who can live stream back your request in real-time.
 
-![Live](/img/WormieCreate.gif)
+<video src="/img/WormieCreate.mp4" width="270" height="480" autoplay loop muted playsinline aria-label="Live"><a href="/img/WormieCreate.gif">Live</a></video>
 
 Think TaskRabbit meets Periscope. You can look up specific places with Yelp within Wormie to help you make your Wormhole requests.
 
-![Live](/img/WormieYelp.gif)
+<video src="/img/WormieYelp.mp4" width="270" height="480" autoplay loop muted playsinline aria-label="Live"><a href="/img/WormieYelp.gif">Live</a></video>
 
 Design your own Wormie icon, and when you make a Wormhole connection, your Wormies will join together in unique heart!
 
-![Live](/img/WormieCreate.gif)
+<video src="/img/WormieCreate.mp4" width="270" height="480" autoplay loop muted playsinline aria-label="Live"><a href="/img/WormieCreate.gif">Live</a></video>
 
 ## The react natives
 

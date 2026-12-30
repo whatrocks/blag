@@ -975,6 +975,12 @@ img {
   max-width: 100%;
 }
 
+/* What used to be GIFs in posts */
+.window-contents video {
+  max-width: 100%;
+  height: auto;
+}
+
 .title {
   margin: 0;
   text-align: center;

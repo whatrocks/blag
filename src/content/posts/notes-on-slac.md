@@ -32,7 +32,7 @@ The SLAC tour begins, *excitingly*, in a conference room where you watch a pre-r
 
 Approximately twelve minutes later, we hop in a bus and head on over to the linear accelerator, which from the surface, looks like a bunch of shipping-container style buildings in a row. A very long row. Here's Google Maps proof:
 
-![map](/img/slac/map.png)
+![map](/img/slac/map.webp)
 
 Inside this record-setting building (once the longest building the world), you'll first see a sample section of the accelerator itself (the rest of which is buried many feet below you).
 

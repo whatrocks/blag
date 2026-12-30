@@ -165,7 +165,7 @@ Anyway. Let's use val.town to make it all happen.
 
 I drew this in Excalidraw - maybe it will help (did I pass the interview?).
 
-![Fling Architecture](/img/fling/whiteboard.png)
+![Fling Architecture](/img/fling/whiteboard.webp)
 
 Most of this diagram is showing my mental model for how Farcaster works. Let's focus on the blue shaded boxes. There are two val.town vals (that's what they call their widgets) that we need to create:
 
