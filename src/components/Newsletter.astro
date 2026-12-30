@@ -1,0 +1,14 @@
+---
+// Newsletter signup, shown at the foot of the About page. It loads nothing from
+// Substack: a plain form that opens Substack's own subscribe page in a new tab
+// with the address filled in, and the reader confirms there.
+---
+
+<section class="newsletter">
+  <h3>Newsletter</h3>
+  <p>The almost-never newsletter. I won't spam you, and you can unsubscribe anytime.</p>
+  <form action="https://whatrocks.substack.com/subscribe" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required />
+    <button class="btn">Subscribe on Substack</button>
+  </form>
+</section>

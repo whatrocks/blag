@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import App from '../layouts/App.astro';
 import Library from '../components/Library.astro';
 import LibraryScript from '../components/LibraryScript.astro';
+import Newsletter from '../components/Newsletter.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -25,5 +26,6 @@ const isLibrary = slug === 'library';
 <App title={entry.data.title} description={entry.data.description} date={entry.data.date} slug={slug}>
   {isLibrary && <Library />}
   <Content />
+  {slug === 'about' && <Newsletter />}
   {isLibrary && <LibraryScript slot="page-scripts" />}
 </App>

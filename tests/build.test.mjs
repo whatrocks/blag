@@ -115,6 +115,17 @@ describe('built pages', () => {
   });
 });
 
+describe('newsletter signup', () => {
+  test('is on the About page only, and no page loads anything from Substack', () => {
+    for (const file of htmlFiles()) {
+      const html = fs.readFileSync(file, 'utf8');
+      const rel = path.relative(BUILD, file);
+      assert.equal(html.includes('class="newsletter"'), rel === path.join('about', 'index.html'), rel);
+      assert.doesNotMatch(html, /\ssrc="[^"]*substack\.com/, rel);
+    }
+  });
+});
+
 describe('links', () => {
   // Site-relative (/x) and absolute links to the site itself (in posts that
   // link with the full domain) must point at something that is built.
