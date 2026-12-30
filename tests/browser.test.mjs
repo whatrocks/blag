@@ -277,6 +277,44 @@ describe('Library', () => {
     assert.deepEqual(errors, []);
     await page.close();
   });
+
+  test('the filters write their SQL into the box and the URL', async () => {
+    const { page, errors } = await open();
+    await page.goto(server.url + '/library');
+    const input = page.locator('#library-input');
+    const start = await input.innerText();
+    const sqlParam = () => new URL(page.url()).searchParams.get('sql');
+    const picks = page.locator('#library-picks');
+
+    await picks.getByRole('button', { name: 'Favorites' }).click();
+    await picks.locator('[data-pick="genre"]').selectOption('Fantasy');
+    await picks.locator('[data-pick="year"]').selectOption('2025');
+    const sql = "select author, title, cover_url, amazon_link from library where is_favorite = true and genre = 'Fantasy' and year_read = 2025 order by date_read desc, title;";
+    assert.equal(await input.innerText(), sql);
+    assert.equal(sqlParam(), sql);
+
+    // Opening that link picks the same filters again
+    await page.reload();
+    assert.equal(await picks.locator('[data-pick="favorite"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await picks.locator('[data-pick="genre"]').inputValue(), 'Fantasy');
+    assert.equal(await picks.locator('[data-pick="year"]').inputValue(), '2025');
+
+    await picks.getByRole('button', { name: 'All books' }).click();
+    assert.equal(await input.innerText(), start);
+    assert.equal(sqlParam(), null);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  test('a ?sql= link clicked inside the site keeps its query', async () => {
+    const { page } = await open();
+    await page.goto(server.url + '/sql-powered-reading-list');
+    const link = page.locator('.main-window a[href^="/library/?sql="]').first();
+    const sql = new URL(await link.getAttribute('href'), server.url).searchParams.get('sql');
+    await Promise.all([page.waitForURL('**/library?sql=*'), link.click()]);
+    assert.equal(await page.locator('#library-input').innerText(), sql);
+    await page.close();
+  });
 });
 
 describe('Deskbar', () => {

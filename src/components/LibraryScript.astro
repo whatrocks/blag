@@ -77,6 +77,10 @@ function renderBookField(book, key) {
 }
 
 function renderBooks(books) {
+  if (!books.length) {
+    booklist.innerHTML = '<p>No books match that one.</p>';
+    return;
+  }
   booklist.innerHTML = books.map(book =>
     `<div class="card">${Object.keys(book).map(key => renderBookField(book, key)).join('')}</div>`
   ).join('');
@@ -109,12 +113,48 @@ function getInputQuery() {
 
 function setInputQuery(sql) {
   document.getElementById("library-input").innerText = sql;
+  showPicks(sql);
 }
 
 function updateUrl(sql) {
   const params = new URLSearchParams();
-  params.set("sql", sql);
-  window.history.replaceState({}, '', `${location.pathname}?${params}`);
+  if (sql !== composeSql({})) params.set("sql", sql);
+  window.history.replaceState(window.history.state, '', params.size ? `${location.pathname}?${params}` : location.pathname);
+}
+
+// The filters write SQL into the box, so it always says what's on the shelf.
+// With none picked this is the default query (DEFAULT_SQL in src/lib/library.ts).
+function composeSql({ favorite, reread, genre, year }) {
+  const where = [];
+  if (favorite) where.push('is_favorite = true');
+  if (reread) where.push('is_reread = true');
+  if (genre) where.push(`genre = '${genre.replaceAll("'", "''")}'`);
+  if (year) where.push(`year_read = ${year}`);
+  return 'select author, title, cover_url, amazon_link from library '
+    + (where.length ? `where ${where.join(' and ')} ` : '')
+    + 'order by date_read desc, title;';
+}
+
+// The filters a query stands for, or null when it isn't one of theirs
+function readPicks(sql) {
+  const picks = {
+    favorite: sql.includes('is_favorite = true'),
+    reread: sql.includes('is_reread = true'),
+    genre: (sql.match(/genre = '((?:[^']|'')*)'/)?.[1] ?? '').replaceAll("''", "'"),
+    year: sql.match(/year_read = (\d+)/)?.[1] ?? '',
+  };
+  return composeSql(picks) === sql ? picks : null;
+}
+
+// Make the filters match the box, whoever wrote in it
+function showPicks(sql) {
+  const picks = readPicks(sql);
+  const none = picks && !picks.favorite && !picks.reread && !picks.genre && !picks.year;
+  pick('all').setAttribute('aria-pressed', String(!!none));
+  pick('favorite').setAttribute('aria-pressed', String(!!picks?.favorite));
+  pick('reread').setAttribute('aria-pressed', String(!!picks?.reread));
+  pick('genre').value = picks?.genre ?? '';
+  pick('year').value = picks?.year ?? '';
 }
 
 const SAMPLE_QUERIES = [
@@ -128,6 +168,7 @@ const SAMPLE_QUERIES = [
 
 const library = document.getElementById("the-library");
 const booklist = document.getElementById("booklist");
+const pick = (name) => library.querySelector(`[data-pick="${name}"]`);
 
 const engine = initDuckDB().catch((e) => {
   console.error(e);
@@ -155,6 +196,22 @@ document.getElementById("library-lazy").addEventListener('click', async (e) => {
   updateUrl(sql);
   await search(sql);
 });
+
+function runPicks(change) {
+  const picks = { ...readPicks(getInputQuery()), ...change };
+  const sql = composeSql(picks);
+  setInputQuery(sql);
+  updateUrl(sql);
+  search(sql);
+}
+
+const isPressed = (name) => pick(name).getAttribute('aria-pressed') === 'true';
+pick('all').addEventListener('click', () => runPicks({ favorite: false, reread: false, genre: '', year: '' }));
+pick('favorite').addEventListener('click', () => runPicks({ favorite: !isPressed('favorite') }));
+pick('reread').addEventListener('click', () => runPicks({ reread: !isPressed('reread') }));
+pick('genre').addEventListener('change', (e) => runPicks({ genre: e.target.value }));
+pick('year').addEventListener('change', (e) => runPicks({ year: e.target.value }));
+document.getElementById("library-input").addEventListener('input', () => showPicks(getInputQuery()));
 
 document.getElementById("library-schema").addEventListener('click', () => show("DESCRIBE library", renderSchema));
 </script>

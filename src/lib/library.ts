@@ -8,6 +8,8 @@ export interface Book {
   coverUrl: string;
   amazonLink: string;
   dateRead: string;
+  yearRead: string;
+  genre: string;
 }
 
 // What the Library opens on: the query in the box, and the shelf that
@@ -50,6 +52,8 @@ export const books: Book[] = parseCsv(csv).map((r) => ({
   coverUrl: r.cover_url,
   amazonLink: r.amazon_link,
   dateRead: r.date_read,
+  yearRead: r.year_read,
+  genre: r.genre,
 }));
 
 // The same order as DEFAULT_SQL: DuckDB compares strings by code point
@@ -57,4 +61,11 @@ const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 export function newestFirst(list: Book[]): Book[] {
   return [...list].sort((a, b) => compare(b.dateRead, a.dateRead) || compare(a.title, b.title));
+}
+
+// Each value of a field with how many books have it, for the filter menus
+export function countBy(list: Book[], field: 'genre' | 'yearRead'): [string, number][] {
+  const counts = new Map<string, number>();
+  for (const book of list) if (book[field]) counts.set(book[field], (counts.get(book[field]) ?? 0) + 1);
+  return [...counts];
 }

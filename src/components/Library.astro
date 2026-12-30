@@ -2,10 +2,12 @@
 // SQL book search, rendered above the Library page content. The shelf is
 // built into the page, so covers show at once; LibraryScript.astro takes over
 // #booklist as soon as someone runs a query.
-import { DEFAULT_SQL, books, newestFirst } from '../lib/library';
+import { DEFAULT_SQL, books, countBy, newestFirst } from '../lib/library';
 
 const EAGER_COVERS = 8;
 const shelf = newestFirst(books);
+const genres = countBy(books, 'genre').sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const years = countBy(books, 'yearRead').sort((a, b) => Number(b[0]) - Number(a[0]));
 ---
 
 <div id="the-library">
@@ -22,6 +24,20 @@ const shelf = newestFirst(books);
   </div>
   <div id="library-form">
     <p contenteditable id="library-input" class="librarySelect">{DEFAULT_SQL}</p>
+    <!-- Each of these writes its SQL into the box above, then runs it -->
+    <div id="library-picks" role="group" aria-label="Filters that write the SQL">
+      <button type="button" class="btn" data-pick="all" aria-pressed="true">All books</button>
+      <button type="button" class="btn" data-pick="favorite" aria-pressed="false">Favorites</button>
+      <button type="button" class="btn" data-pick="reread" aria-pressed="false">Rereads</button>
+      <select class="btn" data-pick="genre" aria-label="Genre">
+        <option value="">Any genre</option>
+        {genres.map(([genre, count]) => <option value={genre}>{genre} ({count})</option>)}
+      </select>
+      <select class="btn" data-pick="year" aria-label="Year read">
+        <option value="">Any year</option>
+        {years.map(([year, count]) => <option value={year}>{year} ({count})</option>)}
+      </select>
+    </div>
     <div id="library-button-row">
       <div class="btn" id="library-button">Book Search</div>
       <div class="btn" id="library-lazy">I'm Feeling Lazy</div>
