@@ -14,6 +14,7 @@ This is a personal blog built with Astro that uses a BeOS-inspired desktop inter
 - `/src/pages/index.astro` - Homepage post listing
 - `/src/pages/[slug].astro` - Route for every post and page
 - `/src/pages/rss.xml.js` - RSS feed
+- `/src/pages/sitemap.xml.ts` - Sitemap of every page, named in `/static/robots.txt`; it picks up new posts, books and standalone pages by itself
 - `/src/lib/llms.ts` - Builds `/llms.txt`, `/llms-recent.txt`, `/llms-full.txt` (endpoints in `/src/pages/`) and a raw `/<slug>.md` for every post (`/src/pages/[slug].md.ts`). Generated from the posts collection on every build; the bio, projects and profiles are read from `about.md`, so only the category headings in `llms.ts` are hand-edited
 - `/src/components/Library.astro` + `LibraryScript.astro` - SQL book search widget and its DuckDB script. The default shelf is built into the page, so covers show before DuckDB loads; the filters write their SQL into the query box
 - `/src/lib/library.ts` - Reads `/static/library.csv` at build time for the shelf, the book pages and Year in books. Its `DEFAULT_SQL` and `newestFirst()` have to agree, as does `composeSql()` in `LibraryScript.astro`

@@ -26,6 +26,7 @@ const STANDALONE = [
   '/music',
   '/music/money-back-guarantee',
   '/rss.xml',
+  '/sitemap.xml',
   '/llms.txt',
   '/llms-recent.txt',
   '/llms-full.txt',
@@ -235,6 +236,30 @@ describe('RSS feed', () => {
       assert.doesNotMatch(description, /(src|href)=&quot;\/(?!\/)/, `${link} has a relative URL in its description`);
     }
   });
+});
+
+describe('sitemap', () => {
+  // UNFINISHED in src/pages/sitemap.xml.ts, plus the not-found page
+  const unlisted = ['404.html', 'books', 'walkingman'];
+
+  test('lists every finished page once, and nothing that is not built', () => {
+    const listed = [...read('sitemap.xml').matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+    const built = htmlFiles()
+      .map((file) => path.relative(BUILD, file).replace(/(^|\/)index\.html$/, ''))
+      .filter((page) => !unlisted.includes(page))
+      .map((page) => `/${page}`);
+    assert.deepEqual(listed.sort(), built.sort());
+  });
+
+  test('robots.txt points to it', () => {
+    assert.match(read('robots.txt'), /^Sitemap: https:\/\/www\.charlieharrington\.com\/sitemap\.xml$/m);
+  });
+});
+
+test('every page tells feed readers where the feed is', () => {
+  for (const file of htmlFiles()) {
+    assert.match(fs.readFileSync(file, 'utf8'), /<link rel="alternate" type="application\/rss\+xml"[^>]* href="\/rss\.xml"/, path.relative(BUILD, file));
+  }
 });
 
 describe('llms.txt', () => {
