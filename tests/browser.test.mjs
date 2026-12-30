@@ -171,6 +171,9 @@ describe('window manager (desktop)', () => {
 
   test('double-clicking a desktop icon opens its window', async () => {
     const { page, errors } = await open();
+    // Windows open at a random spot across the desktop, which can be on top
+    // of the icons. Keep this one at the left, clear of them.
+    await page.addInitScript(() => { Math.random = () => 0; });
     await page.goto(server.url + '/');
     await page.locator('.desktop-icon[data-url="/extras"]').dblclick();
     const win = pageWindow(page, '/extras');
