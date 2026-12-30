@@ -1,9 +1,9 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import App from '../layouts/App.astro';
+import Newsletter from '../components/Newsletter.astro';
 import Library from '../components/Library.astro';
 import LibraryScript from '../components/LibraryScript.astro';
-import Newsletter from '../components/Newsletter.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
