@@ -1113,12 +1113,7 @@ img {
   flex-direction: row;
   justify-content: center;
   align-items: flex-start;
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
+  width: 100%;
 }
 
 /* A query is on its way: put its placeholder where the books were */
