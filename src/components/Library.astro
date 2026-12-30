@@ -10,7 +10,7 @@
       id="library-input"
       class="librarySelect"
     >
-    select author, title, cover_url, amazon_link from library where genre in ('Science Fiction', 'Fantasy') order by year_read desc;
+    select author, title, cover_url, amazon_link from library order by date_read desc, title;
     </p>
     <div id="library-button-row">
       <div class="btn" id="library-button">Book Search</div>
