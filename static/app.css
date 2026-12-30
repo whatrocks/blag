@@ -1363,6 +1363,126 @@ img {
   font-size: 16px;
 }
 
+#library-years {
+  margin-top: 16px;
+  margin-left: auto;
+  padding-left: 12px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+/* Year in books: a table whose Books column is a bar chart, then every
+   year's covers */
+.years {
+  --bar: #2e6bb0;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme="dark"] .years {
+  --bar: #5b93cc;
+}
+
+.years th,
+.years td {
+  padding: 4px 0 4px 16px;
+  font-weight: 400;
+  text-align: right;
+}
+
+.years thead th {
+  padding-bottom: 8px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.years th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.years .years-books {
+  width: 100%;
+  text-align: left;
+}
+
+.years-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 28px;
+}
+
+.years-bar::before {
+  content: "";
+  width: var(--share);
+  height: 16px;
+  background: var(--bar);
+  border-radius: 0 4px 4px 0;
+}
+
+.window-contents .year-title {
+  margin: 28px 0 0;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.year-sum {
+  margin: 4px 0 12px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.year-covers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.year-covers li {
+  margin: 0;
+}
+
+.year-covers a {
+  display: block;
+  line-height: 0;
+}
+
+.year-covers img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.year-covers .favorite img,
+.year-key {
+  outline: 3px solid var(--tab);
+}
+
+.year-key {
+  display: inline-block;
+  width: 10px;
+  height: 14px;
+  margin: 0 6px 0 4px;
+  vertical-align: -2px;
+}
+
+.year-covers a:hover {
+  filter: brightness(0.92);
+}
+
+.year-covers a:focus-visible {
+  outline: 2px solid #3366cc;
+  outline-offset: 4px;
+}
+
 .btn {
   display: inline-block;
   width: 49%;

@@ -16,6 +16,7 @@ const read = (rel) => fs.readFileSync(path.join(BUILD, rel), 'utf8');
 // Pages that are built from src/pages/ rather than the posts collection.
 const STANDALONE = [
   '/',
+  '/library/years',
   '/extras',
   '/wake-up-call',
   '/podcasts',
@@ -79,6 +80,12 @@ describe('built pages', () => {
       assert.ok(file, `no page for ${slug}`);
       assert.equal(fs.readFileSync(file, 'utf8').includes('class="book-review"'), review, `${slug}: review`);
     }
+  });
+
+  test('Year in books shows every book once', () => {
+    const html = fs.readFileSync(resolveAsset('/library/years'), 'utf8');
+    const linked = [...html.matchAll(/<a href="\/library\/([\w-]+)" title=/g)].map((m) => m[1]);
+    assert.deepEqual(linked.sort(), libraryBooks().map((b) => b.slug).sort());
   });
 
   test('404.html exists for the Worker to serve', () => {

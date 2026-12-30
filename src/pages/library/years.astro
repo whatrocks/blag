@@ -1,0 +1,52 @@
+---
+// Year in books: what Charlie read each year, counted from static/library.csv.
+// Many older books carry only a year (see finishedOn in lib/library.ts), so
+// nothing here goes finer than that.
+import App from '../../layouts/App.astro';
+import { books, byYear, queryLink } from '../../lib/library';
+
+const years = byYear(books);
+const most = Math.max(...years.map((y) => y.books.length));
+const uncounted = books.filter((book) => !book.pages).length;
+
+const n = (value: number) => value.toLocaleString('en-US');
+const some = (value: number, one: string, many = `${one}s`) => `${n(value)} ${value === 1 ? one : many}`;
+---
+
+<App title="Year in books" description="Every book Charlie Harrington finished, year by year" slug="library/years">
+  <table class="years">
+    <thead>
+      <tr><th scope="col">Year</th><th scope="col" class="years-books">Books</th><th scope="col">Pages</th><th scope="col">Favorites</th></tr>
+    </thead>
+    <tbody>
+      {years.map((y) => (
+        <tr>
+          <th scope="row"><a href={`#year-${y.year}`}>{y.year}</a></th>
+          <td class="years-books"><span class="years-bar" style={`--share: ${(100 * y.books.length) / most}%`}>{y.books.length}</span></td>
+          <td>{n(y.pages)}</td>
+          <td>{y.favorites}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="book-note">
+    <span class="year-key" aria-hidden="true"></span>A yellow frame marks a favorite.
+    {uncounted > 0 && `${some(uncounted, 'book')} without a page count ${uncounted === 1 ? "isn't" : "aren't"} in the page totals.`}
+  </p>
+  {years.map((y) => (
+    <h2 class="year-title" id={`year-${y.year}`}>{y.year}</h2>
+    <p class="year-sum">
+      {some(y.books.length, 'book')}, {some(y.pages, 'page')}{y.favorites > 0 && `, ${some(y.favorites, 'favorite')}`}.
+      {' '}<a href={queryLink('year_read', y.year)}>See {y.year} in the Library</a>
+    </p>
+    <ul class="year-covers">
+      {y.books.map((book) => (
+        <li class:list={{ favorite: book.isFavorite }}>
+          <a href={`/library/${book.slug}`} title={`${book.title} by ${book.author}${book.isFavorite ? ' (favorite)' : ''}`}>
+            <img src={book.coverUrl} alt={book.title} width="72" height="108" loading="lazy" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  ))}
+</App>
