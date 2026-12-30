@@ -269,6 +269,19 @@ describe('Library', () => {
     await page.close();
   });
 
+  test('the Year in books link is in reach, not under the Deskbar', async () => {
+    for (const viewport of [DESKTOP, PHONE]) {
+      const { page } = await open(viewport);
+      await page.goto(server.url + '/library');
+      const onTop = await page.locator('#library-years').evaluate((link) => {
+        const box = link.getBoundingClientRect();
+        return document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2) === link;
+      });
+      assert.ok(onTop, `something covers the link at ${viewport.width}px`);
+      await page.close();
+    }
+  });
+
   test('a shared ?sql= link shows its own query, not the shelf', async () => {
     const { page, errors } = await open();
     const sql = "select title from library where topic = 'Writing'";

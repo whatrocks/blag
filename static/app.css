@@ -1360,8 +1360,7 @@ img {
 
 #library-years {
   margin-top: 16px;
-  margin-left: auto;
-  padding-left: 12px;
+  padding-left: 16px;
   font-size: 16px;
   white-space: nowrap;
 }
