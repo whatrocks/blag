@@ -1147,6 +1147,145 @@ img {
   max-width: 400px;
 }
 
+.card-cover {
+  display: block;
+  line-height: 0;
+}
+
+.card-cover:hover {
+  filter: brightness(0.92);
+}
+
+.card-cover:focus-visible {
+  outline: 2px solid #3366cc;
+  outline-offset: 2px;
+}
+
+/* A book's own page */
+.book {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+}
+
+.book-cover {
+  flex: none;
+  align-self: flex-start;
+  width: 200px;
+  height: auto;
+  border: 1px solid var(--chrome-dark);
+}
+
+.book-about {
+  flex: 1;
+  min-width: 0;
+}
+
+.window-contents .book-title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.book-author {
+  color: var(--text-2);
+}
+
+.book-marks {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.book-marks span {
+  padding: 5px 8px;
+  background: var(--well);
+  border: 1px solid var(--chrome-shadow);
+  border-radius: 3px;
+}
+
+.book-review {
+  margin: 18px 0;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+.book-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 18px 0;
+  font-size: 16px;
+}
+
+.book-facts dt {
+  color: var(--text-2);
+}
+
+.book-facts dd {
+  margin: 0;
+}
+
+.book-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.book-links .btn {
+  width: auto;
+}
+
+.book-links .btn:hover {
+  text-decoration: none;
+}
+
+.book-description {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.book-description summary {
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.book-description p {
+  margin: 10px 0;
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+.book-note {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-2);
+}
+
+@media (max-width: 560px) {
+  .book {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .book-cover {
+    align-self: center;
+    width: 180px;
+  }
+
+  .book-about {
+    width: 100%;
+  }
+}
+
 .card-description {
   text-align: left;
   margin: 0.5rem 0;

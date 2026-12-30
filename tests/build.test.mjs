@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { before, describe, test } from 'node:test';
-import { BUILD, assertBuilt, htmlFiles, loadPosts, loadRedirects, pageSlugs, resolveAsset } from './helpers/site.mjs';
+import { BUILD, assertBuilt, htmlFiles, libraryBooks, loadPosts, loadRedirects, pageSlugs, resolveAsset } from './helpers/site.mjs';
 
 const SITE_HOSTS = ['www.charlieharrington.com', 'charlieharrington.com'];
 
@@ -70,6 +70,16 @@ describe('built pages', () => {
       assert.ok(resolveAsset(url), `nothing serves ${url}`);
     });
   }
+
+  test('every book in library.csv has a page, with a review only where there is one', () => {
+    const books = libraryBooks();
+    assert.ok(books.length > 300, `only ${books.length} books read from library.csv`);
+    for (const { slug, review } of books) {
+      const file = resolveAsset(`/library/${slug}`);
+      assert.ok(file, `no page for ${slug}`);
+      assert.equal(fs.readFileSync(file, 'utf8').includes('class="book-review"'), review, `${slug}: review`);
+    }
+  });
 
   test('404.html exists for the Worker to serve', () => {
     assert.ok(fs.existsSync(path.join(BUILD, '404.html')));

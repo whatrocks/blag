@@ -204,7 +204,7 @@ document.addEventListener("DOMContentLoaded", function() {
   function windowIcon(win) {
     var url = win.dataset.url || '';
     if (/\/about$/.test(url)) return windowList.dataset.iconAbout;
-    if (/\/library$/.test(url)) return windowList.dataset.iconLibrary;
+    if (/\/library(\/|$)/.test(url)) return windowList.dataset.iconLibrary;
     if (/\/extras$/.test(url)) return windowList.dataset.iconExtras;
     if (/\/podcasts(\/|$)/.test(url)) return windowList.dataset.iconPodcasts;
     if (/\/music$/.test(url)) return windowList.dataset.iconMusic;
@@ -666,6 +666,24 @@ document.addEventListener("DOMContentLoaded", function() {
 
     e.preventDefault();
     spaNavigate(href);
+  });
+
+  // "Copy link" buttons, wherever they turn up
+  document.addEventListener('click', function(e) {
+    var button = e.target.closest('[data-copy-link]');
+    if (!button || !navigator.clipboard) return;
+    var label = button.textContent;
+    navigator.clipboard.writeText(new URL(button.dataset.copyLink, window.location.origin).href).then(function() {
+      button.textContent = 'Copied!';
+    }, function() {
+      button.textContent = "Couldn't copy";
+    }).then(function() {
+      button.disabled = true;
+      setTimeout(function() {
+        button.textContent = label;
+        button.disabled = false;
+      }, 1500);
+    });
   });
 
   // Handle browser back/forward

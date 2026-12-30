@@ -1,0 +1,57 @@
+---
+// One page per book in static/library.csv, opened from its cover in the Library
+import App from '../../layouts/App.astro';
+import { books, finishedOn, queryLink, type Book } from '../../lib/library';
+
+export function getStaticPaths() {
+  return books.filter((book) => book.slug).map((book) => ({ params: { book: book.slug }, props: { book } }));
+}
+
+interface Props {
+  book: Book;
+}
+
+const { book } = Astro.props;
+const byline = `${book.title} by ${book.author}`;
+const year = Number(book.yearPublished);
+const description = book.review || `${byline}, in Charlie Harrington's library.`;
+---
+
+<App title={book.title} headTitle={byline} description={description} image={book.coverUrl} slug={`library/${book.slug}`}>
+  <article class="book">
+    <img class="book-cover" src={book.coverUrl} alt={`Cover of ${book.title}`} width="200" height="303" />
+    <div class="book-about">
+      <h1 class="book-title">{book.title}</h1>
+      <p class="book-author">{book.author}</p>
+      {(book.isFavorite || book.isReread) && (
+        <p class="book-marks">
+          {book.isFavorite && <span>Favorite</span>}
+          {book.isReread && <span>Reread</span>}
+        </p>
+      )}
+      {book.review && <blockquote class="book-review">{book.review}</blockquote>}
+      <dl class="book-facts">
+        <dt>Finished</dt><dd><a href={queryLink('year_read', book.yearRead)}>{finishedOn(book.dateRead)}</a></dd>
+        {book.genre && <><dt>Genre</dt><dd><a href={queryLink('genre', book.genre)}>{book.genre}</a></dd></>}
+        {book.topic && <><dt>Topic</dt><dd><a href={queryLink('topic', book.topic)}>{book.topic}</a></dd></>}
+        {year !== 0 && <><dt>Published</dt><dd>{year < 0 ? `${1 - year} BC` : year}</dd></>}
+        {book.pages > 0 && <><dt>Pages</dt><dd>{book.pages.toLocaleString('en-US')}</dd></>}
+      </dl>
+      <div class="book-links">
+        {book.amazonLink && <a class="btn" href={book.amazonLink} target="_blank">Buy on Amazon</a>}
+        {book.goodreadsId && <a class="btn" href={`https://www.goodreads.com/book/show/${book.goodreadsId}`} target="_blank">Goodreads</a>}
+        <button type="button" class="btn" data-copy-link={`/library/${book.slug}`}>Copy link</button>
+      </div>
+    </div>
+  </article>
+  {book.description && (
+    <details class="book-description">
+      <summary>Publisher's description</summary>
+      {book.description.split(/\n+/).map((paragraph) => <p>{paragraph}</p>)}
+    </details>
+  )}
+  <p class="book-note">
+    <a href="/library">Back to the Library</a>.
+    {book.amazonLink && 'The Amazon link is an affiliate link, so I receive a small kickback if you buy through it.'}
+  </p>
+</App>

@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 import { chromium } from 'playwright';
-import { assertBuilt, libraryDates, loadPosts, pageSlugs, serveBuild } from './helpers/site.mjs';
+import { assertBuilt, libraryBooks, loadPosts, pageSlugs, serveBuild } from './helpers/site.mjs';
 
 const DESKTOP = { width: 1400, height: 900 };
 const PHONE = { width: 390, height: 844 };
@@ -55,6 +55,7 @@ describe('pages load without script errors', () => {
     '/',
     '/about',
     '/library',
+    `/library/${libraryBooks()[0].slug}`,
     '/extras',
     '/podcasts',
     '/podcasts/fahrenheit-52',
@@ -255,13 +256,13 @@ describe('Library', () => {
   test('the shelf shows every book before the SQL engine loads', async () => {
     const { page, errors } = await open();
     await page.goto(server.url + '/library');
-    const dates = libraryDates();
+    const books = libraryBooks();
     const cards = page.locator('#booklist .card');
-    assert.equal(await cards.count(), dates.length);
+    assert.equal(await cards.count(), books.length);
     assert.ok(await cards.first().isVisible());
     assert.match(await page.locator('#library-input').innerText(), /^select .* from library order by date_read desc, title;$/);
     const shown = await page.locator('#booklist .card img').evaluateAll((imgs) => imgs.map((img) => img.getAttribute('src')));
-    const shownDates = shown.map((src) => dates.find((d) => d.cover === src).date);
+    const shownDates = shown.map((src) => books.find((b) => b.cover === src).date);
     assert.deepEqual(shownDates, [...shownDates].sort().reverse(), 'the shelf is not newest first');
     assert.deepEqual(errors, []);
     await page.close();
@@ -302,6 +303,20 @@ describe('Library', () => {
     await picks.getByRole('button', { name: 'All books' }).click();
     assert.equal(await input.innerText(), start);
     assert.equal(sqlParam(), null);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  test("a cover opens the book's page in its own window", async () => {
+    const { page, errors } = await open();
+    await page.goto(server.url + '/library');
+    const cover = page.locator('#booklist .card-cover').first();
+    const url = await cover.getAttribute('href');
+    await cover.click();
+    const win = pageWindow(page, url);
+    await win.locator('.book-title').waitFor();
+    assert.equal(path(page), url);
+    assert.equal(await pageWindow(page, '/library').count(), 1, 'the Library window should stay open');
     assert.deepEqual(errors, []);
     await page.close();
   });

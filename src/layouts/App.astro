@@ -12,9 +12,13 @@ export interface Props {
   description?: string;
   date?: string;
   slug?: string;
+  /** The browser tab's title, when it says more than the window's */
+  headTitle?: string;
+  /** Site path of a picture for link previews */
+  image?: string;
 }
 
-const { title, description = '', date, slug } = Astro.props;
+const { title, description = '', date, slug, headTitle = title, image } = Astro.props;
 
 const isHome = slug === undefined;
 const WIDE_PAGES = ['about', 'library'];
@@ -26,7 +30,8 @@ const UNTITLED_PAGES = [
 ];
 
 const wide = slug !== undefined && WIDE_PAGES.includes(slug);
-const showPostHeader = !isHome && slug !== undefined && !UNTITLED_PAGES.includes(slug);
+const showPostHeader = !isHome && slug !== undefined && !UNTITLED_PAGES.includes(slug) && !slug.startsWith('library/');
+const pageUrl = new URL(`/${slug ?? ''}`, Astro.site).href;
 const barTitle = isHome ? 'Posts' : title;
 ---
 
@@ -36,7 +41,16 @@ const barTitle = isHome ? 'Posts' : title;
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content={description}/>
-    <title>{title}</title>
+    <title>{headTitle}</title>
+    {image && (
+      <>
+        <meta property="og:title" content={headTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content={new URL(image, Astro.site).href} />
+        <meta name="twitter:card" content="summary" />
+      </>
+    )}
     <link rel="icon" href="/favicon.ico" />
     <link href="/app.css" rel="stylesheet">
     <script is:inline>

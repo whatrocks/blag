@@ -35,13 +35,16 @@ export function loadPosts() {
     });
 }
 
-// Each book in static/library.csv as { cover, date }. A row starts with its
-// ISBN and cover, then title and author, which may be quoted, then the date.
-export function libraryDates() {
+// Each book in static/library.csv as { cover, slug, date, review }. A row starts
+// with its ISBN and cover, then title and author, which may be quoted, then the
+// date, the year published and the review. review says whether there is one.
+export function libraryBooks() {
   const csv = fs.readFileSync(path.join(ROOT, 'static/library.csv'), 'utf8');
   const field = '(?:"(?:[^"]|"")*"|[^",\\n]*)';
-  const row = new RegExp(`^[^,\\n]*,(/img/covers/[^,\\n]+),${field},${field},(\\d{4}-\\d{2}-\\d{2}),`, 'gm');
-  return [...csv.matchAll(row)].map(([, cover, date]) => ({ cover, date }));
+  const row = new RegExp(`^[^,\\n]*,(/img/covers/[^,\\n]+),${field},${field},(\\d{4}-\\d{2}-\\d{2}),[^,]*,(${field}),`, 'gm');
+  return [...csv.matchAll(row)].map(([, cover, date, review]) => ({
+    cover, date, slug: path.basename(cover, path.extname(cover)), review: review !== '',
+  }));
 }
 
 // PAGE_SLUGS, read from src/lib/posts.ts so the tests follow it.
