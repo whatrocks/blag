@@ -56,4 +56,3 @@ jobs:
       - name: Preview pictures
         if: always()
         run: node preview/shots.mjs
-

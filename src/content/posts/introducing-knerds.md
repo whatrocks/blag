@@ -8,7 +8,7 @@ image: "gang-close.png"
 
 Knerds is a simple and fun iOS game that helps you learn the names of your co-workers through brute force, cuddly mascots, and spaced repetition.
 
-![Banner](/img/banner.png)
+![Banner](/img/banner.webp)
 
 ### Diving into Objective-C
 
@@ -47,7 +47,7 @@ Designing solid UX is more challenging than I thought. My initial concept for a 
 
 Here’s a look at one of the early sets:
 
-![Wireframes](/img/wires1.png)
+![Wireframes](/img/wires1.webp)
 
 That Friday was not exactly a day off from work for me, and I told Dan as much — that we should continue to develop the wires and concept up to the end of the day, and that I would devote my weekend to implementing our app, but with no guarantee of my success — just the old hack day try.
 
@@ -65,7 +65,7 @@ We chatted through some minor tweaks, like the placement of bows, the eye colors
 
 By the end of Friday, our wires looked like a real app:
 
-![Wireframes](/img/wires2.png)
+![Wireframes](/img/wires2.webp)
 
 Now it was time for me to code up or shut up.
 

@@ -17,7 +17,7 @@ const year = Number(book.yearPublished);
 const description = book.review || `${byline}, in Charlie Harrington's library.`;
 ---
 
-<App title={book.title} headTitle={byline} description={description} image={book.coverUrl} slug={`library/${book.slug}`}>
+<App title={book.title} headTitle={byline} description={description} image={{ src: book.coverUrl }} slug={`library/${book.slug}`}>
   <article class="book">
     <img class="book-cover" src={book.coverUrl} alt={`Cover of ${book.title}`} width="200" height="303" />
     <div class="book-about">

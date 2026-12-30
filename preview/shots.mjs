@@ -5,7 +5,7 @@ import { serveBuild } from '../tests/helpers/site.mjs';
 const plan = JSON.parse(fs.readFileSync(new URL('./plan.json', import.meta.url)));
 fs.mkdirSync('shots', { recursive: true });
 const server = await serveBuild();
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: 'chrome' });
 const SIZES = { desktop: { width: 1400, height: 900 }, phone: { width: 390, height: 844 } };
 const log = [];
 for (const s of plan) for (const size of s.sizes ?? ['desktop', 'phone']) for (const look of s.looks ?? ['light']) {
@@ -22,7 +22,7 @@ for (const s of plan) for (const size of s.sizes ?? ['desktop', 'phone']) for (c
     const r = s.run ? await (new Function('page', 't', `return (async () => { ${s.run} })()`))(page, t) : '';
     await page.waitForTimeout(s.wait ?? 600);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    await page.screenshot({ path: `shots/${name}.jpg`, type: 'jpeg', quality: 70, fullPage: !!s.full });
+    await page.screenshot({ path: `shots/${name}.jpg`, type: 'jpeg', quality: 60, fullPage: !!s.full });
     log.push({ name, loaded, r, overflow, url: page.url().replace(server.url, ''), errs });
   } catch (e) {
     log.push({ name, error: String(e).slice(0, 600), errs });

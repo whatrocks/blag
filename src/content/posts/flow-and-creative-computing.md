@@ -8,7 +8,7 @@ image: "zone.png"
 
 I recently watched Pixar's SOUL and I loved its depiction of being *in the zone*:
 
-![In the Zone](/img/zone.png)
+![In the Zone](/img/zone.webp)
 
 This is a beautiful, astrally-projected depiction of Mihaly Csikszentmihalyi's *flow* concept. For the unfamiliar, here's how Csikszentmihalyi describes flow, or *the optimal experience*:
 

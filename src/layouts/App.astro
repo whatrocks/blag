@@ -4,6 +4,7 @@
 import '@fontsource-variable/outfit';
 import '@fontsource-variable/figtree';
 import Radio from '../components/Radio.astro';
+import { SITE_PREVIEW, type Preview } from '../lib/preview';
 
 // Ported from the syte EJS template. The page-type rules used to be title
 // string matches; they key off the slug now, with the same results.
@@ -14,11 +15,11 @@ export interface Props {
   slug?: string;
   /** The browser tab's title, when it says more than the window's */
   headTitle?: string;
-  /** Site path of a picture for link previews */
-  image?: string;
+  /** The picture for link previews; the site's own when there is none */
+  image?: Pick<Preview, 'src'> & Partial<Preview>;
 }
 
-const { title, description = '', date, slug, headTitle = title, image } = Astro.props;
+const { title, description = '', date, slug, headTitle = title, image = SITE_PREVIEW } = Astro.props;
 
 const isHome = slug === undefined;
 const WIDE_PAGES = ['about', 'library'];
@@ -32,6 +33,9 @@ const UNTITLED_PAGES = [
 const wide = slug !== undefined && WIDE_PAGES.includes(slug);
 const showPostHeader = !isHome && slug !== undefined && !UNTITLED_PAGES.includes(slug) && !slug.startsWith('library/');
 const pageUrl = new URL(`/${slug ?? ''}`, Astro.site).href;
+// Wide pictures get the big card on Twitter; covers and tall ones the small one,
+// which crops them less.
+const wideImage = (image.width ?? 0) >= 600 && image.width! >= image.height! * 1.2;
 const barTitle = isHome ? 'Posts' : title;
 ---
 
@@ -42,17 +46,19 @@ const barTitle = isHome ? 'Posts' : title;
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content={description}/>
     <title>{headTitle}</title>
-    {image && (
-      <>
-        <meta property="og:title" content={headTitle} />
-        <meta property="og:description" content={description} />
-        <meta property="og:url" content={pageUrl} />
-        <meta property="og:image" content={new URL(image, Astro.site).href} />
-        <meta name="twitter:card" content="summary" />
-      </>
-    )}
+    <!-- Link previews -->
+    <meta property="og:site_name" content="Charlie Harrington" />
+    <meta property="og:type" content={showPostHeader ? 'article' : 'website'} />
+    <meta property="og:title" content={headTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={new URL(image.src, Astro.site).href} />
+    {image.width && <meta property="og:image:width" content={String(image.width)} />}
+    {image.height && <meta property="og:image:height" content={String(image.height)} />}
+    <meta name="twitter:card" content={wideImage ? 'summary_large_image' : 'summary'} />
     <link rel="icon" href="/favicon.ico" />
     <link href="/app.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="Charlie Harrington" href="/rss.xml" />
     <script is:inline>
       // Before first paint: the look chosen last time (else the system's), and
       // whether the Deskbar is folded (else folded on narrower screens).
@@ -167,11 +173,6 @@ const barTitle = isHome ? 'Posts' : title;
         </div>
         <footer>
           <div>
-            <iframe src="https://whatrocks.substack.com/embed" width="340" height="320" style="border:1px solid #EEE; background:white;" frameborder="0" scrolling="no"></iframe>
-           <p class="warning">
-              The almost-never newsletter. I won't spam you, and you can unsubscribe
-              anytime.
-            </p>
             <div class="copyright">
               <span>© 2026</span>
               <span> | </span>

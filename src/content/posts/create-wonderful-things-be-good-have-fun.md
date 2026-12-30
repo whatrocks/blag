@@ -14,7 +14,7 @@ This is the credo of Klutz Press, the most important book publisher of my childh
 
 If you've heard of Klutz, then you've likely seen their debut: [Juggling For the Complete Klutz](https://www.amazon.com/gp/product/0932592007/ref=as_li_qf_asin_il_tl?ie=UTF8&tag=whatrocks09-20&creative=9325&linkCode=as2&creativeASIN=0932592007&linkId=adaa512e8af09feab7c571ec8f2863cc). 
 
-![juggling](/img/juggling.png)
+![juggling](/img/juggling.webp)
 
 If not, I highly suggest seeking out a copy. Keep in mind, it's more than just a *book* -- *Juggling for the Complete Klutz* has these amazing attributes:
 

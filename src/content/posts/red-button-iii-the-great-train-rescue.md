@@ -20,7 +20,7 @@ Penny teams up with Giant of Belvedere to rescue Tiburon's long-lost train.
 
 Year one was reversing a clip ([Red Button](/red-button)) to create the time-travel effect, and year two was learning how to use a green screen ([Red Button II](/red-button-ii-the-giant-of-belvedere)). This year was two layers of greenscreens. I know, I know, a little boring, but it did allow me to create this amazing scene:
 
-![Penny in Giant's pocket](/img/rb3/pocket.png)
+![Penny in Giant's pocket](/img/rb3/pocket.webp)
 
 ## The festival
 

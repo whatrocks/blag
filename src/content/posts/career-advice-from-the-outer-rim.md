@@ -14,7 +14,7 @@ It's quite the ~~resume~~ LinkedIn profile.
 
 Han reminds me of that dog with the coffee in the burning building.
 
-![dog](/img/outer-rim/dog.png)
+![dog](/img/outer-rim/dog.webp)
 
 I used to think that this meme was ironic, because "haha, why would the dog think things are fine?" But the dog **is** fine! The dog knows what to do. They've been here before. And they just need a sip of their goddamned coffee first, okay?
 
@@ -30,7 +30,7 @@ Clearly, the Star Wars universe reached some threshold of AGI (slightly?) ahead 
 
 Still, even Han would admit that it's important for us to learn how to work with LLMs and other AI-fangled-things and eventually [our adorable droid companions](/robots-i-love), cause they're here and they're getting better all the time. Want proof? Even Han let this lil' cutie help fix the Falcon:
 
-![treadwell](/img/outer-rim/treadwell.png)
+![treadwell](/img/outer-rim/treadwell.webp)
 
 AI tools and adorable companion droids are coming. And they'll help us chart new corners of the universe. But things will go wrong (cause they always do) and it's going to be even more important for us to be scrappy and resourceful and self-reliant to survive.
 

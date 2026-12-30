@@ -975,6 +975,12 @@ img {
   max-width: 100%;
 }
 
+/* What used to be GIFs in posts */
+.window-contents video {
+  max-width: 100%;
+  height: auto;
+}
+
 .title {
   margin: 0;
   text-align: center;
@@ -1032,43 +1038,39 @@ img {
   width: 100%;
 }
 
-.subscribe {
+/* The newsletter signup on the About page */
+.newsletter {
+  width: 100%;
+}
+
+.newsletter p {
+  margin: 0 0 12px;
+}
+
+.newsletter form {
   display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: center;
-  padding: 3px;
-  margin-top: 15px;
-  padding-top: 20px;
-  text-align: center;
-  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.subscribeInput {
+.newsletter input {
+  flex: 0 1 320px;
+  min-width: 0;
   padding: 5px 10px;
-  width: 325px;
-  font-size: 16px;
-  border: 2px solid rgb(33, 93, 211);
-  border-radius: 4px;
-  margin-right: 20px;
-}
-.subscribeButton {
-  font-size: 16px;
-  background-color:rgb(33, 93, 211);
-  color: white;
-  cursor: pointer;
-  font-weight: 600;
-  justify-content: center;
-  padding: 5px 10px;
-  text-align: center;
-  white-space: nowrap;
-  border-radius: 4px;
+  font: inherit;
+  background: var(--surface);
+  border: 1px solid var(--chrome-shadow);
+  box-shadow: inset 1px 1px 0 var(--chrome-dark);
 }
 
-.warning {
-  font-size: 14.4px;
-  margin-top: 10px;
-  margin-left: 10px;
+.newsletter .btn {
+  width: auto;
+}
+
+.newsletter input:focus-visible,
+.newsletter .btn:focus-visible {
+  outline: 2px solid #3366cc;
+  outline-offset: 1px;
 }
 
 .copyright {

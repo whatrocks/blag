@@ -14,16 +14,19 @@ This is a personal blog built with Astro that uses a BeOS-inspired desktop inter
 - `/src/pages/index.astro` - Homepage post listing
 - `/src/pages/[slug].astro` - Route for every post and page
 - `/src/pages/rss.xml.js` - RSS feed
+- `/src/pages/sitemap.xml.ts` - Sitemap of every page, named in `/static/robots.txt`; it picks up new posts, books and standalone pages by itself
 - `/src/lib/llms.ts` - Builds `/llms.txt`, `/llms-recent.txt`, `/llms-full.txt` (endpoints in `/src/pages/`) and a raw `/<slug>.md` for every post (`/src/pages/[slug].md.ts`). Generated from the posts collection on every build; the bio, projects and profiles are read from `about.md`, so only the category headings in `llms.ts` are hand-edited
 - `/src/components/Library.astro` + `LibraryScript.astro` - SQL book search widget and its DuckDB script. The default shelf is built into the page, so covers show before DuckDB loads; the filters write their SQL into the query box
 - `/src/lib/library.ts` - Reads `/static/library.csv` at build time for the shelf, the book pages and Year in books. Its `DEFAULT_SQL` and `newestFirst()` have to agree, as does `composeSql()` in `LibraryScript.astro`
 - `/src/pages/library/[book].astro` + `years.astro` - A page per book, named after its cover file, and Year in books
 - `/static/library.csv` - The Library's book list (one row per finished book), with covers in `/static/img/covers/`. Kept by `/scripts/library.py` (lookup, add, enrich, import-goodreads), which pulls covers and details from Goodreads' public book pages with Open Library as fallback. The `add-book` skill (`/.claude/skills/add-book/`) is the routine for logging a book Charlie finished
+- `/src/components/Newsletter.astro` - Newsletter signup at the foot of the About page: a plain form, no script, that opens Substack's subscribe page in a new tab with the address filled in (`?email=`)
 - `/src/pages/extras.astro` - Extras folder window, an icon view of odds and ends
 - `/src/pages/podcasts.astro` + `/src/pages/podcasts/` - Podcasts folder (Fahrenheit 52, CS Primer Show, Escaping Web), each show a page with its player and a "Play on the Radio" button (`data-radio-tune`)
 - `/src/pages/music.astro` + `/src/pages/music/` - Music folder, holding Money Back Guarantee*
 - `/src/pages/wake-up-call.astro` + `/src/components/BuildABand.astro` - Build-a-Bandmate: the clay Money Back Guarantee* band jamming through Wake-Up Call (song chart in `/src/data/wake-up-call.ts`), moved here from mbgstar.com
 - `/src/lib/posts.ts` - Slug, filtering and sorting helpers shared by the routes and feed
+- `/src/lib/preview.ts` + `/src/pages/previews/[slug].jpg.ts` - Link preview pictures: a post's frontmatter `image` (a path inside `/static/img/`) becomes a 1200px JPEG at `/previews/<slug>.jpg` during the build. Everything without one uses `/static/img/link-preview.png`; book pages use their cover
 - `/static/app.css` - Custom styles
 - `/static/desktop.js` - Window manager (dragging, stacking, SPA navigation, persistence)
 - `/src/pages/404.astro` - Not-found page, served by the Worker for unmatched paths
@@ -91,6 +94,12 @@ This is a personal blog built with Astro that uses a BeOS-inspired desktop inter
 - Code blocks are highlighted at build time by Shiki with both `github-light` and `github-dark`; `app.css` switches to the dark colors under the Nighttime look
 - Dynamic window titles based on current page
 - Links with a query string (shared `/library?sql=` searches) load as full pages instead of opening a window, because windows are kept by path alone
+
+## Images
+- Posts show pictures at most 720px wide (1400px in a zoomed window), so files in `/static/img/` stay at 1600px wide or less: photos as JPEG (quality 85), big screenshots and art as WebP (quality 90)
+- Moving pictures: footage as a silent H.264 `.mp4` in a `<video autoplay loop muted playsinline>`, screenshots as animated WebP. GIFs come out many times larger
+- The larger PNG and GIF originals stay next to the smaller copies the posts use, because feed readers and other sites may point at them. A frontmatter `image` can name either
+- `.github/workflows/images.yml` recompresses JPEGs and PNGs added in a pull request but doesn't resize them, and it leaves WebP alone
 
 ## Testing
 - `make build && make test` (or `npm test`) runs the tests in `/tests/` against `build/`, with Node's built-in test runner. `npm run test:build` and `npm run test:browser` run each half

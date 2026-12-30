@@ -26,6 +26,7 @@ const STANDALONE = [
   '/music',
   '/music/money-back-guarantee',
   '/rss.xml',
+  '/sitemap.xml',
   '/llms.txt',
   '/llms-recent.txt',
   '/llms-full.txt',
@@ -115,6 +116,17 @@ describe('built pages', () => {
   });
 });
 
+describe('newsletter signup', () => {
+  test('is on the About page only, and no page loads anything from Substack', () => {
+    for (const file of htmlFiles()) {
+      const html = fs.readFileSync(file, 'utf8');
+      const rel = path.relative(BUILD, file);
+      assert.equal(html.includes('class="newsletter"'), rel === path.join('about', 'index.html'), rel);
+      assert.doesNotMatch(html, /\ssrc="[^"]*substack\.com/, rel);
+    }
+  });
+});
+
 describe('links', () => {
   // Site-relative (/x) and absolute links to the site itself (in posts that
   // link with the full domain) must point at something that is built.
@@ -171,6 +183,35 @@ describe('links', () => {
   });
 });
 
+describe('link previews', () => {
+  const meta = (html, name) =>
+    html.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)"`))?.[1];
+
+  test('every page has a title, a summary and a picture that is served', () => {
+    for (const file of htmlFiles()) {
+      const html = fs.readFileSync(file, 'utf8');
+      const rel = path.relative(BUILD, file);
+      for (const name of ['og:title', 'og:description', 'og:url', 'twitter:card']) {
+        assert.ok(meta(html, name), `${rel}: no ${name}`);
+      }
+      const image = new URL(meta(html, 'og:image'));
+      assert.equal(image.origin, 'https://www.charlieharrington.com', `${rel}: og:image`);
+      assert.match(image.pathname, /\.(jpe?g|png)$/i, `${rel}: previews need a JPEG or PNG`);
+      assert.ok(resolveAsset(image.pathname), `${rel}: nothing serves ${image.pathname}`);
+    }
+  });
+
+  test('a post that names an image previews with it, at a size sites accept', () => {
+    for (const post of posts.filter((p) => p.data.image)) {
+      const html = fs.readFileSync(resolveAsset(`/${post.slug}`), 'utf8');
+      const src = `/previews/${post.slug}.jpg`;
+      assert.equal(meta(html, 'og:image'), `https://www.charlieharrington.com${src}`);
+      const kb = fs.statSync(resolveAsset(src)).size / 1024;
+      assert.ok(kb < 600, `${src} is ${Math.round(kb)} KB`);
+    }
+  });
+});
+
 describe('RSS feed', () => {
   const xml = read('rss.xml');
   const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
@@ -206,6 +247,30 @@ describe('RSS feed', () => {
       assert.doesNotMatch(description, /(src|href)=&quot;\/(?!\/)/, `${link} has a relative URL in its description`);
     }
   });
+});
+
+describe('sitemap', () => {
+  // UNFINISHED in src/pages/sitemap.xml.ts, plus the not-found page
+  const unlisted = ['404.html', 'books', 'walkingman'];
+
+  test('lists every finished page once, and nothing that is not built', () => {
+    const listed = [...read('sitemap.xml').matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+    const built = htmlFiles()
+      .map((file) => path.relative(BUILD, file).replace(/(^|\/)index\.html$/, ''))
+      .filter((page) => !unlisted.includes(page))
+      .map((page) => `/${page}`);
+    assert.deepEqual(listed.sort(), built.sort());
+  });
+
+  test('robots.txt points to it', () => {
+    assert.match(read('robots.txt'), /^Sitemap: https:\/\/www\.charlieharrington\.com\/sitemap\.xml$/m);
+  });
+});
+
+test('every page tells feed readers where the feed is', () => {
+  for (const file of htmlFiles()) {
+    assert.match(fs.readFileSync(file, 'utf8'), /<link rel="alternate" type="application\/rss\+xml"[^>]* href="\/rss\.xml"/, path.relative(BUILD, file));
+  }
 });
 
 describe('llms.txt', () => {

@@ -3,12 +3,12 @@ date: "2015-10-26"
 title: "Pseudoclassical Star Wars"
 category: "computers"
 description: "Using pseudoclassical subclassing in JavaScript to build a Star Wars inspired browser game"
-image: ""
+image: "subclasswars.gif"
 ---
 
 Subclassing in JavaScript is quite useful. I used JavaScript subclasses to create this Star Wars inspired game.
 
-![game](/img/subclasswars.gif)
+<video src="/img/subclasswars.mp4" width="480" height="344" autoplay loop muted playsinline aria-label="game"><a href="/img/subclasswars.gif">game</a></video>
 
 You can [play it right now](https://whatrocks.github.io/aluminum-falcon/), or check out the [code on Github](https://github.com/whatrocks/aluminum-falcon). The rest of this insanely long post will demonstrate how to use JavaScript subclassing to build the foundations of a similar game or visualization.
 

@@ -12,11 +12,11 @@ image: "eo/eo.jpg"
 
 That's right, hobbitses, it's [Electric Objects](https://www.electricobjects.com/)!
 
-![Electric Objects app](/img/eo/app.gif)
+<video src="/img/eo/app.mp4" width="620" height="452" autoplay loop muted playsinline aria-label="Electric Objects app"><a href="/img/eo/app.gif">Electric Objects app</a></video>
 
 Electric Objects was a computer company building a *computer made for art*. That's one of the coolest sentences ever, except for the *was* part. Founder and CEO [Jake Levine](https://twitter.com/jrlevine) (a fellow Morgan Stanley escapee) wrote a great *[what-happened](https://medium.com/the-frontier/lessons-from-electric-objects-e161f0450f8f)* series of posts in 2018 that are worth a read for anyone interested in hardware startups. But, even better, just re-watch [their Kickstarter video](https://www.kickstarter.com/projects/electricobjects/electric-objects-a-computer-made-for-art) and experience the pure joy of the creative act of bringing a computer to life.
 
-![Electric Objects art](/img/eo/eo-art.gif)
+<video src="/img/eo/eo-art.mp4" width="620" height="454" autoplay loop muted playsinline aria-label="Electric Objects art"><a href="/img/eo/eo-art.gif">Electric Objects art</a></video>
 
 Electric Objects was gobbled up by Giphy, which in turn was slurped and gorbled into Facebook, and the Electric Objects iOS app is sadly no more. Which, for a computer that was explicly designed to not have a keyboard or mouse, poses a challenge for its owners. 
 

@@ -24,7 +24,7 @@ iSH is a tiny little Alpine Linux environment in an iOS / iPadOS app. No, you're
 
 On top of this, I also set up my git config and copied over some of [my dotfiles](https://github.com/whatrocks/dotfiles). Here's how things look on the ol` new iPad now:
 
-![iPad with iSH](/img/ipad-terminal/ipad.png)
+![iPad with iSH](/img/ipad-terminal/ipad.webp)
 
 I'm ready to do some C, on the go!
 
