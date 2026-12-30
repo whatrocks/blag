@@ -21,6 +21,7 @@ const years = countBy(books, 'yearRead').sort((a, b) => Number(b[0]) - Number(a[
   <div id="library-instructions">
     <h3 id="library-title">Enter a SQL query to search my book list:</h3>
     <span id="library-schema">&nbsp;&nbsp;Show schema</span>
+    <a id="library-years" href="/library/years">Year in books</a>
   </div>
   <div id="library-form">
     <p contenteditable id="library-input" class="librarySelect">{DEFAULT_SQL}</p>

@@ -110,3 +110,22 @@ export function finishedOn(date: string): string {
   if (`${month}-${day}` === '12-31' || `${month}-${day}` === '01-01') return year;
   return `${MONTHS[Number(month) - 1]} ${Number(day)}, ${year}`;
 }
+
+export interface Year {
+  year: string;
+  books: Book[];
+  pages: number;
+  favorites: number;
+}
+
+// Every year with a finished book, newest first
+export function byYear(list: Book[]): Year[] {
+  const years = new Map<string, Book[]>();
+  for (const book of newestFirst(list)) years.set(book.yearRead, [...(years.get(book.yearRead) ?? []), book]);
+  return [...years].map(([year, read]) => ({
+    year,
+    books: read,
+    pages: read.reduce((sum, book) => sum + book.pages, 0),
+    favorites: read.filter((book) => book.isFavorite).length,
+  }));
+}

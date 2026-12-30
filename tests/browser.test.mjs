@@ -55,6 +55,7 @@ describe('pages load without script errors', () => {
     '/',
     '/about',
     '/library',
+    '/library/years',
     `/library/${libraryBooks()[0].slug}`,
     '/extras',
     '/podcasts',
