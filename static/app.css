@@ -1412,12 +1412,14 @@ img {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-right: 28px;
 }
 
+/* The longest bar leaves 32px for its number, and none of them shrink, so
+   lengths stay in proportion */
 .years-bar::before {
   content: "";
-  width: var(--share);
+  flex: none;
+  width: calc(var(--share) * (100% - 32px));
   height: 16px;
   background: var(--bar);
   border-radius: 0 4px 4px 0;

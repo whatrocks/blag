@@ -22,7 +22,7 @@ const some = (value: number, one: string, many = `${one}s`) => `${n(value)} ${va
       {years.map((y) => (
         <tr>
           <th scope="row"><a href={`#year-${y.year}`}>{y.year}</a></th>
-          <td class="years-books"><span class="years-bar" style={`--share: ${(100 * y.books.length) / most}%`}>{y.books.length}</span></td>
+          <td class="years-books"><span class="years-bar" style={`--share: ${(y.books.length / most).toFixed(3)}`}>{y.books.length}</span></td>
           <td>{n(y.pages)}</td>
           <td>{y.favorites}</td>
         </tr>
@@ -31,7 +31,7 @@ const some = (value: number, one: string, many = `${one}s`) => `${n(value)} ${va
   </table>
   <p class="book-note">
     <span class="year-key" aria-hidden="true"></span>A yellow frame marks a favorite.
-    {uncounted > 0 && `${some(uncounted, 'book')} without a page count ${uncounted === 1 ? "isn't" : "aren't"} in the page totals.`}
+    {uncounted > 0 && ` ${some(uncounted, 'book')} without a page count ${uncounted === 1 ? "isn't" : "aren't"} in the page totals.`}
   </p>
   {years.map((y) => (
     <h2 class="year-title" id={`year-${y.year}`}>{y.year}</h2>
