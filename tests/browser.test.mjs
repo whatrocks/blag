@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 import { chromium } from 'playwright';
-import { assertBuilt, loadPosts, pageSlugs, serveBuild } from './helpers/site.mjs';
+import { assertBuilt, libraryDates, loadPosts, pageSlugs, serveBuild } from './helpers/site.mjs';
 
 const DESKTOP = { width: 1400, height: 900 };
 const PHONE = { width: 390, height: 844 };
@@ -244,6 +244,36 @@ describe('window manager (desktop)', () => {
     await page.goto(server.url + '/extras');
     await page.locator('.main-window a[href="/wake-up-call"]').first().click();
     await pageWindow(page, '/wake-up-call').waitFor();
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+});
+
+// The SQL engine comes from a CDN, which is blocked here, so these cover what
+// the page does without it.
+describe('Library', () => {
+  test('the shelf shows every book before the SQL engine loads', async () => {
+    const { page, errors } = await open();
+    await page.goto(server.url + '/library');
+    const dates = libraryDates();
+    const cards = page.locator('#booklist .card');
+    assert.equal(await cards.count(), dates.length);
+    assert.ok(await cards.first().isVisible());
+    assert.match(await page.locator('#library-input').innerText(), /^select .* from library order by date_read desc, title;$/);
+    const shown = await page.locator('#booklist .card img').evaluateAll((imgs) => imgs.map((img) => img.getAttribute('src')));
+    const shownDates = shown.map((src) => dates.find((d) => d.cover === src).date);
+    assert.deepEqual(shownDates, [...shownDates].sort().reverse(), 'the shelf is not newest first');
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  test('a shared ?sql= link shows its own query, not the shelf', async () => {
+    const { page, errors } = await open();
+    const sql = "select title from library where topic = 'Writing'";
+    await page.goto(server.url + '/library?sql=' + encodeURIComponent(sql));
+    assert.equal(await page.locator('#library-input').innerText(), sql);
+    await page.getByText("the SQL engine couldn't load").waitFor();
+    assert.equal(await page.locator('#booklist .card').count(), 0);
     assert.deepEqual(errors, []);
     await page.close();
   });

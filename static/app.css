@@ -1121,6 +1121,18 @@ img {
   margin-right: -50vw;
 }
 
+/* A query is on its way: put its placeholder where the books were */
+.library-pending #booklist > * {
+  display: none;
+}
+
+.library-pending #booklist::before {
+  content: "Loading books...";
+  margin: 5px 0;
+  font-size: 20px;
+  line-height: 30px;
+}
+
 .card {
   text-align: center;
   background-color: var(--surface);

@@ -35,6 +35,15 @@ export function loadPosts() {
     });
 }
 
+// Each book in static/library.csv as { cover, date }. A row starts with its
+// ISBN and cover, then title and author, which may be quoted, then the date.
+export function libraryDates() {
+  const csv = fs.readFileSync(path.join(ROOT, 'static/library.csv'), 'utf8');
+  const field = '(?:"(?:[^"]|"")*"|[^",\\n]*)';
+  const row = new RegExp(`^[^,\\n]*,(/img/covers/[^,\\n]+),${field},${field},(\\d{4}-\\d{2}-\\d{2}),`, 'gm');
+  return [...csv.matchAll(row)].map(([, cover, date]) => ({ cover, date }));
+}
+
 // PAGE_SLUGS, read from src/lib/posts.ts so the tests follow it.
 export function pageSlugs() {
   const src = fs.readFileSync(path.join(ROOT, 'src/lib/posts.ts'), 'utf8');
