@@ -59,8 +59,8 @@ function renderBookField(book, key) {
     if (!book.cover_url) return '';
     const img = `<img alt="${escapeHtml(book.title)}" src="${escapeHtml(book.cover_url)}" height="250" width="165" loading="lazy">`;
     // Every cover has a book page named after its file (src/pages/library/)
-    const slug = String(book.cover_url).match(/^\/img\/covers\/([\w-]+)\.\w+$/)?.[1];
-    return slug ? `<a class="card-cover" href="/library/${slug}">${img}</a>` : img;
+    const page = String(book.cover_url).replace(/^\/img\/covers\/([\w-]+)\.\w+$/, '/library/$1');
+    return page.startsWith('/library/') ? `<a class="card-cover" href="${page}">${img}</a>` : img;
   }
   if (key === 'description') {
     if (!book.description) return '';
