@@ -85,7 +85,7 @@ I'm going to stick the LED into the Arduino, with the anode leg going into pin 1
 
 Finally, we can send our program from our computer to the Arduino over a USB connection by clicking the `Upload` button in the IDE. Your Arduino should flash happily once its complete, and then it's off to the infinite races.
 
-![Binary Counting](/img/blink.gif)
+<video src="/img/blink.mp4" width="720" height="1280" autoplay loop muted playsinline aria-label="Binary Counting"><a href="/img/blink.gif">Binary Counting</a></video>
 
 Look at that blinker. Pretty great, huh? Note that this gif definitely speeds things up a bit.
 
@@ -116,7 +116,7 @@ Baud rate, huh? I know this `baud` term, too. Modems had baud rates, IIRC. Some 
 
 To view your "console", you can click the "Serial Monitor" button in the IDE. 
 
-![Hello](/img/hello.png)
+![Hello](/img/hello.webp)
 
 In addition to viewing received information, you can also send messages back to the Arduino in this monitor using the text input on the top panel and the `Send` button. For example, you might write a program that toggled an LED on or off based on a specific input key.
 
@@ -179,7 +179,7 @@ void output_result(const long result) {
 
 ```
 
-![Binary Counting](/img/binary.gif)
+<video src="/img/binary.mp4" width="720" height="1280" autoplay loop muted playsinline aria-label="Binary Counting"><a href="/img/binary.gif">Binary Counting</a></video>
 
 I'm not sure why the red LED isn't as bright as the other three LEDs. I tried swapping it out with another LED to no avail. But, hey, other than that, this thing works!
 

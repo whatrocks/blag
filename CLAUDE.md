@@ -95,6 +95,12 @@ This is a personal blog built with Astro that uses a BeOS-inspired desktop inter
 - Dynamic window titles based on current page
 - Links with a query string (shared `/library?sql=` searches) load as full pages instead of opening a window, because windows are kept by path alone
 
+## Images
+- Posts show pictures at most 720px wide (1400px in a zoomed window), so files in `/static/img/` stay at 1600px wide or less: photos as JPEG (quality 85), big screenshots and art as WebP (quality 90)
+- Moving pictures: footage as a silent H.264 `.mp4` in a `<video autoplay loop muted playsinline>`, screenshots as animated WebP. GIFs come out many times larger
+- The larger PNG and GIF originals stay next to the smaller copies the posts use, because feed readers and other sites may point at them. A frontmatter `image` can name either
+- `.github/workflows/images.yml` recompresses JPEGs and PNGs added in a pull request but doesn't resize them, and it leaves WebP alone
+
 ## Testing
 - `make build && make test` (or `npm test`) runs the tests in `/tests/` against `build/`, with Node's built-in test runner. `npm run test:build` and `npm run test:browser` run each half
 - `tests/build.test.mjs`: post frontmatter (title, real `YYYY-MM-DD` date, lowercase-hyphenated file name), every post built as HTML and `.md`, the homepage listing, internal links and assets resolving (including absolute links to the site's own domain), `_redirects` targets, the RSS feed (one item per post, no pages, guids unchanged in spelling, newest first) and the llms.txt files

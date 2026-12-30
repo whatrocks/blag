@@ -50,7 +50,7 @@ As a fun bonus, I read aloud each story and quickly published out as a podcast, 
 
 Fairly certain they also missed the last episode/story or two, so I think we can safely call this ~300 minutes of audio. That's (carry the one...), 5 hours of audio! Roadtrip, here we come.
 
-![logic tracks](/img/f52-by-the-numbers/logic.png)
+![logic tracks](/img/f52-by-the-numbers/logic.webp)
 
 If you're at all intrigued by the F52 podcast, I can also reveal that there are also a few surprise narrators in there, including Carly, my parents, my mother-in-law, my sister, and one more!
 
@@ -64,7 +64,7 @@ Oof. We weren't doing this for the page views, were we? No! But they would have 
 
 Annoyingly (or perhaps for the best), Cloudflare Web Analytics only retains data for 30 days. Here's a current screenshot:
 
-![web analytics](/img/f52-by-the-numbers/webanalytics.png)
+![web analytics](/img/f52-by-the-numbers/webanalytics.webp)
 
 570 visits in last 30 days (with a minor spike from my [Year in Short Stories](/year-of-short-stories) post). Not super great.
 
@@ -78,13 +78,13 @@ No idea. I don't have this instrumented, and I'd love any guidance or tips for t
 
 Hi, Mom!
 
-![spotify analytics](/img/f52-by-the-numbers/spotify.png)
+![spotify analytics](/img/f52-by-the-numbers/spotify.webp)
 
 ### Apple Podcasts Subscribers
 
 Also, hi Mom!
 
-![itunes analytics](/img/f52-by-the-numbers/itunes.png)
+![itunes analytics](/img/f52-by-the-numbers/itunes.webp)
 
 Clearly all my listeners must use [Overcast](https://overcast.fm), like me!
 

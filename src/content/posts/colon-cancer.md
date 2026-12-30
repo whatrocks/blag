@@ -22,13 +22,13 @@ I've always been a standing wiper. Not sure entirely why. I must have once, acci
 
 This charming anecdote does factor into our story, because it means I've always had a pretty good sense for my poo. Consistency, quality, and color, both in the bowl and on the TP. Did you know, there's even a seven-stage scientific classification system for your poo, called the [Bristol stool scale](https://en.wikipedia.org/wiki/Bristol_stool_scale)?!
 
-![Bristol stool scale](/img/bristol.png)
+![Bristol stool scale](/img/bristol.webp)
 
 I first noticed blood two or three years ago. On a monthly or so cadence, I'd wipe and notice a reddish tinge. Not bright red, more like muddy-red. Poopy-red. Initially, I thought little of it. Just a minor curiousity. It certainly didn't happen every time. Still, I decided to check off the `Blood in stool` box on the forms at my annual physical with my primary care doctor that year.
 
 A brief aside on the phrase "your primary care doctor." Like in *Forgetting Sarah Marshall*, the last doctor I really thought of as "my doctor" was my pediatrician. Since "becoming an adult", I've lived in three cities in two countries, which means that I've generally had no idea who my primary care doctor is or was, only that I'd need to find one to give me a referral to get this wart on my foot removed.
 
-![Firetruck](/img/firetruck.png)
+![Firetruck](/img/firetruck.webp)
 
 Anyway, this season's Dr. Who told me not to worry about the blood. "It's probably hemorrhoids."
 
@@ -88,7 +88,7 @@ And so began one of the worst weeks of our lives.
 
 Let's talk about the odds for a moment.
 
-![odds](/img/odds.png)
+![odds](/img/odds.webp)
 
 We've already discussed my vigorous, proto-Batman level of health. And how I'm a fresh-faced, occasionally-bearded, 34 year old with the heart of a child and the strength of a chimpanzee (no, that's a [humanzee](https://en.wikipedia.org/wiki/Humanzee)).
 
@@ -230,7 +230,7 @@ My wife and my family are depending on me to stay healthy, and I'm going to do e
 
 It's now about a week and half out from my surgery. I'm doing better on the Bristol scale, but not quite back to normal yet.
 
-![walking](/img/recovery.png)
+![walking](/img/recovery.webp)
 
 Monday was my surgery. Tuesday didn't capture my walks, because I didn't have my phone on me. But I'm moving around again, and eager to get back to regularly-scheduled life.
 

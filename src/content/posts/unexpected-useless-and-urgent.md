@@ -88,7 +88,7 @@ At the same time, each inbox medium connotes a inherent sense of urgency. **The 
 
 Let's be more specific with some typical inboxes in our lives:
 
-![inbox overlay](/img/inboxoverlay.png)
+![inbox overlay](/img/inboxoverlay.webp)
 
 Phone calls are just about as "urgent" as it gets. Prior to iOS 14, phone calls used to interrupt whatever you were doing, taking up your iPhone's entire screen real estate. Doesn't get more urgent-y than that! Luckily, calls are relatively sparse compared to text messages, which you still need to respond to, but you can "put them on ice" for days at a time with a high-degree of cultural acceptance.
 

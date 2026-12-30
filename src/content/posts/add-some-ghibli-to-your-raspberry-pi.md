@@ -90,7 +90,7 @@ Not super helful. It does confirm that job ran, which is good, though. That rule
 sudo apt-get install postfix
 ```
 
-![postfix](/img/postfix.png)
+![postfix](/img/postfix.webp)
 
 You should choose a "Local" installation. Once we have a mail server, we can now inspect the cron job "mail" logs:
 

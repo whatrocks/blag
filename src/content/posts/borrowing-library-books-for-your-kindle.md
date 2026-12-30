@@ -25,11 +25,11 @@ Imagine waking up to this email:
 
 It's like Christmas morning! Once you click that link, you'll be taken to your Overdrive account:
 
-![overdrive](/img/overdrive.png)
+![overdrive](/img/overdrive.webp)
 
 Even before you've had your (first) coffee of the day, you can probably manage to click that `Read Now with Kindle` button:
 
-![amazon](/img/amazon.png)
+![amazon](/img/amazon.webp)
 
 Click `Get Library Book`, and you're done! Your morning commute just got a little bit nerdier.
 

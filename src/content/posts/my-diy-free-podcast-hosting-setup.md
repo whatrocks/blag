@@ -39,7 +39,7 @@ That's probably enough to get you started. But, if you're up for it, I'll walkth
 
 ## Host your episode audio on archive.org
 
-![Jurassic Park scene](/img/jp2.png)
+![Jurassic Park scene](/img/jp2.webp)
 
 > Ah, now eventually you do plan to have audio on your, on your podcast, right? Hello?
 
