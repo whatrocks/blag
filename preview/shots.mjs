@@ -1,39 +1,32 @@
-// Preview only: pictures of the built Library, for looking at before a merge
+// Throwaway: reads the live public site and prints what it serves
 import { chromium } from 'playwright';
 import fs from 'node:fs';
-import { serveBuild } from '../tests/helpers/site.mjs';
-const plan = JSON.parse(fs.readFileSync(new URL('./plan.json', import.meta.url)));
-fs.mkdirSync('shots', { recursive: true });
-const server = await serveBuild();
-const browser = await chromium.launch({ channel: 'chrome' });
-const SIZES = { desktop: { width: 1400, height: 900 }, phone: { width: 390, height: 844 } };
-const log = [];
-for (const s of plan) for (const size of s.sizes ?? ['desktop', 'phone']) for (const look of s.looks ?? ['light']) {
-  const ctx = await browser.newContext({ viewport: SIZES[size], colorScheme: look, reducedMotion: 'reduce', isMobile: size === 'phone', hasTouch: size === 'phone', deviceScaleFactor: 1 });
-  await ctx.addInitScript(() => { Math.random = () => 0; });
-  await ctx.route('**/*', (r) => new URL(r.request().url()).hostname === '127.0.0.1' ? r.continue() : r.abort());
-  const page = await ctx.newPage();
-  const errs = [];
-  page.on('pageerror', (e) => errs.push(e.message));
-  const name = `${s.name}-${size}-${look}`;
-  try {
-    const t = Date.now();
-    await page.goto(server.url + s.url, { waitUntil: 'load' });
-    const loaded = Date.now() - t;
-    const r = s.run ? await (new Function('page', 't', `return (async () => { ${s.run} })()`))(page, t) : '';
-    await page.waitForTimeout(s.wait ?? 600);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    await page.screenshot({ path: `shots/${name}.jpg`, type: 'jpeg', quality: 60, fullPage: !!s.full });
-    log.push({ name, loaded, r, overflow, url: page.url().replace(server.url, ''), errs });
-  } catch (e) {
-    log.push({ name, error: String(e).slice(0, 600), errs });
-    await page.screenshot({ path: `shots/${name}-FAILED.jpg`, type: 'jpeg', quality: 60 }).catch(() => {});
-  }
-  await ctx.close();
+const S = 'https://www.charlieharrington.com', out = (...a) => console.log('@@LOG', JSON.stringify(a));
+const get = (u) => fetch(u, { signal: AbortSignal.timeout(20000) });
+const meta = (h, n) => h.match(new RegExp(`<meta (?:property|name)="${n}" content="([^"]*)"`))?.[1];
+const map = await (await get(S + '/sitemap.xml')).text();
+const urls = [...map.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
+out('sitemap', urls.length, 'robots', (await (await get(S + '/robots.txt')).text()).match(/Sitemap.*/)?.[0]);
+const bad = [], substack = [], forms = [], nofeed = [], imgs = new Set(), assets = new Set();
+let i = 0;
+await Promise.all(Array.from({ length: 12 }, async () => { while (i < urls.length) { const u = urls[i++]; try {
+  const r = await get(u), h = await r.text(), img = meta(h, 'og:image');
+  if (r.status !== 200 || !img || !meta(h, 'og:title') || !meta(h, 'og:description')) bad.push([u, r.status, img]);
+  imgs.add(img);
+  if (/src="[^"]*substack\.com/.test(h)) substack.push(u);
+  if (h.includes('class="newsletter"')) forms.push(u);
+  if (!h.includes('application/rss+xml')) nofeed.push(u);
+  for (const m of h.matchAll(/src="(\/img\/[^"]+)"/g)) assets.add(S + m[1]);
+} catch (e) { bad.push([u, String(e)]); } } }));
+out('pages without a full preview', bad.length, bad.slice(0, 5), 'substack frames', substack, 'signup on', forms, 'no feed link', nofeed.length);
+const all = [...new Set([...imgs, ...assets, ...['binary.gif', 'blink.gif', 'wayback/whitehouse.gif', 'WormieLive.gif', 'slac/map.png', 'ocean.png', 'uno.jpg'].map((f) => `${S}/img/${f}`)])];
+const broken = []; let k = 0;
+await Promise.all(Array.from({ length: 12 }, async () => { while (k < all.length) { const u = all[k++]; try { const r = await fetch(u, { method: 'HEAD', signal: AbortSignal.timeout(20000) }); if (r.status !== 200 || !/^(image|video)\//.test(r.headers.get('content-type') ?? '')) broken.push([u, r.status, r.headers.get('content-type')]); } catch (e) { broken.push([u, String(e)]); } } }));
+out('preview pictures', imgs.size, 'pictures and videos checked', all.length, 'broken', broken.length, broken.slice(0, 8));
+for (const p of ['/', '/notes-on-slac', '/pseudoclassical-star-wars']) { const h = await (await get(S + p)).text(); out(p, meta(h, 'og:title'), meta(h, 'og:image'), meta(h, 'twitter:card')); }
+const b = await chromium.launch({ channel: 'chrome' }); const pg = await (await b.newContext({ viewport: { width: 1400, height: 900 } })).newPage();
+for (const [p, n] of [['/afternoon-with-arduino', 'live-arduino'], ['/teaching-my-robot-with-tensorflow', 'live-robot'], ['/space-time-travel-with-wormie', 'live-wormie']]) {
+  await pg.goto(S + p, { waitUntil: 'domcontentloaded' }); const v = pg.locator('.main-window video').last(); await v.scrollIntoViewIfNeeded(); await pg.waitForTimeout(4000);
+  out(p, await v.evaluate((v) => [v.currentSrc, v.paused, v.currentTime, v.error?.message ?? null]));
 }
-for (const f of fs.readdirSync('shots')) {
-  const b = fs.readFileSync('shots/' + f).toString('base64');
-  for (let i = 0; i < b.length; i += 4000) console.log(`@@IMG ${f} ${b.slice(i, i + 4000)}`);
-}
-for (const l of log) console.log('@@LOG ' + JSON.stringify(l));
-await browser.close(); await server.close();
+await b.close();
