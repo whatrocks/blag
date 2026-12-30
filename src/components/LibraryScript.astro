@@ -1,6 +1,7 @@
 <script is:inline type="module">
-// Charlie's library script — powered by DuckDB-WASM
-import * as duckdb from 'https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.29.0/+esm';
+// Charlie's library script — powered by DuckDB-WASM, which loads behind the
+// shelf already on the page. Queries wait for it; the shelf doesn't.
+const DUCKDB_URL = 'https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.29.0/+esm';
 
 // The book list lives in the repo as static/library.csv (kept by scripts/library.py)
 const CSV_URL = new URL('/library.csv', location.origin).href;
@@ -9,6 +10,7 @@ let db = null;
 let conn = null;
 
 async function initDuckDB() {
+  const duckdb = await import(DUCKDB_URL);
   const allBundles = await duckdb.getJsDelivrBundles();
   const bundle = await duckdb.selectBundle(allBundles);
   const workerUrl = URL.createObjectURL(
@@ -80,13 +82,26 @@ function renderBooks(books) {
   ).join('');
 }
 
-async function search(sql) {
+// Run a query and show its rows, with "Loading books..." up until they're
+// here. Only the newest request gets to draw.
+let latest = 0;
+async function show(sql, render) {
+  const request = ++latest;
+  library.classList.add('library-pending');
+  let draw;
   try {
-    renderBooks(await query(sql));
+    await engine;
+    const rows = await query(sql);
+    draw = () => render(rows);
   } catch (e) {
-    renderError(e.message);
+    draw = () => renderError(e.message);
   }
+  if (request !== latest) return;
+  library.classList.remove('library-pending');
+  draw();
 }
+
+const search = (sql) => show(sql, renderBooks);
 
 function getInputQuery() {
   return document.getElementById("library-input").innerText.trim();
@@ -111,14 +126,20 @@ const SAMPLE_QUERIES = [
   "select title, author, cover_url, amazon_link from library where topic = 'Ancient Rome'",
 ];
 
+const library = document.getElementById("the-library");
 const booklist = document.getElementById("booklist");
-booklist.innerHTML = '<p>Loading books...</p>';
 
-await initDuckDB();
+const engine = initDuckDB().catch((e) => {
+  console.error(e);
+  throw new Error("the SQL engine couldn't load. Try reloading the page.");
+});
+engine.catch(() => {}); // each query reports it; with none, the shelf still works
 
 const initialSql = new URLSearchParams(window.location.search).get('sql');
-if (initialSql) setInputQuery(initialSql);
-await search(getInputQuery());
+if (initialSql) {
+  setInputQuery(initialSql);
+  search(initialSql);
+}
 
 document.getElementById("library-button").addEventListener('click', async (e) => {
   e.preventDefault();
@@ -135,11 +156,5 @@ document.getElementById("library-lazy").addEventListener('click', async (e) => {
   await search(sql);
 });
 
-document.getElementById("library-schema").addEventListener('click', async () => {
-  try {
-    renderSchema(await query("DESCRIBE library"));
-  } catch (e) {
-    renderError(e.message);
-  }
-});
+document.getElementById("library-schema").addEventListener('click', () => show("DESCRIBE library", renderSchema));
 </script>

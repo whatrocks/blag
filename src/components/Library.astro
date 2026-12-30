@@ -1,23 +1,42 @@
-<!-- SQL book search, rendered above the Library page content -->
+---
+// SQL book search, rendered above the Library page content. The shelf is
+// built into the page, so covers show at once; LibraryScript.astro takes over
+// #booklist as soon as someone runs a query.
+import { DEFAULT_SQL, books, newestFirst } from '../lib/library';
+
+const EAGER_COVERS = 8;
+const shelf = newestFirst(books);
+---
+
 <div id="the-library">
+  <script is:inline>
+    // A shared ?sql= link has its own results coming, so the built-in shelf
+    // stays hidden. Runs before the shelf is parsed, so it never flashes.
+    if (new URLSearchParams(location.search).get('sql')) {
+      document.getElementById('the-library').classList.add('library-pending');
+    }
+  </script>
   <div id="library-instructions">
     <h3 id="library-title">Enter a SQL query to search my book list:</h3>
     <span id="library-schema">&nbsp;&nbsp;Show schema</span>
   </div>
   <div id="library-form">
-    <p
-      contenteditable
-      id="library-input"
-      class="librarySelect"
-    >
-    select author, title, cover_url, amazon_link from library order by date_read desc, title;
-    </p>
+    <p contenteditable id="library-input" class="librarySelect">{DEFAULT_SQL}</p>
     <div id="library-button-row">
       <div class="btn" id="library-button">Book Search</div>
       <div class="btn" id="library-lazy">I'm Feeling Lazy</div>
     </div>
   </div>
-  <div id="booklist"></div>
+  <div id="booklist">
+    {shelf.map((book, i) => (
+      <div class="card">
+        <p>author: {book.author}</p>
+        <p>title: {book.title}</p>
+        {book.coverUrl && <img alt={book.title} src={book.coverUrl} height="250" width="165" loading={i < EAGER_COVERS ? 'eager' : 'lazy'} />}
+        {book.amazonLink.startsWith('http') && <a href={book.amazonLink} target="_blank">Buy on Amazon</a>}
+      </div>
+    ))}
+  </div>
   <p>
     This list of books I love (because I basically love every book I read)
 uses affiliate links to Amazon. If you purchase an item through one of
