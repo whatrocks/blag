@@ -3,7 +3,7 @@ date: "2015-10-26"
 title: "Pseudoclassical Star Wars"
 category: "computers"
 description: "Using pseudoclassical subclassing in JavaScript to build a Star Wars inspired browser game"
-image: ""
+image: "subclasswars.gif"
 ---
 
 Subclassing in JavaScript is quite useful. I used JavaScript subclasses to create this Star Wars inspired game.
