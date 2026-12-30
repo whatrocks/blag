@@ -171,6 +171,35 @@ describe('links', () => {
   });
 });
 
+describe('link previews', () => {
+  const meta = (html, name) =>
+    html.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)"`))?.[1];
+
+  test('every page has a title, a summary and a picture that is served', () => {
+    for (const file of htmlFiles()) {
+      const html = fs.readFileSync(file, 'utf8');
+      const rel = path.relative(BUILD, file);
+      for (const name of ['og:title', 'og:description', 'og:url', 'twitter:card']) {
+        assert.ok(meta(html, name), `${rel}: no ${name}`);
+      }
+      const image = new URL(meta(html, 'og:image'));
+      assert.equal(image.origin, 'https://www.charlieharrington.com', `${rel}: og:image`);
+      assert.match(image.pathname, /\.(jpe?g|png)$/i, `${rel}: previews need a JPEG or PNG`);
+      assert.ok(resolveAsset(image.pathname), `${rel}: nothing serves ${image.pathname}`);
+    }
+  });
+
+  test('a post that names an image previews with it, at a size sites accept', () => {
+    for (const post of posts.filter((p) => p.data.image)) {
+      const html = fs.readFileSync(resolveAsset(`/${post.slug}`), 'utf8');
+      const src = `/previews/${post.slug}.jpg`;
+      assert.equal(meta(html, 'og:image'), `https://www.charlieharrington.com${src}`);
+      const kb = fs.statSync(resolveAsset(src)).size / 1024;
+      assert.ok(kb < 600, `${src} is ${Math.round(kb)} KB`);
+    }
+  });
+});
+
 describe('RSS feed', () => {
   const xml = read('rss.xml');
   const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {

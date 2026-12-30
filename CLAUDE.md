@@ -24,6 +24,7 @@ This is a personal blog built with Astro that uses a BeOS-inspired desktop inter
 - `/src/pages/music.astro` + `/src/pages/music/` - Music folder, holding Money Back Guarantee*
 - `/src/pages/wake-up-call.astro` + `/src/components/BuildABand.astro` - Build-a-Bandmate: the clay Money Back Guarantee* band jamming through Wake-Up Call (song chart in `/src/data/wake-up-call.ts`), moved here from mbgstar.com
 - `/src/lib/posts.ts` - Slug, filtering and sorting helpers shared by the routes and feed
+- `/src/lib/preview.ts` + `/src/pages/previews/[slug].jpg.ts` - Link preview pictures: a post's frontmatter `image` (a path inside `/static/img/`) becomes a 1200px JPEG at `/previews/<slug>.jpg` during the build. Everything without one uses `/static/img/link-preview.png`; book pages use their cover
 - `/static/app.css` - Custom styles
 - `/static/desktop.js` - Window manager (dragging, stacking, SPA navigation, persistence)
 - `/src/pages/404.astro` - Not-found page, served by the Worker for unmatched paths
