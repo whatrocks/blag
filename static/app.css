@@ -1167,6 +1167,41 @@ img {
   margin-bottom: 10px;
 }
 
+/* Filters that write the query */
+#library-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+#library-picks .btn {
+  width: auto;
+  flex: 1 1 auto;
+  text-align: center;
+}
+
+#library-picks select.btn {
+  min-width: 0;
+  text-align-last: center;
+}
+
+#library-picks .btn[aria-pressed="true"] {
+  background: var(--sel);
+  box-shadow: inset 1px 1px 0 var(--chrome-shadow);
+  font-weight: 600;
+}
+
+#library-picks .btn:focus-visible {
+  outline: 2px solid #3366cc;
+  outline-offset: 1px;
+}
+
+#library-picks option {
+  background: var(--surface);
+}
+
 /* Default button gets the BeOS dark ring */
 #library-button {
   box-shadow: 0 0 0 2px var(--chrome-dark), inset 1px 1px 0 var(--chrome-light), inset -1px -1px 0 var(--chrome-shadow);

@@ -656,6 +656,10 @@ document.addEventListener("DOMContentLoaded", function() {
       return;
     }
 
+    // A query string (a shared Library search) belongs to a full page load;
+    // windows are kept by path alone and would drop it.
+    if (url.search) return;
+
     // Only pages open as windows: files (the RSS feed, llms.txt, raw .md,
     // images) load normally instead of turning into empty windows.
     if (/\.[a-z0-9]+$/i.test(url.pathname) && !/\.html$/i.test(url.pathname)) return;
