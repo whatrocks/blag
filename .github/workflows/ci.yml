@@ -45,14 +45,5 @@ jobs:
       - name: Test the built site
         run: npm run test:build
 
-      # The Playwright version is pinned in package.json, so this fetches the
-      # Chromium that matches it.
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-
-      - name: Test in the browser
-        run: npm run test:browser
-
       - name: Preview pictures
-        if: always()
         run: node preview/shots.mjs

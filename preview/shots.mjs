@@ -11,6 +11,7 @@ const log = [];
 for (const s of plan) for (const size of s.sizes ?? ['desktop', 'phone']) for (const look of s.looks ?? ['light']) {
   const ctx = await browser.newContext({ viewport: SIZES[size], colorScheme: look, reducedMotion: 'reduce', isMobile: size === 'phone', hasTouch: size === 'phone', deviceScaleFactor: 1 });
   await ctx.addInitScript(() => { Math.random = () => 0; });
+  await ctx.route('**/*', (r) => new URL(r.request().url()).hostname === '127.0.0.1' ? r.continue() : r.abort());
   const page = await ctx.newPage();
   const errs = [];
   page.on('pageerror', (e) => errs.push(e.message));

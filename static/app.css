@@ -1059,8 +1059,7 @@ img {
   padding: 5px 10px;
   font: inherit;
   background: var(--surface);
-  border: 1px solid var(--chrome-shadow);
-  box-shadow: inset 1px 1px 0 var(--chrome-dark);
+  border: 1px solid var(--text-2);
 }
 
 .newsletter .btn {
