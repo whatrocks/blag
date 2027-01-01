@@ -37,7 +37,7 @@ As a kid, there was nothing better than getting a new Klutz book (ok, maybe a Su
 
 ### Klutz books are spiral-bound
 
-Books for learning stuff should be able to open up and stay flat. The old 1980s computer manuals for computers like the Commodore VIC-20, the Commodore 64, and [my new old Apple IIe](/my-new-old-apple-iie-computer) knew this much -- their manuals were spiral-bound and spell-binding.
+Books for learning stuff should be able to open up and stay flat. The old 1980s computer manuals for computers like the Commodore VIC-20, [the Commodore 64](/library/commodore-64-users-guide-commodore-computer), and [my new old Apple IIe](/my-new-old-apple-iie-computer) knew this much -- their manuals were spiral-bound and spell-binding.
 
 So, why don't we see more spiral-bound books? Without knowing that much about printing costs, I imagine they're more expensive. Also, they do look slightly worse on a bookshelf, especially if you're going for that 'grammable color pattern look (so, just don't do this).
 
@@ -77,7 +77,7 @@ The apocryphal story is that [John Cassidy](https://en.wikipedia.org/wiki/John_C
 
 *Juggling For the Complete Klutz* has sold over 2.5 million copies. But Googling for Klutz Press is somewhat challenging these days. In 2000, Klutz was acquired by a company called Nelvana for $74 million, and in 2002 Klutz became a subsidiary of Scholastic, Inc. This latter merger is a good match in my book, as the Scholastic Book Fair also ranks heavily in my childhood memories of learning to love reading. The only other company I'd feel comfortable with owning Klutz Press is Pizza Hut - thanks to their delicious [BOOK-IT!](https://www.bookitprogram.com/) reading program, which brought me dozens of delicious cheese Personal Pan Pizzas during the 1990s. My parents couldn't decide if they hated or loved Pizza Hut for this.
 
-Nowadays, Klutz.com redirects to the Scholastic website, and it's unclear what's out-of-print or available from the voluminous Klutz catalog. So if you do find a genuine Klutz book and kit, I'd snag them quickly!
+Nowadays, Klutz.com redirects to the Scholastic website, and it's unclear what's out-of-print or available from the voluminous Klutz catalog. So if you do find a [genuine Klutz book and kit](/library?sql=select+author%2C+title%2C+cover_url%2C+amazon_link+from+library+where+publisher+%3D+%27Klutz%27+order+by+date_read+desc%2C+title%3B), I'd snag them quickly!
 
 Luckily, I was able to find a good interview with Cassidy from 1995 on the [Wayback Machine](https://web.archive.org/web/20110616182712/http://findarticles.com/p/articles/mi_m1154/is_n5_v83/ai_16857996/). In 1995, Klutz was at the height of their power and influence in kid's minds. Here are some choice quotes from Cassidy:
 

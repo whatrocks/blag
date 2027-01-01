@@ -14,7 +14,7 @@ This is a beautiful, astrally-projected depiction of Mihaly Csikszentmihalyi's *
 
 > It is what the sailor holding a tight course feels when the wind whips through her hair, when the boat lunges through the waves like a colt -- sails, hull, wind, and sea humming a harmony that vibrates in the sailor's veins. It is what a painter feels when the colors on the canvas begin to set up a magnetic tension with each other, and a new *thing*, a living form, takes shape in front of the astonished creator.
 
-That sounds pretty good, right? Csikszentmihalyi contends that flow is how we humans can achieve happiness. And it's not something that's given; it's something we have to cultivate and grow and work towards. I cannot recommend his book enough.
+That sounds pretty good, right? Csikszentmihalyi contends that flow is how we humans can achieve happiness. And it's not something that's given; it's something we have to cultivate and grow and work towards. I cannot recommend [his book](/library/flow-mihaly-csikszentmihalyi) enough.
 
 Even better was SOUL's depiction of the non-flow state - the lost souls:
 

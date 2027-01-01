@@ -28,11 +28,13 @@ I hope this guide proves useful when you're looking to read about how to write i
 
 - **[The Elements of Style](https://www.amazon.com/gp/product/020530902X/ref=as_li_qf_asin_il_tl?ie=UTF8&tag=whatrocks09-20&creative=9325&linkCode=as2&creativeASIN=020530902X&linkId=d79e4ea383d10042e72b29d316802112) - Strunk and White**: Don't throw this out after high school English. It's tiny. Keep it in the bathroom. Don't tell anyone.
 
+More of the writing books I've read are in [my Library](/library?sql=select+author%2C+title%2C+cover_url%2C+amazon_link+from+library+where+topic+%3D+%27Writing%27+order+by+date_read+desc%2C+title%3B).
+
 ## Podcasts
 
 - **[Ask the Bards](https://www.askthebards.com/) - Delilah S. Dawson and Kevin Hearne**: A weekly Twitter Q+A with best buddies and writing partners. You'll want to be friends with them.
 
-- **[Launch](https://podcasts.apple.com/us/podcast/launch/id1319436103?mt=2) - John August**: What happens when a famous screenwriter and podcaster decides to write a middle grade children's novel called Arlo Finch? He records a charmed six-part podcast about the process of finding an agent, signing a deal, editing, visiting the book-binding factory, and then going on book-tour.
+- **[Launch](https://podcasts.apple.com/us/podcast/launch/id1319436103?mt=2) - John August**: What happens when a famous screenwriter and podcaster decides to write a middle grade children's novel called [Arlo Finch](/library/arlo-finch-in-the-valley-of-fire-john-august)? He records a charmed six-part podcast about the process of finding an agent, signing a deal, editing, visiting the book-binding factory, and then going on book-tour.
 
 - **[Scriptnotes](https://johnaugust.com/scriptnotes) - John August and Craig Mazin**: "A podcast about screenwriting and things that are interesting to screenwriters." This isn't exactly about writing books, but who cares. It's my favorite weekly podcast about an industry I don't work in. And also, "One Cool Thing."
 
