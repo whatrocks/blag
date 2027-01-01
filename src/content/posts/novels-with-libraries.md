@@ -65,4 +65,6 @@ I hereby present a list of the very best novels featuring giant libraries filled
 
 **Indicates that I haven't read this book (yet), but rest assured that it was recommended by a semi-close friend, cousin of mine, or [Hacker News commenter](https://news.ycombinator.com/item?id=19108230).*
 
+For everything else I've been reading, there's [my Library](/library).
+
 Let me know on Twitter ([@whatrocks](https://twitter.com/whatrocks)) if I'm missing anything and I'll update the list, almost like a palimpsest.

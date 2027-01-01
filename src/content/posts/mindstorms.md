@@ -8,7 +8,7 @@ image: "papert.jpg"
 
 [Mindstorms](https://www.amazon.com/gp/product/0465046746/ref=as_li_qf_asin_il_tl?ie=UTF8&tag=whatrocks09-20&creative=9325&linkCode=as2&creativeASIN=0465046746&linkId=2949aefc36d4bd9d9f632170d2ac23de) by Seymour Papert is a book written in 1980 about how children can learn with computers - and learn to fall in love with learning along the way.
 
-I read [Mindstorms](https://www.amazon.com/gp/product/0465046746/ref=as_li_qf_asin_il_tl?ie=UTF8&tag=whatrocks09-20&creative=9325&linkCode=as2&creativeASIN=0465046746&linkId=2949aefc36d4bd9d9f632170d2ac23de), and fell in love with the book. My own mind was besieged, stormed, and ultimately broken - only to be reforged anew like Andúril from the shards of Narsil (sorry, I'm re-reading Lord of the Rings right now). This post, after this short-I-promise expository intro, contains my book notes.
+I read [Mindstorms](https://www.amazon.com/gp/product/0465046746/ref=as_li_qf_asin_il_tl?ie=UTF8&tag=whatrocks09-20&creative=9325&linkCode=as2&creativeASIN=0465046746&linkId=2949aefc36d4bd9d9f632170d2ac23de), and fell in love with the book. My own mind was besieged, stormed, and ultimately broken - only to be reforged anew like Andúril from the shards of Narsil (sorry, I'm re-reading [Lord of the Rings](/library/the-fellowship-of-the-ring-j-r-r-tolkien) right now). This post, after this short-I-promise expository intro, contains my book notes.
 
 You may have heard of Papert's LOGO programming language before, which issues commands to an adorable round robot called a Turtle. Papert designed LOGO and the Turtle in the late 1960s to help children learn how to learn with computers. Here's a photo of Papert and his robotic operating buddy:
 

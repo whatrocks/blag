@@ -36,5 +36,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Live check
+      - name: Build
+        run: npm run build
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Look
         run: node preview/shots.mjs

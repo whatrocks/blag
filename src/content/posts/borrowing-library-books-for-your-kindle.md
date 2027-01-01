@@ -47,4 +47,4 @@ I still haven't entirely embraced the audiobook lifestyle, but it's something on
 
 I'm a paper book monster. And, yes, the smell is half the reason. But public libraries are vitally important -- and were vitally important to my childhood. I'm happy to be bringing them back into my adult life, even in this electronic way.
 
-I'm also still buying an insane amount of paper books, from local booksellers whenever possible. Not even Marie Kondo can stop me from that.
+I'm also still buying an insane amount of [paper books](/library), from local booksellers whenever possible. Not even Marie Kondo can stop me from that.

@@ -134,7 +134,7 @@ Automating stuff like this is part of the magic of computers. And that's why I t
 
 But, now I've got a ticking clock... 
 
-I hate spoilers, and I'm sad to say that I've only seen Howl's Moving Castle (after reading the book earlier this year). I loved it, much more so than book. Which means I need to watch all the Ghibli films *fast*, before I spoil my way through them with my desktop backgrounds.
+I hate spoilers, and I'm sad to say that I've only seen Howl's Moving Castle (after reading [the book](/library/howls-moving-castle-diana-wynne-jones) earlier this year). I loved it, much more so than book. Which means I need to watch all the Ghibli films *fast*, before I spoil my way through them with my desktop backgrounds.
 
 In our first episode of the [Escaping Web podcast](/escaping-web-season-one-retrospective), Oz and I chatted with Felix Tripier who brought up [Grave of the Fireflies](https://en.wikipedia.org/wiki/Grave_of_the_Fireflies). I didn't know about the film during our conversation, but I've just discovered that it's available on Hulu. I'll be watching it very soon. As for the rest of films, I've heard they're on HBO GOMAXPROPLUS in the US and Netflix everywhere else in the world.
 

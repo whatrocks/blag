@@ -1,32 +1,33 @@
-// Throwaway: reads the live public site and prints what it serves
+// Throwaway: looks at the changed posts and the Library links they carry
 import { chromium } from 'playwright';
-import fs from 'node:fs';
-const S = 'https://www.charlieharrington.com', out = (...a) => console.log('@@LOG', JSON.stringify(a));
-const get = (u) => fetch(u, { signal: AbortSignal.timeout(20000) });
-const meta = (h, n) => h.match(new RegExp(`<meta (?:property|name)="${n}" content="([^"]*)"`))?.[1];
-const map = await (await get(S + '/sitemap.xml')).text();
-const urls = [...map.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
-out('sitemap', urls.length, 'robots', (await (await get(S + '/robots.txt')).text()).match(/Sitemap.*/)?.[0]);
-const bad = [], substack = [], forms = [], nofeed = [], imgs = new Set(), assets = new Set();
-let i = 0;
-await Promise.all(Array.from({ length: 12 }, async () => { while (i < urls.length) { const u = urls[i++]; try {
-  const r = await get(u), h = await r.text(), img = meta(h, 'og:image');
-  if (r.status !== 200 || !img || !meta(h, 'og:title') || !meta(h, 'og:description')) bad.push([u, r.status, img]);
-  imgs.add(img);
-  if (/src="[^"]*substack\.com/.test(h)) substack.push(u);
-  if (h.includes('class="newsletter"')) forms.push(u);
-  if (!h.includes('application/rss+xml')) nofeed.push(u);
-  for (const m of h.matchAll(/src="(\/img\/[^"]+)"/g)) assets.add(S + m[1]);
-} catch (e) { bad.push([u, String(e)]); } } }));
-out('pages without a full preview', bad.length, bad.slice(0, 5), 'substack frames', substack, 'signup on', forms, 'no feed link', nofeed.length);
-const all = [...new Set([...imgs, ...assets, ...['binary.gif', 'blink.gif', 'wayback/whitehouse.gif', 'WormieLive.gif', 'slac/map.png', 'ocean.png', 'uno.jpg'].map((f) => `${S}/img/${f}`)])];
-const broken = []; let k = 0;
-await Promise.all(Array.from({ length: 12 }, async () => { while (k < all.length) { const u = all[k++]; try { const r = await fetch(u, { method: 'HEAD', signal: AbortSignal.timeout(20000) }); if (r.status !== 200 || !/^(image|video)\//.test(r.headers.get('content-type') ?? '')) broken.push([u, r.status, r.headers.get('content-type')]); } catch (e) { broken.push([u, String(e)]); } } }));
-out('preview pictures', imgs.size, 'pictures and videos checked', all.length, 'broken', broken.length, broken.slice(0, 8));
-for (const p of ['/', '/notes-on-slac', '/pseudoclassical-star-wars']) { const h = await (await get(S + p)).text(); out(p, meta(h, 'og:title'), meta(h, 'og:image'), meta(h, 'twitter:card')); }
-const b = await chromium.launch({ channel: 'chrome' }); const pg = await (await b.newContext({ viewport: { width: 1400, height: 900 } })).newPage();
-for (const [p, n] of [['/afternoon-with-arduino', 'live-arduino'], ['/teaching-my-robot-with-tensorflow', 'live-robot'], ['/space-time-travel-with-wormie', 'live-wormie']]) {
-  await pg.goto(S + p, { waitUntil: 'domcontentloaded' }); const v = pg.locator('.main-window video').last(); await v.scrollIntoViewIfNeeded(); await pg.waitForTimeout(4000);
-  out(p, await v.evaluate((v) => [v.currentSrc, v.paused, v.currentTime, v.error?.message ?? null]));
+import { serveBuild } from '../tests/helpers/site.mjs';
+const out = (...a) => console.log('@@LOG', JSON.stringify(a));
+const site = await serveBuild();
+const b = await chromium.launch();
+const P = ['add-some-ghibli-to-your-raspberry-pi','afternoon-with-arduino','borrowing-library-books-for-your-kindle','computers-by-the-decade','create-wonderful-things-be-good-have-fun','escaping-web-season-one-retrospective','flow-and-creative-computing','introducing-knerds','merlins-advice','mindstorms','novels-with-libraries','red-button-ii-the-giant-of-belvedere','sql-powered-reading-list','terminal-man-one-day-lord-shardik-will-return','writers-bane','writes-with'];
+const page = await (await b.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
+const queries = new Set();
+for (const p of P) {
+  await page.goto(`${site.url}/${p}`, { waitUntil: 'domcontentloaded' });
+  const links = await page.locator('.main-window a').evaluateAll((as) => as.map((a) => [a.textContent, a.getAttribute('href')]).filter(([, h]) => h && (h.startsWith('/library') || h.includes('amazon.'))));
+  for (const [t, h] of links) {
+    if (h.includes('amazon.')) { if (!h.includes('tag=whatrocks09-20') || h.includes('%22')) out('BAD AMAZON', p, t, h); continue; }
+    if (h.includes('sql=')) { queries.add(h); out(p, t, 'query'); continue; }
+    const r = await fetch(site.url + h); const body = await r.text();
+    out(p, t, h, r.status, body.match(/<title>([^<]*)/)?.[1], /Buy on Amazon/.test(body));
+  }
 }
-await b.close();
+for (const h of queries) {
+  await page.goto(site.url + h, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(12000);
+  out('QUERY', new URL(site.url + h).searchParams.get('sql').match(/where .*? order/)?.[0], await page.locator('#booklist').innerText().then((t) => t.replace(/\s+/g, ' ').slice(0, 300)), await page.locator('#booklist img').count());
+}
+for (const [p, sel, mobile] of [['merlins-advice', 'The Once and Future King', false], ['novels-with-libraries', 'my Library', false], ['writers-bane', 'my Library', true], ['escaping-web-season-one-retrospective', 'The Dream Machine', false]]) {
+  const pg = await (await b.newContext({ viewport: mobile ? { width: 390, height: 800 } : { width: 1100, height: 750 } })).newPage();
+  await pg.goto(`${site.url}/${p}`, { waitUntil: 'domcontentloaded' });
+  const a = pg.locator('.main-window a', { hasText: sel }).first();
+  await a.evaluate((el) => el.scrollIntoView({ block: 'center' })); await pg.waitForTimeout(1500);
+  const buf = await pg.screenshot({ type: 'jpeg', quality: 55 });
+  const s = buf.toString('base64'); for (let i = 0, n = 0; i < s.length; i += 4000, n++) console.log(`@@IMG ${p} ${n} ${s.slice(i, i + 4000)}`);
+}
+await b.close(); await site.close();

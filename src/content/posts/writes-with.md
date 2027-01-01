@@ -32,7 +32,7 @@ My inability to bear the blog switching costs at this moment isn't going to stop
 
 ![Writes With logo](/img/writeswith.png)
 
-The [Writes With](https://www.writeswith.com) syte is already live, with two interviews: [Brian Dear](https://writeswith.com/interviews/brian-dear/), author of **The Friendly Orange Glow: The Untold Story of the PLATO System and the Dawn of Cyberculture**, and [Pooja Reddy](https://writeswith.com/interviews/pooja-reddy/), author of **The Big Bold Blue**.
+The [Writes With](https://www.writeswith.com) syte is already live, with two interviews: [Brian Dear](https://writeswith.com/interviews/brian-dear/), author of **[The Friendly Orange Glow: The Untold Story of the PLATO System and the Dawn of Cyberculture](/library/the-friendly-orange-glow-brian-dear)**, and [Pooja Reddy](https://writeswith.com/interviews/pooja-reddy/), author of **The Big Bold Blue**.
 
 Making it was a joy with Syte and I'm happy with it, even if my "design" is still pretty bare bones. I also deployed it with [Cloudflare Pages](https://pages.cloudflare.com/), which mostly importantly comes with (at least for now) free bandwidth. This blog uses Netlify for hosting, which I do like, but occasionally suffer from bandwidth spikes near the end of the monthly billing cycles that trigger their bandwidth "add-ons" fees.
 
