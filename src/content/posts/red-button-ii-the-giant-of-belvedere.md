@@ -34,7 +34,7 @@ I also tried to create a storyboard this year:
 
 ![storyboard](/img/rb2/storyboard.webp)
 
-Would be fun to try some actual storyboarding software for 2026. Which reminds me to also look into comic book / graphic novel software, because Tavie's getting really into Dog Man at the moment.
+Would be fun to try some actual storyboarding software for 2026. Which reminds me to also look into comic book / graphic novel software, because Tavie's getting really into [Dog Man](/library/dog-man-dav-pilkey-28691896) at the moment.
  
 Some other highlights
 * Bear!!

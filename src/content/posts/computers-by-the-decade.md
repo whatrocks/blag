@@ -6,7 +6,7 @@ description: "Computing trends and predictions by the decade"
 image: "plato.jpg"
 ---
 
-I've been doing a lot of research into the [history of computers](/library?topic=Computer%20History)<sup>1</sup> for my [forthcoming Middle Grade novel about robots](/books) (as of March 2021, I'm linking to a largely blank page here, which I assure you will one day be filled with the multitude of books I'm going to write - end *Daily Affirmation* now).
+I've been doing a lot of research into the [history of computers](/library?sql=select+author%2C+title%2C+cover_url%2C+amazon_link+from+library+where+topic+%3D+%27Computer+History%27+order+by+date_read+desc%2C+title%3B)<sup>1</sup> for my [forthcoming Middle Grade novel about robots](/books) (as of March 2021, I'm linking to a largely blank page here, which I assure you will one day be filled with the multitude of books I'm going to write - end *Daily Affirmation* now).
 
 I'd like to share my current, wait for it, mental model for how I'm thinking about the evolution of computing over the decades. I'll also highlight some current companies that I find interesting because they seem to be fellow computer historians.
 
@@ -119,7 +119,7 @@ By trade, I'm a software engineer. By spirit, I'm a computer historian. By Georg
 
 #### Footnotes
 
-1. I'm kinda showing off something neat with this link -- linkable searching using query-params for my [Library book list](/library). I'm proud of this lil' quality of life feature for my site. If you're one of those people who like to strip query params from links, by all means do so, but if you want to share a [list of the books I've read about Ancient Rome](/library?topic=Ancient%20Rome) (why would you want to do this if you're not me?), keep 'em in the link.
+1. I'm kinda showing off something neat with this link -- linkable searching using query-params for my [Library book list](/library). I'm proud of this lil' quality of life feature for my site. If you're one of those people who like to strip query params from links, by all means do so, but if you want to share a [list of the books I've read about Ancient Rome](/library?sql=select+author%2C+title%2C+cover_url%2C+amazon_link+from+library+where+topic+%3D+%27Ancient+Rome%27+order+by+date_read+desc%2C+title%3B) (why would you want to do this if you're not me?), keep 'em in the link.
 
 2. Watch this show. If you love computers, watch this show. If you love great characters making terrible decisions, watch this show. And then watch it again using this [college-course level syllabus by Ashley Blewer](https://bits.ashleyblewer.com/halt-and-catch-fire-syllabus/).
 

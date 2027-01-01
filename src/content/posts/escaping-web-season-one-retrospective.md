@@ -141,7 +141,7 @@ And, with that, the retrospective is complete! Onto the shownotes and audio. The
 * [How to Solve It - George Polya](https://en.wikipedia.org/wiki/How_to_Solve_It)
 * [SICP](https://mitpress.mit.edu/sites/default/files/sicp/index.html)
 * [Nand2Tetris](https://www.nand2tetris.org/)
-* [Flow: The Pyschology of Optimal Experience by Mihaly Csikszentmihalyi](https://www.amazon.com/Flow-Psychology-Experience-Perennial-Classics/dp/0061339202)
+* [Flow: The Pyschology of Optimal Experience by Mihaly Csikszentmihalyi](https://www.amazon.com/Flow-Psychology-Experience-Perennial-Classics/dp/0061339202?tag=whatrocks09-20)
 
 ## Shownotes and audio for Escaping Web
 
@@ -180,7 +180,7 @@ Links and resources:
 * [Front St. Trattoria, Red Bank, New Jersey](http://frontsttrattoria.com/)
 * [Hackbright Academy](https://hackbrightacademy.com)
 * [Slack Reminders: Roo's first project at Slack](https://get.slack.help/hc/en-us/articles/208423427-Set-a-reminder)
-* [Flow: The Pyschology of Optimal Experience by Mihaly Csikszentmihalyi](https://www.amazon.com/Flow-Psychology-Experience-Perennial-Classics/dp/0061339202)
+* [Flow: The Pyschology of Optimal Experience by Mihaly Csikszentmihalyi](https://www.amazon.com/Flow-Psychology-Experience-Perennial-Classics/dp/0061339202?tag=whatrocks09-20)
 * [Roo Harrigan on Twitter](https://twitter.com/roo_harrigan)
 
 ### 3: Getting Time Serious with Richie Artoul of Uber
@@ -222,14 +222,14 @@ Links and resources:
 * [Demo of the 1989 .gif spec (as it was intended, in all its feature-laden glory)](http://ata4.github.io/gifiddle/#http://www.olsenhome.com/gif/BOB_89A.GIF)
 * [The hottest chap app for teens is... Google Docs - by Taylor Lorenz](https://www.theatlantic.com/technology/archive/2019/03/hottest-chat-app-teens-google-docs/584857/)
 * [The Story of the SuperFX Chip: The chip that made Star Fox on the Super Nintendo possible](https://www.youtube.com/watch?v=Opzomu6mgYk)
-* [The Soul of a New Machine](https://www.goodreads.com/book/show/7090.The_Soul_of_a_New_Machine)
+* [The Soul of a New Machine](/library/the-soul-of-a-new-machine-tracy-kidder)
 * [Lauren’s talk at Nordic.js (The Matrix is Everywhere: A primer on projections in Web Graphics)](https://www.youtube.com/watch?v=YFGY2BeyfzA)
 * [3Blue1Brown Linear Algebra YouTube series](https://www.3blue1brown.com/essence-of-linear-algebra-page)
 * [Figma](https://www.figma.com/)
 * [Figma's Engineering blog](https://www.figma.com/blog/section/engineering/)
 * [Mapbox](https://www.mapbox.com/)
 * [Hackbright Academy](https://hackbrightacademy.com/)
-* [Masters of Doom](https://www.goodreads.com/book/show/222146.Masters_of_Doom)
+* [Masters of Doom](/library/masters-of-doom-david-kushner)
 * [Lauren Budorick on Twitter](https://twitter.com/lbudorick)
 
 ### 5: Learning Your Stripes with Grant Wu of Stripe
@@ -246,11 +246,11 @@ Links and resources:
 * [Stripe](https://stripe.com)
 * [Sorbet: Ruby Static Type Checker](https://sorbet.org/)
 * [Stripe’s Increment Magazine](https://increment.com/)
-* [The Dream Machine, Stripe Press](https://press.stripe.com/)
-* [IT by Stephen King](https://www.goodreads.com/book/show/830502.It)
+* [The Dream Machine](/library/the-dream-machine-m-mitchell-waldrop), [Stripe Press](https://press.stripe.com/)
+* [IT by Stephen King](/library/it-stephen-king)
 * [teachyourselfcs.com](http://teachyourselfcs.com)
 * [Matt O’Ree (Charlie’s guitar teacher in 8th grade and winner of the 2006 Guitar Center King of The Blues)](https://www.youtube.com/watch?v=v7s8m_-sA-Y)
-* [Flow: The Psychology of Optimal Experience by Mihaly Csikszentmihalyi (second time that Oz recommended this book!)](https://www.amazon.com/Flow-Psychology-Experience-Perennial-Classics/dp/0061339202)
+* [Flow: The Psychology of Optimal Experience by Mihaly Csikszentmihalyi (second time that Oz recommended this book!)](https://www.amazon.com/Flow-Psychology-Experience-Perennial-Classics/dp/0061339202?tag=whatrocks09-20)
 * [What happens when you use Excel for your genetics papers](https://twitter.com/awkc1996/status/1171792460198174726)
 * [Hack Reactor](https://www.hackreactor.com/)
 * [SICP](https://mitpress.mit.edu/sites/default/files/sicp/index.html)
@@ -270,7 +270,7 @@ Elliott Jin is the Interview Team Tech Lead at Triplebyte. You're gonna hear a l
 Links and resources:
 
 * [Project Euler](https://projecteuler.net/)
-* [K&R C book](https://www.amazon.com/Programming-Language-2nd-Brian-Kernighan/dp/0131103628")
+* [K&R C book](https://www.amazon.com/Programming-Language-2nd-Brian-Kernighan/dp/0131103628?tag=whatrocks09-20)
 * [Gorillas - QBasic](https://en.wikipedia.org/wiki/Gorillas_(video_game)")
 * [Windows 3.1](https://en.wikipedia.org/wiki/Windows_3.1x")
 * [Drugwars (TI-83)](https://en.wikipedia.org/wiki/Drugwars")
@@ -280,11 +280,11 @@ Links and resources:
 * [How to Solve It - George Polya](https://en.wikipedia.org/wiki/How_to_Solve_It")
 * [Silicon Zeroes game](http://pleasingfungus.com/Silicon%20Zeroes/")
 * [The Diamond Age - Neal Stephenson](https://en.wikipedia.org/wiki/The_Diamond_Age")
-* [Computability and Logic](https://www.amazon.com/Computability-Logic-George-S-Boolos/dp/0521701465")
-* [Elements of Programming](https://www.amazon.com/Elements-Programming-Alexander-Stepanov/dp/032163537X")
+* [Computability and Logic](https://www.amazon.com/Computability-Logic-George-S-Boolos/dp/0521701465?tag=whatrocks09-20)
+* [Elements of Programming](https://www.amazon.com/Elements-Programming-Alexander-Stepanov/dp/032163537X?tag=whatrocks09-20)
 * [SICP](https://mitpress.mit.edu/sites/default/files/sicp/index.html")
 * [Augmenting Long-term Memory: Michael Nielsen](http://augmentingcognition.com/ltm.html")
-* [A Mind at Play (Claude Shannon biography) - Jimmy Soni and Rob Goodman](https://www.amazon.com/Mind-Play-Shannon-Invented-Information/dp/1476766681")
+* [A Mind at Play (Claude Shannon biography) - Jimmy Soni and Rob Goodman](https://www.amazon.com/Mind-Play-Shannon-Invented-Information/dp/1476766681?tag=whatrocks09-20)
 * [The Bit Player (Claude Shannon movie)](https://thebitplayer.com/")
 * [Shannon's ultimate machine](https://en.wikipedia.org/wiki/Useless_machine")
 * [Dropbox](https://www.dropbox.com")

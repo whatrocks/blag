@@ -14,7 +14,7 @@ Knerds is a simple and fun iOS game that helps you learn the names of your co-wo
 
 Like many tech companies, Knewton organizes a hack day every few months. Beyond the inevitable pizza gorging, the fun and hopefully useful projects, and the geeky camaraderie, hack day has always been important to me — discovering this 2011 Knewton hack day video more or less kept me alive as a functioning human organism during the darkest days of my pre-Knewton career.
 
-I had just finished the Big Nerd Ranch Objective-C book when our April 2015 hack day rolled around, and I decided to try my hand at crafting a dead simple iPhone app.
+I had just finished the [Big Nerd Ranch Objective-C book](/library/objective-c-programming-aaron-hillegass) when our April 2015 hack day rolled around, and I decided to try my hand at crafting a dead simple iPhone app.
 
 My idea: Tinder for work. Well, not exactly.
 
